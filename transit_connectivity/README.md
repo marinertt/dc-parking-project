@@ -84,3 +84,5 @@ python3 transit_connectivity/refresh_ratios.py
 
 - [Original detailed methodology](../docs/archive/transit_methodology_history.md): historical record; some UI descriptions are superseded.
 - [Original parking research plan](../docs/archive/dc_parking_research_plan.md).
+
+- Ratio range controls: optional inclusive minimum / maximum; blank bounds show all streets. Applied ranges select calculated numeric ratios; no-service and missing-ratio streets remain distinct on the unfiltered map.

@@ -198,12 +198,11 @@
 
 ## Map filter rules
 
-- Bounds inclusive: minimum ≤ finite ratio ≤ maximum.
-- Blank minimum / maximum: no finite bound on that side.
-- Finite + unbounded: include no-service cases only if maximum is blank.
-- Finite only: exclude unbounded/missing cases.
-- No-service only: ignore numeric bounds.
-- Unknown / not applicable only: ignore numeric bounds.
+- Optional bounds: minimum ≤ calculated ratio ≤ maximum; endpoints included.
+- Both blank: show all streets, including no-service and missing-ratio streets.
+- One bound: apply only that limit to calculated numeric ratios.
+- A range excludes streets without a calculated numeric ratio.
+- No ratio status selector; no-service and missing cases remain labeled on the unfiltered map.
 - Active ratio filters combine with land use / quality filters.
 - Recompute after window, transport mode, walk distance, score weight, or population-source changes.
 - Block shading/statistics: whole blocks touched by visible faces; no resident prorating.
