@@ -89,7 +89,7 @@ python3 transit_connectivity/refresh_ratios.py
 
 ## Control groups
 
-- Main controls: service window, bus/rail, optional ratio range.
-- Map view options: measure, street color/thickness, block opacity, basemap.
-- Advanced filters: whole-block resident count source, walking range, frontage land use/quality, composite-score choices.
-- Both groups start collapsed; closing a group preserves its settings.
+- Visible: map measure, service window, walking distance, frontage land use.
+- Advanced filters: bus/rail, optional ratio ranges, resident-count source, match quality, map appearance, composite-score options.
+- Map appearance: street color/thickness, block opacity, basemap.
+- Advanced sections start collapsed; closing a section preserves settings.
