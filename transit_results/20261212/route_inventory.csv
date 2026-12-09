@@ -1,0 +1,5 @@
+mode,route_id,route_name,boarding_trips,local_boarding_stops,downstream_destination_stops
+bus,C11,S Capitol St,12,11,50
+bus,C55,Union Station-L'Enfant Plaza,9,11,30
+bus,D50,14 St,16,6,35
+rail,GREEN,Green,30,1,20

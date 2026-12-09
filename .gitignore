@@ -221,3 +221,10 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Downloaded WMATA feeds (results include hashes and feed versions)
+transit_data/
+
+/transit_connectivity/inputs/
+
+/transit_connectivity/output/

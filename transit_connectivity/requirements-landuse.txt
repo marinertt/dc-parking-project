@@ -1,0 +1,3 @@
+# Used to refresh spatial parcel-frontage and housing/population estimates.
+# Cached map builds and the local viewer use Python's standard library.
+shapely>=2.1,<3

@@ -1,0 +1,8 @@
+source,url,where,extent,state,records
+licenses,https://maps2.dcgis.dc.gov/dcgis/rest/services/FEEDS/DCRA/MapServer/0/query,BUSINESSACTIVITY = 'Parking Facility' AND LICENSESTATUS = 'Active',DC license feed,OK,292
+permits,https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Business_Licensing_and_Grants_WebMercator/MapServer/46/query,UPPER(DESCRIPTION_OF_OCCUPANCY) LIKE '%PARKING%',"(-77.028, 38.872, -77.012, 38.883)",OK,51
+roads,https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Transportation_WebMercator/MapServer/163/query,1=1,"(-77.028, 38.872, -77.012, 38.883)",OK,147
+faces,https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Transportation_WebMercator/MapServer/164/query,1=1,"(-77.028, 38.872, -77.012, 38.883)",OK,512
+census,https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Demographic_WebMercator/MapServer/0/query,1=1,"(-77.028, 38.872, -77.012, 38.883)",OK,69
+traffic,https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Transportation_TrafficVolume_WebMercator/MapServer/5/query,1=1,"(-77.028, 38.872, -77.012, 38.883)",OK,210
+entrances,https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Transportation_Rail_Bus_WebMercator/MapServer/50/query,1=1,"(-77.028, 38.872, -77.012, 38.883)",OK,2

@@ -1,0 +1,32 @@
+mode,route_id,direction_id,stop_id,stop_name,departures,median_gap_minutes,max_gap_minutes,frequency_flag
+bus,C11,0,1000511,M St SW+6 St SW,6,20.0,20.0,observed gaps <=20 minutes
+bus,C11,0,1000516,M St SW+1 St SW,6,20.0,20.0,observed gaps <=20 minutes
+bus,C11,0,1000517,M St SW+Delaware Av SW,6,20.0,20.0,observed gaps <=20 minutes
+bus,C11,0,1003690,M St SW+4 St SW,6,20.0,20.0,observed gaps <=20 minutes
+bus,C11,0,1003903,7 St SW+I St SW,6,20.0,20.0,observed gaps <=20 minutes
+bus,C11,1,1000495,M St SW+Delaware Av SW,6,20.0,20.0,observed gaps <=20 minutes
+bus,C11,1,1000496,M St SW+6 St SW,6,20.0,20.0,observed gaps <=20 minutes
+bus,C11,1,1000498,M St SW+4 St SW,6,20.0,20.0,observed gaps <=20 minutes
+bus,C11,1,1000566,7 St SW+I St SW,6,20.0,20.4,gap over 20 minutes
+bus,C11,1,1000596,7 St SW+G St SW,6,20.0,20.6,gap over 20 minutes
+bus,C11,1,1003908,Maine Av SW+7 St SW,6,20.0,20.2,gap over 20 minutes
+bus,C55,0,1000566,7 St SW+I St SW,4,30.0,30.0,gap over 20 minutes
+bus,C55,0,1000596,7 St SW+G St SW,4,30.0,30.0,gap over 20 minutes
+bus,C55,0,1004046,4 St SW+Waterfront,4,30.0,30.0,gap over 20 minutes
+bus,C55,0,1005070,1 St SW+N St SW,4,30.0,30.0,gap over 20 minutes
+bus,C55,1,1000466,P St SW+3 St SW,4,30.0,30.0,gap over 20 minutes
+bus,C55,1,1000479,Delaware Av SW+Canal St SW,4,30.0,30.0,gap over 20 minutes
+bus,C55,1,1000484,Delaware Av SW+#1301-1311,4,30.0,30.0,gap over 20 minutes
+bus,C55,1,1000486,4 St SW+N St SW,4,30.0,30.0,gap over 20 minutes
+bus,C55,1,1000516,M St SW+1 St SW,4,30.0,30.0,gap over 20 minutes
+bus,C55,1,1003903,7 St SW+I St SW,4,30.0,30.0,gap over 20 minutes
+bus,C55,1,1004047,4 St SW+M St SW,4,30.0,30.0,gap over 20 minutes
+bus,D50,0,1000511,M St SW+6 St SW,6,20.0,20.0,observed gaps <=20 minutes
+bus,D50,0,1003690,M St SW+4 St SW,6,20.0,20.0,observed gaps <=20 minutes
+bus,D50,0,1003906,Maine Av SW+9 St SW,6,20.0,20.0,observed gaps <=20 minutes
+bus,D50,1,1000496,M St SW+6 St SW,8,15.4,20.0,observed gaps <=20 minutes
+bus,D50,1,1000498,M St SW+4 St SW,8,15.3,20.0,observed gaps <=20 minutes
+bus,D50,1,1003690,M St SW+4 St SW,9,13.5,20.0,observed gaps <=20 minutes
+bus,D50,1,1003905,Maine Av SW+9 St SW,8,15.6,20.0,observed gaps <=20 minutes
+rail,GREEN,0,PF_F04_C,"Waterfront, Green Line Center Platform",20,6.0,6.0,observed gaps <=20 minutes
+rail,GREEN,1,PF_F04_C,"Waterfront, Green Line Center Platform",20,6.0,6.0,observed gaps <=20 minutes

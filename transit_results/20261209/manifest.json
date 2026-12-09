@@ -1,0 +1,47 @@
+{
+  "date": "20261209",
+  "window": [
+    "19:00:00",
+    "21:00:00"
+  ],
+  "timezone": "America/New_York",
+  "bbox": [
+    -77.028,
+    38.872,
+    -77.012,
+    38.883
+  ],
+  "feeds": [
+    {
+      "mode": "bus",
+      "feed_info": [
+        {
+          "feed_publisher_name": "WMATA",
+          "feed_publisher_url": "http://www.wmata.com",
+          "feed_lang": "en",
+          "feed_start_date": "20261209",
+          "feed_end_date": "20270630",
+          "feed_version": "202612020139B_2612",
+          "feed_contact_email": "gtfs-support@wmata.com",
+          "feed_contact_url": "https://wmata.custhelp.com/app/home"
+        }
+      ],
+      "active_services": 16,
+      "sha256": "4fefb5a929bc0ab8ca27615c06d06979d9e2aa2f9db7c3c92ecaea421a053420"
+    },
+    {
+      "mode": "rail",
+      "feed_info": [
+        {
+          "feed_publisher_name": "WMATA",
+          "feed_publisher_url": "http://www.wmata.com",
+          "feed_lang": "en",
+          "feed_start_date": "20261208",
+          "feed_end_date": "20261218"
+        }
+      ],
+      "active_services": 1,
+      "sha256": "70f1edbf433ba9b6a47f21c4ad7d5fc02c420be9a293073b19b4bb3c4f69a000"
+    }
+  ]
+}
