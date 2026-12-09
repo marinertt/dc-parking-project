@@ -53,8 +53,8 @@
 ## Coordinates and walking paths
 
 - Local metre approximation, centered near DC:
-  - $x=R_e\cos(38.9^\circ)\operatorname{rad}(\lambda+77)$.
-  - $y=R_e\operatorname{rad}(\phi-38.9)$.
+  - $x=R_e\cos(38.9^\circ)\mathrm{rad}(\lambda+77)$.
+  - $y=R_e\mathrm{rad}(\phi-38.9)$.
   - $R_e=6,371,008.8$ metres.
 - Curb origin: midpoint along all component lengths; not coordinate average.
 - Snap midpoint and stop/entrance to permitted OSM walking edges.
@@ -236,7 +236,7 @@
 ## Street widths
 
 - Selected value $v$ → normalized width input $z$:
-  - Combined score: $z=\operatorname{clip}(v/100,0,1)$.
+  - Combined score: $z=\mathrm{clip}(v/100,0,1)$.
   - Frequency: $z=v/(v+10)$.
   - Effective routes: $z=v/(v+3)$.
   - Distinct routes: $z=v/(v+4)$.
@@ -255,4 +255,3 @@
 - Unknown/unbounded values: blank numeric field plus explicit status.
 - Block totals: each visible block counted once; partial-face selection still includes whole-block residents.
 - Mean street score: arithmetic mean over visible modeled faces; notebook statistics use curb-length weights explicitly.
-
