@@ -13,7 +13,8 @@
   - Red: more residents relative to service.
   - Red dashes: positive population, zero modeled service.
   - Gray dashes: unknown / not applicable.
-- **Street width:** connection strength; thicker means more connections.
+- **Street width, default:** distinct route count; thicker means more routes.
+- **Advanced options:** combined score and residents per score point.
 - **Controls:** service window, bus/rail, walking distance, route/frequency blend, population source, land use, both ratio filters.
 - **CSV export:** visible streets and selected population basis.
 

@@ -58,7 +58,8 @@ python3 transit_connectivity/refresh_ratios.py
 - Score: **70% frequency / 30% effective routes**.
 - Reference values: **20 departures/hour**, **6 effective routes**.
 - Street color: whole-block residents / weighted departure/hour.
-- Street width: combined score; optional frequency / effective / distinct routes.
+- Street width: distinct route count; optional frequency / effective routes.
+- Composite score and residents-per-score ratio: advanced options.
 - Population source: modeled household residents; optional 2020 Census total.
 - Default window: weekday evening, December 9, 2026.
 
