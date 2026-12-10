@@ -57,3 +57,11 @@
 - Permit zones can cover areas with local restrictions; inspect signs before using a location.
 - Not current availability, occupancy, or capacity.
 - Earlier quantity-based audit preserved for provenance; no longer the map's primary measure.
+
+## Area shading
+
+- Default opacity: 75%; polygon fills above the basemap and below curb lines.
+- Resident-rate bands (m/1,000): <3,000; 3,000–<4,000; 4,000–<5,000; 5,000–<6,500; 6,500–<9,000; 9,000+.
+- Total-length bands (km): <25; 25–<50; 50–<75; 75–<100; 100–<150; 150+.
+- Fixed descriptive bands; numerical metrics do not change.
+- Zero opacity: legend says area shading is off.
