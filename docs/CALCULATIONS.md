@@ -1,7 +1,8 @@
-# Calculation reference
+# Public Transport calculation reference
 
-- Executable examples: [numbered notebooks](../notebooks/README.md).
-- Authoritative implementation: `transit_connectivity/` and its map template.
+- Parking calculations: [reported supply and neighborhood methods](../parking/docs/METHODS.md).
+- Executable examples: [numbered notebooks](../transit/notebooks/README.md).
+- Authoritative implementation: `transit/transit_connectivity/` and its map template.
 - Statistical interpretation: notebook 06; deterministic model contrasts, not rider outcomes.
 
 ## 00 · Model overview, inputs, and units
@@ -45,7 +46,7 @@
 - Missing data ≠ zero; unknown states remain explicit.
 - Downloaded inputs and generated results: excluded from Git.
 - [Source links and reuse terms](../docs/SOURCES.md).
-- [Notebook sequence](../notebooks/README.md).
+- [Notebook sequence](../transit/notebooks/README.md).
 
 
 ## 01 · Walking access, schedules, and transit scores

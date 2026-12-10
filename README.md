@@ -1,70 +1,62 @@
-# DC population & transit explorer
+# DC parking research: Public Transport + Parking
 
-- **[Play with the live map](https://www.sparktacus.io/dc-transit/)**
-- **[Open the full-screen map](https://www.sparktacus.io/dc-transit/map.html)**
-- **[Read the calculation notebooks](notebooks/README.md)**
-- [Website source](https://github.com/marinertt/marinertt.github.io/tree/main/dc-transit)
+- **[Open the research tabs](https://www.sparktacus.io/dc-transit/)**
+- [Public Transport](https://www.sparktacus.io/dc-transit/#public-transport): residents relative to nearby bus/rail service.
+- [Parking](https://www.sparktacus.io/dc-transit/#parking): reported supply, source coverage, and verification gaps.
+- [Website source](https://github.com/marinertt/marinertt.github.io/tree/main/dc-transit).
 
-## What the map shows
+## Two areas, matching tabs
 
-- **Blocks:** whole-block resident counts; buff → teal → royal blue.
-- **Street colors, default:** residents per weighted bus/rail departure per hour.
-  - Muted blue-purple: fewer residents relative to service.
-  - Red: more residents relative to service.
-  - Red dashes: positive population, zero modeled service.
-  - Gray dashes: unknown / not applicable.
-- **Street width, default:** distinct route count; thicker means more routes.
-- **Advanced options:** combined score and residents per score point.
-- **Controls:** service window, bus/rail, walking distance, route/frequency blend, population source, land use, both ratio filters.
-- **CSV export:** visible streets and selected population basis.
+| Folder | Purpose | Start here |
+| --- | --- | --- |
+| `transit/` | Existing transit model, map, and math notebooks | [Transit guide](transit/README.md) |
+| `parking/` | Neighborhood parking evidence, source audit, and notebooks | [Parking guide](parking/README.md) |
+| `docs/` | Shared formula references, sources, historical research | [Calculations](docs/CALCULATIONS.md) |
+| `notebooks/` | Compatibility index and original pilot archive | [Notebook index](notebooks/README.md) |
 
-## Read before interpreting
+## What the numbers mean
 
-- Saved WMATA service windows: **December 9 and 12, 2026**.
-- Modeled residents: recorded housing units × ACS household residents per housing unit.
-- Alternative numerator: 2020 Census total population.
-- Block colors show **counts**, not residents per acre.
-- Ratios repeat the **full adjacent block population on each connected face**.
-- Repeated face numerators are **not additive**.
-- Estimates do not measure actual riders, road traffic, capacity, or unmet demand.
-- Missing data remain unknown; zero service has a separate status.
+- **Transit ratio:** whole adjacent block residents ÷ walk-adjusted hourly departures.
+- Block population repeats across faces; never sum repeated numerators as unique people served.
+- **Parking supply:** reported DDOT curb counts; many records have no quantity.
+- Meter counts overlap curb data; never add the two sources.
+- Facility licenses are leads, not verified distinct public garages or capacity.
+- **Current parking availability / occupancy:** not measured.
+- **Neighborhoods:** DC planning clusters; not official neighborhood boundaries.
 
-## Repository guide
+## Verified source audit · December 10, 2026
 
-| Path | Contents |
-| --- | --- |
-| `notebooks/` | Numbered, executed math walkthroughs and statistical analysis |
-| `transit_connectivity/` | Transit scoring, population/land-use models, map builder, tests |
-| `dc_parking_transit.py` | GTFS download and service summaries |
-| `docs/` | Formula reference and source notes |
-| `docs/archive/` | Original research plan, historical methodology, saved pilot results |
-| `notebooks/archive/` | Original Southwest parking pilot |
+- 46 planning clusters; 6,012 Census blocks; **689,545 residents (2020)**.
+- 300 active parking-license records; 289 mapped; 11 unresolved address locations.
+- 20,959 curb records; 1,726 positive counts; **16,984 reported spaces**.
+- 19,233 curb counts missing; positive-count reporting **8.2%**.
+- Six curb records outside cluster polygons; retained in city totals / ledger.
+- 4,472 meter assets; 14,489 reported meter spaces; separate cross-check only.
+- [Audit report and unresolved items](parking/docs/VERIFICATION.md).
 
-## Use locally
-
-- Existing cached build: double-click `Open Transit Map.command`.
-- Fresh clone: use the live map first; large inputs and generated maps are excluded from Git.
-- Python **3.13 recommended** for notebooks.
+## Run locally
 
 ```sh
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements-notebooks.txt
-jupyter lab notebooks/
+jupyter lab
 ```
 
-- Notebooks 00–05: runnable examples; no API key required.
-- Notebook 06: full city analysis; requires cached transit payload and original blockface geometry.
-- [Build / refresh commands](transit_connectivity/README.md)
-- [Sources and reuse terms](docs/SOURCES.md)
+- Transit notebooks: `transit/notebooks/`.
+- Parking notebooks: `parking/notebooks/`; start with 00.
+- Local cached transit map: double-click `Open Transit Map.command`.
+- [Parking collection / recomputation](parking/README.md#reproduce).
+- [Transit build commands](transit/transit_connectivity/README.md).
+- `.env`, raw caches, local environments: excluded from Git.
 
 ## Checks
 
 ```sh
-python3 -m unittest discover -s transit_connectivity -p 'test_*.py'
+python3 -m unittest discover -s transit/transit_connectivity -p 'test_*.py'
+python3 -m unittest discover -s parking/tests -p 'test_*.py'
 ```
 
-- Install Shapely/NumPy for the spatial-model tests.
-- Keep `.env`, raw downloads, generated outputs, and local environments out of Git.
-- Current statistical result: route/frequency correlation **0.95–0.97**; changing 70/30 → 50/50 shifts scores about **1–1.7 points** on average.
-- Statistical significance is conditional on the spatial-test assumptions; it does not establish predictive accuracy.
+- Research-folder moves preserve the transit formulas and defaults.
+- Public site folders: `dc-transit/transit/` and `dc-transit/parking/`.
+- Existing `/dc-transit/map.html` redirects to the transit map.

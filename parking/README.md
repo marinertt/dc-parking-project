@@ -1,0 +1,71 @@
+# Parking supply evidence by planning cluster
+
+- **[Parking tab](https://www.sparktacus.io/dc-transit/#parking)**
+- [Executed notebooks](notebooks/README.md).
+- [Verification report](docs/VERIFICATION.md).
+- [Calculations and display rules](docs/METHODS.md).
+- [Sources / frozen downloads](docs/SOURCES.md).
+
+## This release
+
+- Dated administrative supply evidence; **not available spaces now**.
+- All curb records displayed, including missing-count records.
+- Reported quantity, missingness, and resident-normalized rate shown together.
+- License leads and permit centerlines have separate symbols.
+- No inferred public garage capacities, occupancy, or vacancies.
+
+## Folder guide
+
+| Folder | Contents |
+| --- | --- |
+| `src/` | Source collector, audited aggregation, snapshot resolver |
+| `notebooks/` | Current source verification, math, limitations / field audit |
+| `docs/` | Current methods, sources, verification, cleanup record |
+| `reports/20261210-source-audit/` | Auditable indicators, assignments, outliers, sensitivity, pending sample |
+| `data/` | Immutable local raw inputs and generated artifacts; ignored |
+| `archive/imported/` | Original notebooks, both spec versions, original preview; historical inputs |
+| `web/` | Parking-tab HTML, controls, map, source downloads |
+| `tests/` | Missing/zero/invalid quantity and undefined-rate checks |
+
+## Reproduce
+
+```sh
+pip install -r parking/requirements.txt
+jupyter lab parking/notebooks/
+```
+
+- Notebook 00: restore the exact public source ZIP if local data are absent; verify its SHA-256.
+- Notebook 01: recompute neighborhood assignment and indicators from source files.
+- Notebook 02: review outliers, boundaries, Fourth Street SW evidence, pending field sample.
+- Fresh source extraction (new output directory required):
+
+```sh
+python3 parking/src/collect.py --output parking/data/NEW_SNAPSHOT_ID
+python3 parking/src/analyze.py parking/data/NEW_SNAPSHOT_ID
+```
+
+- Python 3.13 recommended; Shapely + pyproj replace the imported notebooks' GDAL dependency.
+- No API key for these DC feeds.
+- Refresh in a new directory; review differences before changing the website index.
+- Failed extraction: no success manifest; keep the prior published snapshot.
+
+## Read the numbers carefully
+
+- Parking field blank → quantity unknown; not zero parking.
+- Positive count → publisher report; not field-verified eligible capacity.
+- Reporting percentage → share of records with positive values; not share of physical supply surveyed.
+- Meter assets → overlapping administrative cross-check; not additive.
+- Whole 2020 Census blocks → one cluster each; no current-population or demand claim.
+- Unassigned records → retained separately and in city totals.
+- Raw permit text, reservation listings, and lane counts → leads; no automatic capacity conversion.
+
+## Publish a reviewed snapshot
+
+```sh
+python3 parking/src/export_site.py parking/data/20261210-source-audit --site-root /path/to/marinertt.github.io
+```
+
+- Exports app code, exact source ZIP, aggregate payload, CSVs, manifest, and index.
+- Archive metadata fixed for reproducibility; identical inputs produce identical SHA-256.
+- Run site checks / browser checks before committing the site.
+- Update the pinned notebook archive hash when introducing a new snapshot.

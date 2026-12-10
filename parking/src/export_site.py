@@ -1,0 +1,34 @@
+"""Export one reviewed parking snapshot to its sibling website directory."""
+from pathlib import Path
+import argparse,hashlib,json,shutil,zipfile
+
+def export(snapshot,site_root):
+    snapshot=Path(snapshot);site_root=Path(site_root);project=Path(__file__).resolve().parents[2]
+    manifest=json.loads((snapshot/'manifest.json').read_text());sid=manifest['snapshot_id']
+    if sid!=snapshot.name:raise ValueError('Snapshot directory/manifest mismatch')
+    results=snapshot/'results';summary=json.loads((results/'verification.json').read_text())
+    if summary['snapshot_id']!=sid:raise ValueError('Results snapshot mismatch')
+    for source in manifest['sources']:
+        for filename,expected in [(source['layer']+'.geojson',source['sha256']),(source['layer']+'-metadata.json',source['metadata_sha256'])]:
+            if hashlib.sha256((snapshot/filename).read_bytes()).hexdigest()!=expected:raise ValueError('Source hash mismatch: '+filename)
+    destination=site_root/'dc-transit/parking';target=destination/'snapshots'/sid;target.mkdir(parents=True,exist_ok=True)
+    if (target/'manifest.json').exists() and (target/'manifest.json').read_bytes()!=(snapshot/'manifest.json').read_bytes():raise ValueError('Immutable snapshot manifest changed; use a new snapshot ID')
+    for name in ['parking.json.gz','cluster_kpis.csv','assignments.csv','large_curb_counts.csv','field_audit_sample.csv','boundary_sensitivity.csv','verification.json']:
+        if (target/name).exists() and (target/name).read_bytes()!=(results/name).read_bytes():raise ValueError('Immutable snapshot result changed; use a new snapshot ID: '+name)
+    for p in (project/'parking/web').iterdir():shutil.copy2(p,destination/p.name)
+    shutil.copy2(project/'transit/transit_connectivity/assets/leaflet.js',destination/'leaflet.js')
+    for name in ['parking.json.gz','cluster_kpis.csv','assignments.csv','large_curb_counts.csv','field_audit_sample.csv','boundary_sensitivity.csv','verification.json']:shutil.copy2(results/name,target/name)
+    shutil.copy2(snapshot/'manifest.json',target/'manifest.json')
+    # Fixed metadata makes identical source content produce an identical archive.
+    with zipfile.ZipFile(target/'source-data.zip','w',compression=zipfile.ZIP_DEFLATED,compresslevel=9) as archive:
+        for p in sorted(snapshot.iterdir()):
+            if p.is_file():
+                info=zipfile.ZipInfo(p.name,date_time=(1980,1,1,0,0,0));info.compress_type=zipfile.ZIP_DEFLATED;info.external_attr=0o644<<16
+                archive.writestr(info,p.read_bytes(),compress_type=zipfile.ZIP_DEFLATED,compresslevel=9)
+    digest=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
+    directory='snapshots/'+sid+'/'
+    index=dict(snapshot_id=sid,directory=directory,payload=directory+'parking.json.gz',payload_sha256=digest(target/'parking.json.gz'),archive_sha256=digest(target/'source-data.zip'))
+    # Publish the version index only after all artifact copies and validations.
+    (destination/'current.json').write_text(json.dumps(index,indent=2));print(json.dumps(index,indent=2));return index
+if __name__=='__main__':
+    p=argparse.ArgumentParser();p.add_argument('snapshot',type=Path);p.add_argument('--site-root',type=Path,required=True);a=p.parse_args();export(a.snapshot,a.site_root)

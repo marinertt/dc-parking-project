@@ -1,0 +1,125 @@
+{
+  "snapshot_id": "20261210-source-audit",
+  "sources": [
+    {
+      "layer": "clusters",
+      "source": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Administrative_Other_Boundaries_WebMercator/MapServer/17",
+      "predicate": "1=1",
+      "object_id_field": "OBJECTID",
+      "expected": 46,
+      "retrieved": 46,
+      "missing_geometry": 0,
+      "sha256": "dbc67a1c76f60788098c7d69e79ab1b266a0a68c38fd8969d599012e5bf8e3cc",
+      "metadata_sha256": "43cb32248911956d8ceb330ff697b1c65cb055e2654e0ea5973e84b15604c22a"
+    },
+    {
+      "layer": "licenses",
+      "source": "https://maps2.dcgis.dc.gov/dcgis/rest/services/FEEDS/DCRA/MapServer/0",
+      "predicate": "BUSINESSACTIVITY = 'Parking Facility' AND LICENSESTATUS = 'Active'",
+      "object_id_field": "OBJECTID",
+      "expected": 300,
+      "retrieved": 300,
+      "missing_geometry": 11,
+      "sha256": "f5f8c91f42115c9714f64ef24df3b9650186d44d36074575f5e1820e5187f4dc",
+      "metadata_sha256": "c3a4abe85b8c21093ce5d891410cb58815c986e21509aacbf4be041068e90081"
+    },
+    {
+      "layer": "curbs",
+      "source": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Transportation_Parking_WebMercator/MapServer/0",
+      "predicate": "1=1",
+      "object_id_field": "OBJECTID",
+      "expected": 20959,
+      "retrieved": 20959,
+      "missing_geometry": 0,
+      "sha256": "db71ca3f831cc9c6555b69ebdf85b295e2bea77dd40e386c6b42cbf2396afff5",
+      "metadata_sha256": "ffb4b5e00481b8571d9dc9559f72244a8b490177169dbdf56b32a8734f9a2e94"
+    },
+    {
+      "layer": "meters",
+      "source": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Transportation_Parking_WebMercator/MapServer/76",
+      "predicate": "1=1",
+      "object_id_field": "OBJECTID",
+      "expected": 4472,
+      "retrieved": 4472,
+      "missing_geometry": 0,
+      "sha256": "e099d6d44e9af47bedca9a54c55b4e62bbbc5d97ca0ae0a79c6c41f7ba606d43",
+      "metadata_sha256": "57d55ba049c8471ad69ee83ea299b9fd015abff25cee809ad64f57c610902021"
+    },
+    {
+      "layer": "blocks",
+      "source": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Demographic_WebMercator/MapServer/0",
+      "predicate": "1=1",
+      "object_id_field": "OBJECTID",
+      "expected": 6012,
+      "retrieved": 6012,
+      "missing_geometry": 0,
+      "sha256": "be00d1f19cbb70d6ad567bdfe650345a70157c21d492d5c2a12caca556d88dd7",
+      "metadata_sha256": "c539efad864e2f70012830f6a1f96f93c37101fc9de50989fb65866e9e42a1eb"
+    },
+    {
+      "layer": "rpp",
+      "source": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Transportation_Parking_WebMercator/MapServer/79",
+      "predicate": "1=1",
+      "object_id_field": "OBJECTID",
+      "expected": 5827,
+      "retrieved": 5827,
+      "missing_geometry": 0,
+      "sha256": "983ff843911d9b216c4aa0a98772b8759d229ec08084c707c14811f4a0c6aea0",
+      "metadata_sha256": "e78d46c424e47070c2d2f256bc0129356489b63d6048a41c1c9d01f272336c25"
+    }
+  ],
+  "extracted_at": "2026-12-10T16:41:59.894581+00:00",
+  "totals": {
+    "blocks": 6012,
+    "residents": 689545,
+    "licenses": 300,
+    "curbs": 20959,
+    "curbs_positive": 1726,
+    "curbs_reported": 16984,
+    "curbs_missing": 19233,
+    "meters": 4472,
+    "meters_positive": 4322,
+    "meters_reported": 14489,
+    "meters_zero": 76,
+    "meters_missing": 74,
+    "rpp": 5827
+  },
+  "assignment_outcomes": {
+    "blocks": {
+      "assigned": 6012
+    },
+    "licenses": {
+      "assigned": 289,
+      "missing_geometry": 11
+    },
+    "curbs": {
+      "assigned": 20953,
+      "outside": 6
+    },
+    "meters": {
+      "assigned": 4472
+    },
+    "rpp": {
+      "assigned": 5826,
+      "boundary_tie": 1
+    }
+  },
+  "distinct_license_addresses": 293,
+  "outliers": {
+    "median": 8.0,
+    "upper_fence": 22.5,
+    "flagged": 85,
+    "maximum": 393
+  },
+  "field_sample_size": 138,
+  "boundary_sensitivity": {
+    "crossing_curb_records": 1614,
+    "blocks_touching_multiple_clusters": 1317
+  },
+  "population_benchmark": {
+    "value": 689545,
+    "source": "https://www2.census.gov/programs-surveys/decennial/2020/data/apportionment/apportionment-2020-table02.pdf"
+  },
+  "verified_public_capacity": null,
+  "observed_vacancies": null
+}

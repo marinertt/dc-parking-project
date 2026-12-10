@@ -1,0 +1,37 @@
+import sys,unittest,math,json,tempfile
+from pathlib import Path
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'src'))
+from analyze import quantity,rate
+from export_site import export
+class QuantityTests(unittest.TestCase):
+    def test_missing_is_not_zero(self):
+        self.assertEqual(quantity(None),('missing',None));self.assertEqual(quantity(''),('missing',None));self.assertEqual(quantity(0),('zero',0))
+    def test_invalid_publisher_values_do_not_inflate_totals(self):
+        for v in [-1,'unknown',1.2,float('nan'),float('inf'),True]:self.assertEqual(quantity(v),('invalid',None))
+    def test_numeric_counts(self):
+        self.assertEqual(quantity('12'),('positive',12));self.assertEqual(quantity(393),('positive',393))
+    def test_undefined_rate_and_explicit_zero(self):
+        self.assertIsNone(rate(None,100));self.assertIsNone(rate(10,0));self.assertIsNone(rate(10,None));self.assertEqual(rate(0,100),0)
+class ImmutableReleaseTests(unittest.TestCase):
+    def test_changed_manifest_cannot_replace_snapshot(self):
+        with tempfile.TemporaryDirectory() as directory:
+            base=Path(directory);snapshot=base/'release';(snapshot/'results').mkdir(parents=True)
+            manifest={'snapshot_id':'release','sources':[]}
+            (snapshot/'manifest.json').write_text(json.dumps(manifest))
+            (snapshot/'results/verification.json').write_text(json.dumps({'snapshot_id':'release'}))
+            target=base/'site/dc-transit/parking/snapshots/release';target.mkdir(parents=True)
+            (target/'manifest.json').write_text('old manifest')
+            with self.assertRaisesRegex(ValueError,'Immutable snapshot manifest'):export(snapshot,base/'site')
+            self.assertEqual((target/'manifest.json').read_text(),'old manifest')
+    def test_changed_results_cannot_replace_snapshot(self):
+        with tempfile.TemporaryDirectory() as directory:
+            base=Path(directory);snapshot=base/'release';(snapshot/'results').mkdir(parents=True)
+            content=json.dumps({'snapshot_id':'release','sources':[]})
+            (snapshot/'manifest.json').write_text(content)
+            (snapshot/'results/verification.json').write_text(json.dumps({'snapshot_id':'release'}))
+            (snapshot/'results/cluster_kpis.csv').write_text('changed')
+            target=base/'site/dc-transit/parking/snapshots/release';target.mkdir(parents=True)
+            (target/'manifest.json').write_text(content);(target/'cluster_kpis.csv').write_text('old data')
+            with self.assertRaisesRegex(ValueError,'Immutable snapshot result'):export(snapshot,base/'site')
+            self.assertEqual((target/'cluster_kpis.csv').read_text(),'old data')
+if __name__=='__main__':unittest.main()

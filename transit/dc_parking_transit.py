@@ -28,8 +28,8 @@ def rows(z, name):
 
 def api_key():
     key = os.environ.get('WMATA_API_KEY', '').strip()
-    if not key and (ROOT / '.env').exists():
-        for line in (ROOT / '.env').read_text().splitlines():
+    if not key and (ROOT.parent / '.env').exists():
+        for line in (ROOT.parent / '.env').read_text().splitlines():
             name, sep, value = line.partition('=')
             if sep and name.strip() == 'WMATA_API_KEY':
                 key = value.strip().strip('\"\'')

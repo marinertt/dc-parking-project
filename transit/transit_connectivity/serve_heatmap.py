@@ -29,7 +29,7 @@ def main():
     args = parser.parse_args()
     output = Path(__file__).resolve().parent / 'output'
     if not (output / 'dc_transit_heatmap.html').is_file():
-        parser.error('Heatmap missing: build transit_connectivity/output/dc_transit_heatmap.html first.')
+        parser.error('Heatmap missing: build transit/transit_connectivity/output/dc_transit_heatmap.html first.')
     handler = partial(MapHandler, directory=str(output))
     with ThreadingHTTPServer(('127.0.0.1', args.port), handler) as server:
         url = f'http://127.0.0.1:{server.server_port}/dc_transit_heatmap.html'

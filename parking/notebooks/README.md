@@ -1,0 +1,11 @@
+# Parking notebooks
+
+- [00 · Sources and verification](00_sources_and_verification.ipynb): exact snapshot, IDs, hashes, metadata, extraction limits.
+- [01 · Neighborhood calculations](01_neighborhood_calculations.ipynb): assignment, totals, reporting, population benchmark, chart.
+- [02 · Limits and field audit](02_limits_outliers_and_field_audit.ipynb): outliers, boundaries, Fourth Street SW, pending field sample.
+- Run in order; Python 3.13 recommended.
+- Input archive restored from the public immutable snapshot if absent; SHA-256 verified.
+- `DC_PARKING_ROOT`: optional repository-root override.
+- `DC_PARKING_SNAPSHOT`: optional explicit alternative snapshot; compare vintages before publishing.
+- [Parking guide](../README.md).
+- [Sibling Public Transport notebooks](../../transit/notebooks/README.md).

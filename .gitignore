@@ -12,9 +12,12 @@ __pycache__/
 .ipynb_checkpoints/
 .pytest_cache/
 # Downloaded inputs and generated results
-transit_data/
-/transit_connectivity/inputs/
-/transit_connectivity/output/
+/transit/transit_data/
+/transit/transit_connectivity/inputs/
+/transit/transit_connectivity/output/
 /dc_parking_runs/
-/transit_results/
+/transit/transit_results/
 field_counts.csv
+
+# Parking inputs; publish only a reviewed immutable snapshot archive
+/parking/data/

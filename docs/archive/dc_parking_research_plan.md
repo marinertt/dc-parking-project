@@ -1,4 +1,4 @@
-> Historical archive. Current instructions: [project README](../../README.md) and [math notebooks](../../notebooks/README.md).
+> Historical archive. Current instructions: [project README](../../README.md) and [math notebooks](../../transit/notebooks/README.md).
 
 # What replaces a parking space on the Southwest Waterfront?
 

@@ -2,8 +2,8 @@
 
 - [Live map](https://www.sparktacus.io/dc-transit/)
 - [Calculation notebooks](../notebooks/README.md)
-- [Formula reference](../docs/CALCULATIONS.md)
-- [Sources / licenses](../docs/SOURCES.md)
+- [Formula reference](../../docs/CALCULATIONS.md)
+- [Sources / licenses](../../docs/SOURCES.md)
 
 ## Pipeline
 
@@ -24,26 +24,26 @@
 - Full walking-network preprocessing can take several minutes.
 
 ```sh
-python3 dc_parking_transit.py --download
-python3 transit_connectivity/download_inputs.py
-python3 transit_connectivity/download_extras.py
-python3 transit_connectivity/download_landuse.py
-python3 transit_connectivity/download_population.py
-python3 transit_connectivity/classify_landuse.py
-python3 transit_connectivity/model_population.py
-python3 transit_connectivity/build_heatmap.py --project .
-python3 transit_connectivity/serve_heatmap.py
+python3 transit/dc_parking_transit.py --download
+python3 transit/transit_connectivity/download_inputs.py
+python3 transit/transit_connectivity/download_extras.py
+python3 transit/transit_connectivity/download_landuse.py
+python3 transit/transit_connectivity/download_population.py
+python3 transit/transit_connectivity/classify_landuse.py
+python3 transit/transit_connectivity/model_population.py
+python3 transit/transit_connectivity/build_heatmap.py --project transit
+python3 transit/transit_connectivity/serve_heatmap.py
 ```
 
-- Download WMATA bus/rail GTFS with `dc_parking_transit.py`; run `python3 dc_parking_transit.py --help` for supported arguments.
+- Download WMATA bus/rail GTFS with `dc_parking_transit.py`; run `python3 transit/dc_parking_transit.py --help` for supported arguments.
 - Inspect downloader help/source before a fresh rebuild; large caches are excluded from Git.
 
 ## Refresh from caches
 
 ```sh
-python3 transit_connectivity/refresh_landuse_map.py
-python3 transit_connectivity/refresh_population_map.py
-python3 transit_connectivity/refresh_ratios.py
+python3 transit/transit_connectivity/refresh_landuse_map.py
+python3 transit/transit_connectivity/refresh_population_map.py
+python3 transit/transit_connectivity/refresh_ratios.py
 ```
 
 - `refresh_ratios.py`: rebuild map / exports from the existing payload; no redownload.
@@ -82,8 +82,8 @@ python3 transit_connectivity/refresh_ratios.py
 
 ## Historical material
 
-- [Original detailed methodology](../docs/archive/transit_methodology_history.md): historical record; some UI descriptions are superseded.
-- [Original parking research plan](../docs/archive/dc_parking_research_plan.md).
+- [Original detailed methodology](../../docs/archive/transit_methodology_history.md): historical record; some UI descriptions are superseded.
+- [Original parking research plan](../../docs/archive/dc_parking_research_plan.md).
 
 - Ratio range controls: optional inclusive minimum / maximum; blank bounds show all streets. Applied ranges select calculated numeric ratios; no-service and missing-ratio streets remain distinct on the unfiltered map.
 
