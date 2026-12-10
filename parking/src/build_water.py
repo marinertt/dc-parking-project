@@ -25,7 +25,7 @@ def build(raw,metadata,provenance,output):
     info=json.loads(Path(provenance).read_text());info.update(metadata_sha256=hashlib.sha256(Path(metadata).read_bytes()).hexdigest(),display_only=True,simplification_metres=1.0,output_sha256=hashlib.sha256(target.read_bytes()).hexdigest(),feature_metadata='FEATURECODE, DESCRIPTION, CAPTUREYEAR in the original DC GIS layer',style='Light cyan; opaque mask above area shading, below street vectors')
     (output/'water-source.json').write_text(json.dumps(info,indent=2))
     print('Display water bytes:',target.stat().st_size)
-    for name,point in [('Potomac',(-77.055,38.88)),('Potomac south',(-77.03,38.85)),('Anacostia',(-76.991,38.873))]:print(name,water.covers(shapely.Point(*point)))
+    for name,point in [('Potomac',(-77.056934,38.889325)),('Potomac south',(-77.03,38.85)),('Anacostia',(-77.002,38.87))]:print(name,water.covers(shapely.Point(*point)))
     return document
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('raw',type=Path);p.add_argument('metadata',type=Path);p.add_argument('provenance',type=Path);p.add_argument('output',type=Path);p.add_argument('--transit-assets',type=Path);a=p.parse_args();build(a.raw,a.metadata,a.provenance,a.output)
