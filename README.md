@@ -2,7 +2,7 @@
 
 - **[Open the research tabs](https://www.sparktacus.io/dc-transit/)**
 - [Public Transport](https://www.sparktacus.io/dc-transit/#public-transport): residents relative to nearby bus/rail service.
-- [Parking](https://www.sparktacus.io/dc-transit/#parking): reported supply, source coverage, and verification gaps.
+- [Parking](https://www.sparktacus.io/dc-transit/#parking): mapped curb length, administrative evidence, and verification gaps.
 - [Website source](https://github.com/marinertt/marinertt.github.io/tree/main/dc-transit).
 
 ## Two areas, matching tabs
@@ -18,7 +18,8 @@
 
 - **Transit ratio:** whole adjacent block residents ÷ walk-adjusted hourly departures.
 - Block population repeats across faces; never sum repeated numerators as unique people served.
-- **Parking supply:** reported DDOT curb counts; many records have no quantity.
+- **Parking:** mapped curb length, including records with missing quantities; no conversion into spaces.
+- [Current length method](parking/docs/LENGTH.md).
 - Meter counts overlap curb data; never add the two sources.
 - Facility licenses are leads, not verified distinct public garages or capacity.
 - **Current parking availability / occupancy:** not measured.

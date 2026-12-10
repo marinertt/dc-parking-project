@@ -29,3 +29,11 @@
 - Preserved `/dc-transit/map.html` and old aggregate downloads for compatibility.
 - Short current READMEs; detailed historical specs remain archived.
 - Source ZIP and matching KPI/map files grouped under one immutable snapshot ID.
+
+## Curb-length map redesign
+
+- Transit-style sidebar, full-height map, advanced options, and legend.
+- Replaced quantity-based display with mapped curb length; no space conversion.
+- Added independent side lengths, boundary clipping, overlap removal, and a length ledger.
+- Fourth Street SW missing-count records now contribute measured length on both sides.
+- Current derivation: `src/lengths.py`; notebook 03; versioned `20261210-curb-length` release.

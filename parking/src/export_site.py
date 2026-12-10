@@ -1,6 +1,6 @@
 """Export one reviewed parking snapshot to its sibling website directory."""
 from pathlib import Path
-import argparse,hashlib,json,shutil,zipfile
+import argparse,gzip,hashlib,json,shutil,zipfile
 
 def export(snapshot,site_root):
     snapshot=Path(snapshot);site_root=Path(site_root);project=Path(__file__).resolve().parents[2]
@@ -13,11 +13,14 @@ def export(snapshot,site_root):
             if hashlib.sha256((snapshot/filename).read_bytes()).hexdigest()!=expected:raise ValueError('Source hash mismatch: '+filename)
     destination=site_root/'dc-transit/parking';target=destination/'snapshots'/sid;target.mkdir(parents=True,exist_ok=True)
     if (target/'manifest.json').exists() and (target/'manifest.json').read_bytes()!=(snapshot/'manifest.json').read_bytes():raise ValueError('Immutable snapshot manifest changed; use a new snapshot ID')
-    for name in ['parking.json.gz','cluster_kpis.csv','assignments.csv','large_curb_counts.csv','field_audit_sample.csv','boundary_sensitivity.csv','verification.json']:
+    for name in ['parking.json.gz','cluster_kpis.csv','assignments.csv','large_curb_counts.csv','field_audit_sample.csv','boundary_sensitivity.csv','verification.json','cluster_lengths.csv','curb_lengths.csv']:
         if (target/name).exists() and (target/name).read_bytes()!=(results/name).read_bytes():raise ValueError('Immutable snapshot result changed; use a new snapshot ID: '+name)
+    if not (results/'cluster_lengths.csv').is_file() or not (results/'curb_lengths.csv').is_file():raise ValueError('Build a curb-length release before publishing the current map')
+    with gzip.open(results/'parking.json.gz','rt') as stream:payload=json.load(stream)
+    if payload.get('schema_version')!=2:raise ValueError('The current map requires a curb-length payload')
     for p in (project/'parking/web').iterdir():shutil.copy2(p,destination/p.name)
     shutil.copy2(project/'transit/transit_connectivity/assets/leaflet.js',destination/'leaflet.js')
-    for name in ['parking.json.gz','cluster_kpis.csv','assignments.csv','large_curb_counts.csv','field_audit_sample.csv','boundary_sensitivity.csv','verification.json']:shutil.copy2(results/name,target/name)
+    for name in ['parking.json.gz','cluster_kpis.csv','assignments.csv','large_curb_counts.csv','field_audit_sample.csv','boundary_sensitivity.csv','verification.json','cluster_lengths.csv','curb_lengths.csv']:shutil.copy2(results/name,target/name)
     shutil.copy2(snapshot/'manifest.json',target/'manifest.json')
     # Fixed metadata makes identical source content produce an identical archive.
     with zipfile.ZipFile(target/'source-data.zip','w',compression=zipfile.ZIP_DEFLATED,compresslevel=9) as archive:

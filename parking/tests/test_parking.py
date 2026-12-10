@@ -3,6 +3,8 @@ from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'src'))
 from analyze import quantity,rate
 from export_site import export
+from lengths import union_length,evidence,linear
+from shapely.geometry import LineString,Point,GeometryCollection
 class QuantityTests(unittest.TestCase):
     def test_missing_is_not_zero(self):
         self.assertEqual(quantity(None),('missing',None));self.assertEqual(quantity(''),('missing',None));self.assertEqual(quantity(0),('zero',0))
@@ -34,4 +36,18 @@ class ImmutableReleaseTests(unittest.TestCase):
             (target/'manifest.json').write_text(content);(target/'cluster_kpis.csv').write_text('old data')
             with self.assertRaisesRegex(ValueError,'Immutable snapshot result'):export(snapshot,base/'site')
             self.assertEqual((target/'cluster_kpis.csv').read_text(),'old data')
+class CurbLengthTests(unittest.TestCase):
+    def test_duplicate_source_geometry_counted_once(self):
+        g=LineString([(0,0),(10,0)])
+        self.assertAlmostEqual(union_length([g,g]),10)
+    def test_two_distinct_street_sides_both_count(self):
+        left=LineString([(0,0),(10,0)]);right=LineString([(0,5),(10,5)])
+        self.assertAlmostEqual(union_length([left,right]),20)
+    def test_missing_quantity_does_not_hide_permit_curb(self):
+        self.assertEqual(evidence({'RPP_ZONE':'6','PARKING_SPACES':None}),'permit_zone')
+        self.assertEqual(evidence({'RPP_ZONE':'6','PARKING_SPACES':10}),'permit_zone')
+    def test_mixed_dimension_intersection_keeps_only_line(self):
+        g=GeometryCollection([Point(0,0),LineString([(0,0),(10,0)])])
+        self.assertEqual(linear(g).geom_type,'LineString');self.assertAlmostEqual(linear(g).length,10)
 if __name__=='__main__':unittest.main()
+

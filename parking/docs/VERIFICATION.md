@@ -1,3 +1,5 @@
+> Current map: [mapped curb length](LENGTH.md). The original quantity audit below remains valid source evidence but is no longer the default comparison.
+
 # Source and calculation verification · December 10, 2026
 
 ## Status

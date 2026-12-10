@@ -1,4 +1,4 @@
-# Parking supply evidence by planning cluster
+# Parking curb length by planning cluster
 
 - **[Parking tab](https://www.sparktacus.io/dc-transit/#parking)**
 - [Executed notebooks](notebooks/README.md).
@@ -8,9 +8,14 @@
 
 ## This release
 
+- **Current map: curb length only**, not space counts.
+- [Length method and layout](docs/LENGTH.md).
+- [Current executed length notebook](notebooks/03_curb_length.ipynb).
+- Same sidebar / full-height-map layout as Public Transport.
+
 - Dated administrative supply evidence; **not available spaces now**.
 - All curb records displayed, including missing-count records.
-- Reported quantity, missingness, and resident-normalized rate shown together.
+- Mapped curb length and metres per 1,000 residents; both sides included.
 - License leads and permit centerlines have separate symbols.
 - No inferred public garage capacities, occupancy, or vacancies.
 
@@ -62,10 +67,14 @@ python3 parking/src/analyze.py parking/data/NEW_SNAPSHOT_ID
 ## Publish a reviewed snapshot
 
 ```sh
-python3 parking/src/export_site.py parking/data/20261210-source-audit --site-root /path/to/marinertt.github.io
+python3 parking/src/lengths.py parking/data/20261210-source-audit parking/data/20261210-curb-length
+python3 parking/src/export_site.py parking/data/20261210-curb-length --site-root /path/to/marinertt.github.io
 ```
 
 - Exports app code, exact source ZIP, aggregate payload, CSVs, manifest, and index.
 - Archive metadata fixed for reproducibility; identical inputs produce identical SHA-256.
 - Run site checks / browser checks before committing the site.
 - Update the pinned notebook archive hash when introducing a new snapshot.
+
+- Notebooks 00–02 retain the original source/count audit. Notebook 03 documents the current length map.
+- Current app export requires the length release; the earlier count-audit payload is not used by the redesigned map.

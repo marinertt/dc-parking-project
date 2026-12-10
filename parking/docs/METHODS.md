@@ -1,3 +1,5 @@
+> Current map: **curb length only**. See [length calculations and layout](LENGTH.md). The quantity-based audit below is retained as historical source verification.
+
 # Parking calculations and display
 
 ## Spatial assignment

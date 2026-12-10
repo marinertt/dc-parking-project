@@ -1,5 +1,8 @@
 # Parking notebooks
 
+- **Current map: [03 · Curb length](03_curb_length.ipynb).**
+- 00–02: preserved source/count audit; not the current map measure.
+
 - [00 · Sources and verification](00_sources_and_verification.ipynb): exact snapshot, IDs, hashes, metadata, extraction limits.
 - [01 · Neighborhood calculations](01_neighborhood_calculations.ipynb): assignment, totals, reporting, population benchmark, chart.
 - [02 · Limits and field audit](02_limits_outliers_and_field_audit.ipynb): outliers, boundaries, Fourth Street SW, pending field sample.
