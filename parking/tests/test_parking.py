@@ -50,4 +50,3 @@ class CurbLengthTests(unittest.TestCase):
         g=GeometryCollection([Point(0,0),LineString([(0,0),(10,0)])])
         self.assertEqual(linear(g).geom_type,'LineString');self.assertAlmostEqual(linear(g).length,10)
 if __name__=='__main__':unittest.main()
-
