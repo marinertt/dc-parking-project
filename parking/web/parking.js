@@ -2,7 +2,7 @@
 const $=id=>document.getElementById(id),fmt=(v,d=0)=>v===null||v===undefined?'—':Number(v).toLocaleString(undefined,{maximumFractionDigits:d});
 const evidenceNames={permit_zone:'Permit-zone record',paid_policy:'Paid / timed policy',inventory_only:'Inventory · rules unresolved',needs_review:'Policy needs review'};
 const evidenceColors={permit_zone:'#746195',paid_policy:'#007e79',inventory_only:'#9aa3b1',needs_review:'#bc8547'};
-const areaColors=['#fff6d9','#b8dfd2','#87cad8','#5ba9d4','#3561c0','#2545ad'];
+const areaColors=['#fff4d1','#f4d89a','#eeb56f','#d98755','#af5647','#753b4f'];
 let payload,index,map,clusterLayer,curbLayer,licenseLayer,rppLayer,selected='all',renderer,tile;
 const sourceLayers={curbs:'DCGIS_DATA/Transportation_Parking_WebMercator/MapServer/0',licenses:'FEEDS/DCRA/MapServer/0',rpp:'DCGIS_DATA/Transportation_Parking_WebMercator/MapServer/79'};
 const urlFor=(kind,id)=>'https://maps2.dcgis.dc.gov/dcgis/rest/services/'+sourceLayers[kind]+'/query?where=OBJECTID%3D'+Number(id)+'&outFields=*&f=pjson';

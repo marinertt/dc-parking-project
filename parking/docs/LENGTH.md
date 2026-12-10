@@ -65,3 +65,5 @@
 - Total-length bands (km): <25; 25–<50; 50–<75; 75–<100; 100–<150; 150+.
 - Fixed descriptive bands; numerical metrics do not change.
 - Zero opacity: legend says area shading is off.
+
+- Area palette: warm buff → gold → terracotta → burgundy, distinct from water and the cooler curb-line colors.
