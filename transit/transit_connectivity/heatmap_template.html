@@ -62,13 +62,15 @@ details{margin-top:20px;border-top:1px solid var(--line);padding-top:14px;font-s
 </aside><section class="map-wrap" aria-label="Interactive map of transit connectivity by DC blockface">
 <div id="map"></div><div class="map-title"><strong id="mapMeasureTitle">Transit connectivity / 0–100</strong><span id="mapWindow">Loading scheduled service…</span></div>
 <details class="legend" id="mapLegend" open><summary>Map legends</summary><b id="legendTitle">Modeled household residents / block</b><div class="swatches" id="legendSwatches"><i style="background:#eee9f7"></i><i style="background:#c7b4de"></i><i style="background:#9d7fc0"></i><i style="background:#76539f"></i><i style="background:#4c2c74"></i></div><div class="legend-ticks" id="legendTicks"><span>0</span><span>100</span><span>500</span><span>1,000</span><span>2,000</span><span>+</span></div><div style="margin-top:9px"><span class="unknown" id="legendUnknownMark"></span><span id="legendUnknown">No matched housing estimate</span></div>
-<div id="transitOverlayLegend" class="overlay-legend"><b id="streetLegendTitle">Street transit access / 0–100</b><div id="streetRanges" class="range-key lines"></div><div class="legend-note" id="streetLegendNote">Red: weaker access. Blue: stronger access.</div><div id="zeroServiceLegend" style="margin-top:7px" hidden><span class="zero-key"></span>Positive residents / zero service</div><div style="margin-top:7px"><span class="unknown"></span>Unknown / not applicable</div></div></details>
+<p class="legend-note"><i style="display:inline-block;width:18px;height:9px;background:#d8eef4;border:1px solid #82b5c5"></i> Water · not a data value</p><div id="transitOverlayLegend" class="overlay-legend"><b id="streetLegendTitle">Street transit access / 0–100</b><div id="streetRanges" class="range-key lines"></div><div class="legend-note" id="streetLegendNote">Red: weaker access. Blue: stronger access.</div><div id="zeroServiceLegend" style="margin-top:7px" hidden><span class="zero-key"></span>Positive residents / zero service</div><div style="margin-top:7px"><span class="unknown"></span>Unknown / not applicable</div></div></details>
 <div id="loading"><div>Building your citywide map…<p class="muted" style="font-size:13px">Loading blockfaces and scheduled service</p><div id="error"></div></div></div>
 </section></main>
 <script>__LEAFLET_JS__</script>
 <script>
 'use strict';
 const encoded='__PAYLOAD__';
+const waterGeometry=__WATER_GEOMETRY__;
+let waterLayer;
 const $=id=>document.getElementById(id);
 const escapeHTML=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const color=score=>streetColor(score);
@@ -275,7 +277,7 @@ async function boot(){
   data=JSON.parse(await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).text());
   for(let i=0;i<data.meta.scenarios.length;i++){const o=document.createElement('option');o.value=i;o.textContent=data.meta.scenarios[i].label;$('scenario').appendChild(o);}$('scenario').value='2';
   map=L.map('map',{preferCanvas:true,zoomControl:true}).setView([38.902,-77.020],12);
-  map.createPane('populationPane').style.zIndex='410';map.createPane('selectionPane').style.zIndex='415';map.createPane('transitPane').style.zIndex='420';
+  map.createPane('populationPane').style.zIndex='410';map.createPane('selectionPane').style.zIndex='415';map.createPane('transitPane').style.zIndex='420';map.createPane('waterPane').style.zIndex='412';map.getPane('waterPane').style.pointerEvents='none';waterLayer=L.geoJSON(waterGeometry,{pane:'waterPane',interactive:false,style:{fillColor:'#d8eef4',fillOpacity:1,color:'#82b5c5',weight:.6}}).addTo(map);map.attributionControl.addAttribution('Water: <a href="https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Environment_Water/MapServer/24">DC GIS</a>');
   blockRenderer=L.canvas({pane:'populationPane',padding:.3,tolerance:0});selectionRenderer=L.canvas({pane:'selectionPane',padding:.3});renderer=new CasedCanvas({pane:'transitPane',padding:.3,tolerance:3});
   const httpViewer=location.protocol==='http:'||location.protocol==='https:';
   tile=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'});

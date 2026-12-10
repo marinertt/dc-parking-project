@@ -1,0 +1,19 @@
+{
+  "source": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Environment_Water/MapServer/24",
+  "downloaded_at": "2026-12-10T22:58:24.307614+00:00",
+  "features": 1293,
+  "sha256": "c8f3689a217ad0d8f6c3f116034c76d6e37100bc2151a0c8748aaed0435e6664",
+  "query": {
+    "where": "1=1",
+    "geometry": "-77.2,38.70,-76.8,39.07",
+    "geometryType": "esriGeometryEnvelope",
+    "inSR": 4326,
+    "spatialRel": "esriSpatialRelIntersects"
+  },
+  "metadata_sha256": "71d72dce573c52cab1c9c42a84597087f78ff2da6adafcb96d32bbfc1f279172",
+  "display_only": true,
+  "simplification_metres": 1.0,
+  "output_sha256": "033f29686fd546902e600d755496b94edfeeefbe256c6f816e8c35ecad341c08",
+  "feature_metadata": "FEATURECODE, DESCRIPTION, CAPTUREYEAR in the original DC GIS layer",
+  "style": "Light cyan; opaque mask above area shading, below street vectors"
+}

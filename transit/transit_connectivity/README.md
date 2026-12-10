@@ -93,3 +93,5 @@ python3 transit/transit_connectivity/refresh_ratios.py
 - Advanced filters: bus/rail, optional ratio ranges, resident-count source, match quality, map appearance, composite-score options.
 - Map appearance: street color/thickness, block opacity, basemap.
 - Advanced sections start collapsed; closing a section preserves settings.
+
+- Water: separate light-cyan DC GIS mask above population shading, below streets; display only. Source provenance in `assets/water-source.json`.

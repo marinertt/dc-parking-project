@@ -67,3 +67,12 @@
 - Zero opacity: legend says area shading is off.
 
 - Area palette: warm buff → gold → terracotta → burgundy, distinct from water and the cooler curb-line colors.
+
+## Water display
+
+- Separate light-cyan water mask, not a length/population value.
+- Source: DC GIS Waterbodies, Environment_Water layer 24.
+- Mask above neighborhood fills, below street vectors; metrics and boundaries used for calculations unchanged.
+- Display simplified by 1 metre with topology preserved; raw-source hash and query in `web/water-source.json`.
+- Same water color on Public Transport; local transit HTML embeds the mask.
+- Rebuild: `python3 parking/src/build_water.py RAW_GEOJSON METADATA_JSON PROVENANCE_JSON parking/web --transit-assets transit/transit_connectivity/assets`.

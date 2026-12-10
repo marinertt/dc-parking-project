@@ -318,7 +318,7 @@ def write_outputs(payload,output):
     (output/'manifest.json').write_text(json.dumps(metadata,indent=2))
     encoded=base64.b64encode(gzip.compress(json.dumps(payload,separators=(',',':')).encode())).decode()
     template=(ROOT/'heatmap_template.html').read_text()
-    page=template.replace('__LEAFLET_CSS__',(ROOT/'assets/leaflet.css').read_text()).replace('__LEAFLET_JS__',(ROOT/'assets/leaflet.js').read_text()).replace('__PAYLOAD__',encoded)
+    page=template.replace('__LEAFLET_CSS__',(ROOT/'assets/leaflet.css').read_text()).replace('__LEAFLET_JS__',(ROOT/'assets/leaflet.js').read_text()).replace('__PAYLOAD__',encoded).replace('__WATER_GEOMETRY__',(ROOT/'assets/water.geojson').read_text())
     (output/'dc_transit_heatmap.html').write_text(page)
     (output/'heatmap_data.json.gz').write_bytes(gzip.compress(json.dumps(payload,separators=(',',':')).encode()))
     return page
