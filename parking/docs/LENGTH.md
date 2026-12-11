@@ -79,3 +79,9 @@
 
 - Default measure: curb metres per 1,000 residents. Lower ratios are more severe; no arithmetic values or thresholds changed.
 - Relative parking pressure is a supply/resident indicator, not observed competition or occupancy. Total-length mode remains available and is explicitly not population-normalized.
+
+## Access-reviewed update
+
+- Current default excludes controlled and unresolved installation segments.
+- [Access method, reconciliation, evidence, and limits](ACCESS.md).
+- Full cluster population is retained; remaining curb is not certified unrestricted.

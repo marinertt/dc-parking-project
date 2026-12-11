@@ -14,7 +14,7 @@
 - Same sidebar / full-height-map layout as Public Transport.
 
 - Dated administrative supply evidence; **not available spaces now**.
-- All curb records displayed, including missing-count records.
+- Missing-count curb records retained; access-reviewed site segments excluded by default.
 - Mapped curb length and metres per 1,000 residents; both sides included.
 - License leads and permit centerlines have separate symbols.
 - No inferred public garage capacities, occupancy, or vacancies.
@@ -68,7 +68,7 @@ python3 parking/src/analyze.py parking/data/NEW_SNAPSHOT_ID
 
 ```sh
 python3 parking/src/lengths.py parking/data/20261210-source-audit parking/data/20261210-curb-length
-python3 parking/src/export_site.py parking/data/20261210-curb-length --site-root /path/to/marinertt.github.io
+python3 parking/src/export_site.py parking/data/20261210-access-reviewed --site-root /path/to/marinertt.github.io
 ```
 
 - Exports app code, exact source ZIP, aggregate payload, CSVs, manifest, and index.
@@ -80,3 +80,9 @@ python3 parking/src/export_site.py parking/data/20261210-curb-length --site-root
 - Current app export requires the length release; the earlier count-audit payload is not used by the redesigned map.
 
 - Default map measure: curb metres per 1,000 residents. Red = lower ratio / greater relative pressure; muted colors = higher ratio.
+
+## Access-reviewed update
+
+- Current default excludes controlled and unresolved installation segments.
+- [Access method, reconciliation, evidence, and limits](docs/ACCESS.md).
+- Full cluster population is retained; remaining curb is not certified unrestricted.

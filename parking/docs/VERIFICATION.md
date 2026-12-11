@@ -58,3 +58,9 @@
 - Field occupancy / vacancies; no live availability claim.
 - Boundary-sensitive population allocation using building/entrance evidence, if needed.
 - Counts of records retrieved are not evidence that the source inventories all real parking.
+
+## Access-reviewed update
+
+- Current default excludes controlled and unresolved installation segments.
+- [Access method, reconciliation, evidence, and limits](ACCESS.md).
+- Full cluster population is retained; remaining curb is not certified unrestricted.

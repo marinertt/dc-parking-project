@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "policy": "Exclude documented controlled-access interiors and unresolved installation/boundary segments from the default comparison. Outside these masks is not certified public access.",
+  "boundary_review_metres": 1.0,
+  "sites": [
+    {
+      "site_id": "MilitaryPly_1",
+      "name": "Nebraska Avenue Complex",
+      "status": "access_review",
+      "checked_on": "2026-12-10",
+      "evidence_url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Property_and_Land/MapServer/11",
+      "reason": "Mapped military/security installation; current site-specific general-parking access not independently confirmed.",
+      "boundary_source": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Property_and_Land/MapServer/11"
+    },
+    {
+      "site_id": "MilitaryPly_2",
+      "name": "Armed Forces Retirement Home",
+      "status": "restricted",
+      "checked_on": "2026-12-10",
+      "evidence_url": "https://www.afrh.gov/sites/default/files/AFRH-W%20Resident%20Guide%20%28Mar.%202025%29.pdf",
+      "reason": "Resident/staff sponsorship and visitor pass required; not general street parking.",
+      "boundary_source": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Property_and_Land/MapServer/11"
+    },
+    {
+      "site_id": "MilitaryPly_3",
+      "name": "U.S. Naval Observatory",
+      "status": "access_review",
+      "checked_on": "2026-12-10",
+      "evidence_url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Property_and_Land/MapServer/11",
+      "reason": "Mapped military/security installation; current site-specific general-parking access not independently confirmed.",
+      "boundary_source": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Property_and_Land/MapServer/11"
+    },
+    {
+      "site_id": "MilitaryPly_4",
+      "name": "Fort Leslie J. McNair",
+      "status": "restricted",
+      "checked_on": "2026-12-10",
+      "evidence_url": "https://home.army.mil/jbmhh/teamJBMHH/about/Base/access-gate-info",
+      "reason": "Installation access requires authorization / visitor vetting; not unrestricted public parking.",
+      "boundary_source": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Property_and_Land/MapServer/11"
+    },
+    {
+      "site_id": "MilitaryPly_5",
+      "name": "Joint Base Anacostia Bolling",
+      "status": "restricted",
+      "checked_on": "2026-12-10",
+      "evidence_url": "https://www.jbab.jb.mil/About/Visitors-Base-Access/",
+      "reason": "Closed installation; authorized access and visitor procedures.",
+      "boundary_source": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Property_and_Land/MapServer/11"
+    },
+    {
+      "site_id": "MilitaryPly_6",
+      "name": "Washington Navy Yard",
+      "status": "restricted",
+      "checked_on": "2026-12-10",
+      "evidence_url": "https://ndw.cnic.navy.mil/Installations/NSA-Washington/About/Installation-Guide/Hot-Topics/Traffic-and-Parking-Policies/",
+      "reason": "Visitor access and parking placard controls; special authorized-user/event exceptions do not establish general access.",
+      "boundary_source": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Property_and_Land/MapServer/11"
+    },
+    {
+      "site_id": "MilitaryPly_7",
+      "name": "U.S. Naval Research Laboratory",
+      "status": "restricted",
+      "checked_on": "2026-12-10",
+      "evidence_url": "https://www.nrl.navy.mil/Contact-Us/Visitor-Information/",
+      "reason": "Controlled-access facility; prior arrangements and visitor check-in.",
+      "boundary_source": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Property_and_Land/MapServer/11"
+    },
+    {
+      "site_id": "MilitaryPly_8",
+      "name": "Marine Barracks Washington",
+      "status": "access_review",
+      "checked_on": "2026-12-10",
+      "evidence_url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Property_and_Land/MapServer/11",
+      "reason": "Mapped military/security installation; current site-specific general-parking access not independently confirmed.",
+      "boundary_source": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Property_and_Land/MapServer/11"
+    },
+    {
+      "site_id": "MilitaryPly_9",
+      "name": "US Coast Guard Headquarters",
+      "status": "restricted",
+      "checked_on": "2026-12-10",
+      "evidence_url": "https://www.dcms.uscg.mil/Our-Organization/LOGCOM/Bases/Base-NCR/Visitor/",
+      "reason": "Secure campus; visitors require sponsorship, registration, and escort.",
+      "boundary_source": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Property_and_Land/MapServer/11"
+    }
+  ]
+}

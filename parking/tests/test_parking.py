@@ -49,4 +49,19 @@ class CurbLengthTests(unittest.TestCase):
     def test_mixed_dimension_intersection_keeps_only_line(self):
         g=GeometryCollection([Point(0,0),LineString([(0,0),(10,0)])])
         self.assertEqual(linear(g).geom_type,'LineString');self.assertAlmostEqual(linear(g).length,10)
+class AccessTests(unittest.TestCase):
+    def test_crossing_preserves_outside_and_partitions_length(self):
+        from access import split_access
+        from shapely.geometry import box
+        parts=split_access(LineString([(-5,0),(15,0)]),box(1,-2,9,2),box(0,-2,10,2).difference(box(1,-2,9,2)))
+        self.assertAlmostEqual(parts['candidate'].length,10)
+        self.assertAlmostEqual(parts['restricted'].length,8)
+        self.assertAlmostEqual(parts['access_review'].length,2)
+        self.assertAlmostEqual(sum(g.length for g in parts.values()),20)
+    def test_internal_curb_is_never_candidate(self):
+        from access import split_access
+        from shapely.geometry import box
+        parts=split_access(LineString([(2,0),(8,0)]),box(1,-2,9,2),box(0,-2,10,2).difference(box(1,-2,9,2)))
+        self.assertTrue(parts['candidate'].is_empty)
+        self.assertAlmostEqual(parts['restricted'].length,6)
 if __name__=='__main__':unittest.main()

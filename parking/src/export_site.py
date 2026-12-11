@@ -11,17 +11,22 @@ def export(snapshot,site_root):
     for source in manifest['sources']:
         for filename,expected in [(source['layer']+'.geojson',source['sha256']),(source['layer']+'-metadata.json',source['metadata_sha256'])]:
             if hashlib.sha256((snapshot/filename).read_bytes()).hexdigest()!=expected:raise ValueError('Source hash mismatch: '+filename)
+    for filename,expected in manifest.get('access_files',{}).items():
+        if hashlib.sha256((snapshot/filename).read_bytes()).hexdigest()!=expected:raise ValueError('Access source hash mismatch')
     destination=site_root/'dc-transit/parking';target=destination/'snapshots'/sid;target.mkdir(parents=True,exist_ok=True)
     if (target/'manifest.json').exists() and (target/'manifest.json').read_bytes()!=(snapshot/'manifest.json').read_bytes():raise ValueError('Immutable snapshot manifest changed; use a new snapshot ID')
-    for name in ['parking.json.gz','cluster_kpis.csv','assignments.csv','large_curb_counts.csv','field_audit_sample.csv','boundary_sensitivity.csv','verification.json','cluster_lengths.csv','curb_lengths.csv']:
+    for name in ['parking.json.gz','cluster_kpis.csv','assignments.csv','large_curb_counts.csv','field_audit_sample.csv','boundary_sensitivity.csv','verification.json','cluster_lengths.csv','curb_lengths.csv','cluster_access.csv','curb_access.csv']:
         if (target/name).exists() and (target/name).read_bytes()!=(results/name).read_bytes():raise ValueError('Immutable snapshot result changed; use a new snapshot ID: '+name)
     if not (results/'cluster_lengths.csv').is_file() or not (results/'curb_lengths.csv').is_file():raise ValueError('Build a curb-length release before publishing the current map')
     with gzip.open(results/'parking.json.gz','rt') as stream:payload=json.load(stream)
-    if payload.get('schema_version')!=2:raise ValueError('The current map requires a curb-length payload')
+    if payload.get('schema_version')!=3:raise ValueError('The current map requires an access-reviewed curb-length payload')
     for p in (project/'parking/web').iterdir():shutil.copy2(p,destination/p.name)
     shutil.copy2(project/'transit/transit_connectivity/assets/leaflet.js',destination/'leaflet.js')
-    for name in ['parking.json.gz','cluster_kpis.csv','assignments.csv','large_curb_counts.csv','field_audit_sample.csv','boundary_sensitivity.csv','verification.json','cluster_lengths.csv','curb_lengths.csv']:shutil.copy2(results/name,target/name)
+    for name in ['parking.json.gz','cluster_kpis.csv','assignments.csv','large_curb_counts.csv','field_audit_sample.csv','boundary_sensitivity.csv','verification.json','cluster_lengths.csv','curb_lengths.csv','cluster_access.csv','curb_access.csv']:shutil.copy2(results/name,target/name)
     shutil.copy2(snapshot/'manifest.json',target/'manifest.json')
+    for filename,expected in manifest.get('access_files',{}).items():
+        if hashlib.sha256((snapshot/filename).read_bytes()).hexdigest()!=expected:raise ValueError('Access source hash mismatch')
+        shutil.copy2(snapshot/filename,target/filename)
     # Fixed metadata makes identical source content produce an identical archive.
     with zipfile.ZipFile(target/'source-data.zip','w',compression=zipfile.ZIP_DEFLATED,compresslevel=9) as archive:
         for p in sorted(snapshot.iterdir()):

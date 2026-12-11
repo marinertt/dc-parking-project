@@ -20,3 +20,9 @@
 - Leaflet 1.9.4 BSD license retained on the website.
 - No Google / reservation-provider data copied into this production snapshot.
 - Original Google, permit, operator, and booking notes are historical leads; not verified capacity claims here.
+
+## Access-reviewed update
+
+- Current default excludes controlled and unresolved installation segments.
+- [Access method, reconciliation, evidence, and limits](ACCESS.md).
+- Full cluster population is retained; remaining curb is not certified unrestricted.

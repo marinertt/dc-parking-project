@@ -12,3 +12,5 @@
 - `DC_PARKING_SNAPSHOT`: optional explicit alternative snapshot; compare vintages before publishing.
 - [Parking guide](../README.md).
 - [Sibling Public Transport notebooks](../../transit/notebooks/README.md).
+
+- [04 · Access review](04_access_review.ipynb): restricted sites, boundary uncertainty, reconciled lengths, Fourth Street regression.

@@ -1,0 +1,89 @@
+"""Separate restricted, unresolved, and outside-reviewed-site curb geometry."""
+from pathlib import Path
+from collections import defaultdict
+import argparse,csv,gzip,hashlib,json,shutil
+import numpy as np
+import shapely
+from shapely.geometry import shape,mapping
+from pyproj import Transformer
+from lengths import GRID,CATEGORIES,linear,union_length,evidence
+STATUSES=('candidate','restricted','access_review')
+def union(items):return shapely.set_precision(linear(shapely.union_all(items,grid_size=GRID)),GRID)
+def split_access(line,restricted,review):
+    r=linear(shapely.intersection(line,restricted,grid_size=GRID))
+    a=linear(shapely.difference(shapely.intersection(line,review,grid_size=GRID),r,grid_size=GRID))
+    c=linear(shapely.difference(line,shapely.union_all([r,a],grid_size=GRID),grid_size=GRID))
+    return {'candidate':c,'restricted':r,'access_review':a}
+def build(parent,destination,boundaries,registry,metadata,provenance):
+    parent=Path(parent);destination=Path(destination)
+    if parent.resolve()==destination.resolve() or parent.resolve() in destination.resolve().parents:raise ValueError('Use a separate sibling release directory')
+    provenance_data=json.loads(Path(provenance).read_text())
+    if hashlib.sha256(Path(boundaries).read_bytes()).hexdigest()!=provenance_data['sha256']:raise ValueError('Boundary provenance hash mismatch')
+    registry_data=json.loads(Path(registry).read_text())
+    boundary_ids=[f['properties']['GIS_ID'] for f in json.loads(Path(boundaries).read_text())['features']]
+    site_ids=[s['site_id'] for s in registry_data['sites']]
+    if len(set(site_ids))!=len(site_ids) or set(boundary_ids)!=set(site_ids):raise ValueError('Boundary/registry IDs differ')
+    if any(s['status'] not in ('restricted','access_review') for s in registry_data['sites']):raise ValueError('Unknown access status')
+    if registry_data['boundary_review_metres']<0:raise ValueError('Negative boundary band')
+    if not destination.exists():shutil.copytree(parent,destination)
+    manifest=json.loads((parent/'manifest.json').read_text());manifest['parent_snapshot_id']=manifest['snapshot_id'];manifest['snapshot_id']=destination.name;manifest['calculation']='curb-length-access-v1'
+    for source in manifest['sources']:
+        if hashlib.sha256((parent/(source['layer']+'.geojson')).read_bytes()).hexdigest()!=source['sha256']:raise ValueError('Source hash mismatch')
+    for source,name in [(boundaries,'restricted-sites.geojson'),(registry,'access-registry.json'),(metadata,'restricted-sites-metadata.json'),(provenance,'restricted-sites-source.json')]:shutil.copy2(source,destination/name)
+    manifest['access_files']={name:hashlib.sha256((destination/name).read_bytes()).hexdigest() for name in ['restricted-sites.geojson','access-registry.json','restricted-sites-metadata.json','restricted-sites-source.json']}
+    (destination/'manifest.json').write_text(json.dumps(manifest,indent=2))
+    registry=json.loads(Path(registry).read_text());sites={s['site_id']:s for s in registry['sites']}
+    with gzip.open(parent/'results/parking.json.gz','rt') as f:payload=json.load(f)
+    fwd=Transformer.from_crs(4326,26985,always_xy=True);inv=Transformer.from_crs(26985,4326,always_xy=True)
+    def transform(g,t):return shapely.transform(shapely.force_2d(g),lambda c:np.column_stack(t.transform(c[:,0],c[:,1])))
+    def projected(f):
+        g=shape(f['geometry'])
+        if not g.is_valid:g=shapely.make_valid(g)
+        return shapely.set_precision(transform(g,fwd),GRID)
+    restricted=[];reviews=[];site_geoms=[];display_sites=[]
+    for feature in json.loads(Path(boundaries).read_text())['features']:
+        site=sites[feature['properties']['GIS_ID']];g=projected(feature);site_geoms.append((site,g))
+        if site['status']=='restricted':
+            restricted.append(g.buffer(-registry['boundary_review_metres']));reviews.append(g.boundary.buffer(registry['boundary_review_metres']))
+        else:reviews.append(g.buffer(registry['boundary_review_metres']))
+        display_sites.append(dict(**site,geometry=mapping(transform(shapely.simplify(g,.3,preserve_topology=True),inv))))
+    restricted=shapely.set_precision(shapely.union_all(restricted),GRID);review=shapely.set_precision(shapely.union_all(reviews).difference(restricted),GRID)
+    clusters=sorted(payload['clusters'],key=lambda c:c['kpi']['cluster_id']);byid={f['properties']['GIS_ID']:f for f in json.loads((parent/'clusters.geojson').read_text())['features']};zones=np.array([projected(byid[c['kpi']['cluster_id']]) for c in clusters],dtype=object);tree=shapely.STRtree(zones)
+    for c in clusters:c['curbs']=[]
+    groups=defaultdict(lambda:defaultdict(lambda:defaultdict(list)));ledger=[];outside=[]
+    for feature in json.loads((parent/'curbs.geojson').read_text())['features']:
+        p=feature['properties'];g=projected(feature);used=shapely.LineString();cat=evidence(p)
+        for idx in sorted(tree.query(g,predicate='intersects')):
+            part=linear(shapely.difference(shapely.intersection(g,zones[idx],grid_size=GRID),used,grid_size=GRID))
+            if part.length<1e-7:continue
+            used=union([used,part]);c=clusters[int(idx)];key=c['kpi']['cluster_id']
+            for status,fragment in split_access(part,restricted,review).items():
+                if fragment.length<1e-7:continue
+                groups[key][status][cat].append(fragment)
+                matches=[site['site_id'] for site,sg in site_geoms if status!='candidate' and sg.buffer(1.001).intersects(fragment)]
+                row=dict(object_id=p['OBJECTID'],cluster_id=key,cluster=c['kpi']['cluster'],address=p.get('BLOCK_ADDRESS_COMBINED') or 'Unnamed curb',access_status=status,site_ids=';'.join(matches),evidence=cat,length_m=fragment.length)
+                ledger.append(row)
+                c['curbs'].append(dict(object_id=p['OBJECTID'],address=row['address'],length_m=fragment.length,source_length_m=g.length,evidence=cat,access_status=status,site_ids=matches,policy=p.get('PTP_POLICY_DESC') or '',rpp_zone=p.get('RPP_ZONE') or '',geometry=mapping(transform(shapely.simplify(fragment,.2,preserve_topology=True),inv))))
+    totals=defaultdict(float);rows=[]
+    for c in clusters:
+        k=c['kpi'];key=k['cluster_id']
+        for status in STATUSES:
+            parts=groups[key][status];length=union_length([g for cat in CATEGORIES for g in parts[cat]])
+            k[status+'_length_m']=length;k[status+'_per_1000']=1000*length/k['residents_2020'] if k['residents_2020'] else None;totals[status+'_length_m']+=length
+            assigned=shapely.LineString()
+            for cat in ['needs_review','paid_policy','permit_zone','inventory_only']:
+                geo=linear(shapely.difference(union(parts[cat]),assigned,grid_size=GRID));assigned=union([assigned,geo]);k[status+'_'+cat+'_length_m']=geo.length
+        delta=sum(k[s+'_length_m'] for s in STATUSES)-k['curb_length_m'];k['access_partition_residual_m']=delta
+        if abs(delta)>max(.5,k['curb_length_m']*1e-5):raise ValueError('Access partition mismatch: '+str((k['cluster'],delta)))
+        totals['partition_residual_m']+=delta
+        rows.append({name:k[name] for name in ['cluster_id','cluster','neighborhood_names','residents_2020','curb_length_m','curb_length_per_1000',*[s+'_length_m' for s in STATUSES],*[s+'_per_1000' for s in STATUSES]]})
+    payload['snapshot_id']=destination.name;payload['source_snapshot_id']=manifest['parent_snapshot_id'];payload['schema_version']=3;payload['clusters']=clusters;payload['restricted_sites']=display_sites
+    payload['summary']['snapshot_id']=destination.name;payload['summary']['access_review']=dict(totals);payload['summary']['access_policy']=registry['policy'];payload['summary']['population_scope']='Full 2020 cluster residents retained; no population subtraction or claim of verified unrestricted access outside reviewed footprints.'
+    payload['summary']['access_registry']=registry;results=destination/'results'
+    for name,records in [('curb_access',ledger),('cluster_access',rows)]:
+        with (results/(name+'.csv')).open('w',newline='') as f:
+            w=csv.DictWriter(f,fieldnames=list(records[0]));w.writeheader();w.writerows(records)
+    (results/'verification.json').write_text(json.dumps(payload['summary'],indent=2));(results/'parking.json.gz').write_bytes(gzip.compress(json.dumps(payload,separators=(',',':'),allow_nan=False).encode(),mtime=0))
+    print(json.dumps(dict(totals),indent=2));print(next(r for r in rows if r['cluster']=='Cluster 9'));return payload
+if __name__=='__main__':
+    p=argparse.ArgumentParser();p.add_argument('parent',type=Path);p.add_argument('destination',type=Path);p.add_argument('boundaries',type=Path);p.add_argument('registry',type=Path);p.add_argument('metadata',type=Path);p.add_argument('provenance',type=Path);a=p.parse_args();build(a.parent,a.destination,a.boundaries,a.registry,a.metadata,a.provenance)

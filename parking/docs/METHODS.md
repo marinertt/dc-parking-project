@@ -49,3 +49,9 @@
 - Field sample: up to three blocks per cluster, seed 20261210, design weight N/n.
 - Field visits completed: zero; no survey correction, precision/recall, or confidence interval published.
 - Current vacancies, time-specific eligible supply, verified public garage capacity: unknown.
+
+## Access-reviewed update
+
+- Current default excludes controlled and unresolved installation segments.
+- [Access method, reconciliation, evidence, and limits](ACCESS.md).
+- Full cluster population is retained; remaining curb is not certified unrestricted.
