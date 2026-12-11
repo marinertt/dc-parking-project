@@ -3,3 +3,5 @@
 #map .leaflet-tile-pane{filter:grayscale(1);opacity:.55}
 
 .legend{width:270px}.range-key{display:grid;grid-template-columns:1fr 1fr;gap:5px 8px;width:230px;max-width:100%;font-size:11px;margin:8px 0}.range-key i{display:inline-block;width:10px;height:8px;margin-right:4px}
+
+#scenarioPanel{margin:18px 0;background:#eef5f1}#scenarioPanel h2{margin:0 0 12px}.scenario-table{table-layout:fixed;margin-top:10px}.scenario-table th:first-child{width:44%}.scenario-table td,.scenario-table th{overflow-wrap:anywhere;padding:7px 4px}.scenario-table td:last-child{font-weight:750}.scenario-row{display:flex;justify-content:space-between;align-items:center;font-size:11px;border-top:1px solid var(--line);padding:5px 0}#scenarioList{max-height:180px;overflow:auto}button:disabled{opacity:.5;cursor:default}#scenarioPanel button{padding:4px 6px;margin:2px 0}#scenarioMapStatus{display:block;color:#9d1d30;font-weight:700;margin-top:4px}#scenarioError{color:#a32d26}

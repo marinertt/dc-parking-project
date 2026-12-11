@@ -88,3 +88,5 @@ python3 parking/src/export_site.py parking/data/20261210-access-expanded --site-
 - Full cluster population is retained; remaining curb is not certified unrestricted.
 
 - Expanded access review: nine installations plus White House streets, Blue Plains process roads, and unresolved Capitol Plaza records; see Notebook 05.
+
+- Parking what-if: select curb sections, compare both ratios, undo/reset. [Method and use](docs/SCENARIOS.md).

@@ -20,6 +20,14 @@ def export(snapshot,site_root):
     if not (results/'cluster_lengths.csv').is_file() or not (results/'curb_lengths.csv').is_file():raise ValueError('Build a curb-length release before publishing the current map')
     with gzip.open(results/'parking.json.gz','rt') as stream:payload=json.load(stream)
     if payload.get('schema_version')!=3:raise ValueError('The current map requires an access-reviewed curb-length payload')
+    for name in ['scenario-sections-v1.json','scenario-sections-v1.json.gz']:
+        source=results/name
+        if not source.exists():raise ValueError('Build selectable scenario sections before publishing')
+        if (target/name).exists() and (target/name).read_bytes()!=source.read_bytes():raise ValueError('Immutable scenario sections changed')
+    scenario=json.loads((results/'scenario-sections-v1.json').read_text())
+    if scenario['access_files']!=manifest.get('access_files') or scenario['source_manifest_sha256']!=hashlib.sha256((snapshot/'manifest.json').read_bytes()).hexdigest():raise ValueError('Scenario input manifest mismatch')
+    if scenario['snapshot_id']!=sid or hashlib.sha256((results/scenario['payload']).read_bytes()).hexdigest()!=scenario['sha256']:raise ValueError('Scenario section source/hash mismatch')
+    for name in ['scenario-sections-v1.json','scenario-sections-v1.json.gz']:shutil.copy2(results/name,target/name)
     for p in (project/'parking/web').iterdir():shutil.copy2(p,destination/p.name)
     shutil.copy2(project/'transit/transit_connectivity/assets/leaflet.js',destination/'leaflet.js')
     for name in ['parking.json.gz','cluster_kpis.csv','assignments.csv','large_curb_counts.csv','field_audit_sample.csv','boundary_sensitivity.csv','verification.json','cluster_lengths.csv','curb_lengths.csv','cluster_access.csv','curb_access.csv']:shutil.copy2(results/name,target/name)

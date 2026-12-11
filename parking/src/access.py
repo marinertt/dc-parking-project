@@ -14,7 +14,7 @@ def split_access(line,restricted,review):
     a=linear(shapely.difference(shapely.intersection(line,review,grid_size=GRID),r,grid_size=GRID))
     c=linear(shapely.difference(line,shapely.union_all([r,a],grid_size=GRID),grid_size=GRID))
     return {'candidate':c,'restricted':r,'access_review':a}
-def build(parent,destination,boundaries,registry,metadata,provenance):
+def build(parent,destination,boundaries,registry,metadata,provenance,section_writer=None):
     parent=Path(parent);destination=Path(destination)
     if parent.resolve()==destination.resolve() or parent.resolve() in destination.resolve().parents:raise ValueError('Use a separate sibling release directory')
     provenance_data=json.loads(Path(provenance).read_text())
@@ -80,6 +80,7 @@ def build(parent,destination,boundaries,registry,metadata,provenance):
         if abs(delta)>max(.5,k['curb_length_m']*1e-5):raise ValueError('Access partition mismatch: '+str((k['cluster'],delta)))
         totals['partition_residual_m']+=delta
         rows.append({name:k[name] for name in ['cluster_id','cluster','neighborhood_names','residents_2020','curb_length_m','curb_length_per_1000',*[s+'_length_m' for s in STATUSES],*[s+'_per_1000' for s in STATUSES]]})
+    if section_writer:section_writer(groups,clusters,inv)
     payload['snapshot_id']=destination.name;payload['source_snapshot_id']=manifest['parent_snapshot_id'];payload['schema_version']=3;payload['clusters']=clusters;payload['restricted_sites']=display_sites
     payload['summary']['snapshot_id']=destination.name;payload['summary']['access_review']=dict(totals);payload['summary']['access_policy']=registry['policy'];payload['summary']['population_scope']='Full 2020 cluster residents retained; no population subtraction or claim of verified unrestricted access outside reviewed footprints.'
     payload['summary']['access_registry']=registry;results=destination/'results'

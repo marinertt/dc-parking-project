@@ -16,3 +16,5 @@
 - [04 · Access review](04_access_review.ipynb): restricted sites, boundary uncertainty, reconciled lengths, Fourth Street regression.
 
 - [05 · Expanded access review](05_expanded_access_review.ipynb): exact restricted-road records, evidence limits, adjacent-street retention.
+
+- Parking what-if: select curb sections, compare both ratios, undo/reset. [06 · What-if math](06_parking_what_if.ipynb).
