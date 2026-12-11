@@ -43,7 +43,8 @@ def build(parent,destination,boundaries,registry,metadata,provenance):
     restricted=[];reviews=[];site_geoms=[];display_sites=[]
     for feature in json.loads(Path(boundaries).read_text())['features']:
         site=sites[feature['properties']['GIS_ID']];g=projected(feature);site_geoms.append((site,g))
-        if site['status']=='restricted':
+        if site.get('geometry_kind')=='source_curbs':pass
+        elif site['status']=='restricted':
             restricted.append(g.buffer(-registry['boundary_review_metres']));reviews.append(g.boundary.buffer(registry['boundary_review_metres']))
         else:reviews.append(g.buffer(registry['boundary_review_metres']))
         display_sites.append(dict(**site,geometry=mapping(transform(shapely.simplify(g,.3,preserve_topology=True),inv))))
@@ -57,10 +58,12 @@ def build(parent,destination,boundaries,registry,metadata,provenance):
             part=linear(shapely.difference(shapely.intersection(g,zones[idx],grid_size=GRID),used,grid_size=GRID))
             if part.length<1e-7:continue
             used=union([used,part]);c=clusters[int(idx)];key=c['kpi']['cluster_id']
-            for status,fragment in split_access(part,restricted,review).items():
+            road_sites=[site for site in sites.values() if p['OBJECTID'] in site.get('object_ids',[])]
+            fragments={road_sites[0]['status']:part} if road_sites else split_access(part,restricted,review)
+            for status,fragment in fragments.items():
                 if fragment.length<1e-7:continue
                 groups[key][status][cat].append(fragment)
-                matches=[site['site_id'] for site,sg in site_geoms if status!='candidate' and sg.buffer(1.001).intersects(fragment)]
+                matches=[site['site_id'] for site in road_sites] if road_sites else [site['site_id'] for site,sg in site_geoms if site.get('geometry_kind')!='source_curbs' and status!='candidate' and sg.buffer(1.001).intersects(fragment)]
                 row=dict(object_id=p['OBJECTID'],cluster_id=key,cluster=c['kpi']['cluster'],address=p.get('BLOCK_ADDRESS_COMBINED') or 'Unnamed curb',access_status=status,site_ids=';'.join(matches),evidence=cat,length_m=fragment.length)
                 ledger.append(row)
                 c['curbs'].append(dict(object_id=p['OBJECTID'],address=row['address'],length_m=fragment.length,source_length_m=g.length,evidence=cat,access_status=status,site_ids=matches,policy=p.get('PTP_POLICY_DESC') or '',rpp_zone=p.get('RPP_ZONE') or '',geometry=mapping(transform(shapely.simplify(fragment,.2,preserve_topology=True),inv))))

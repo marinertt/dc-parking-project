@@ -14,3 +14,5 @@
 - [Sibling Public Transport notebooks](../../transit/notebooks/README.md).
 
 - [04 · Access review](04_access_review.ipynb): restricted sites, boundary uncertainty, reconciled lengths, Fourth Street regression.
+
+- [05 · Expanded access review](05_expanded_access_review.ipynb): exact restricted-road records, evidence limits, adjacent-street retention.

@@ -68,7 +68,7 @@ python3 parking/src/analyze.py parking/data/NEW_SNAPSHOT_ID
 
 ```sh
 python3 parking/src/lengths.py parking/data/20261210-source-audit parking/data/20261210-curb-length
-python3 parking/src/export_site.py parking/data/20261210-access-reviewed --site-root /path/to/marinertt.github.io
+python3 parking/src/export_site.py parking/data/20261210-access-expanded --site-root /path/to/marinertt.github.io
 ```
 
 - Exports app code, exact source ZIP, aggregate payload, CSVs, manifest, and index.
@@ -86,3 +86,5 @@ python3 parking/src/export_site.py parking/data/20261210-access-reviewed --site-
 - Current default excludes controlled and unresolved installation segments.
 - [Access method, reconciliation, evidence, and limits](docs/ACCESS.md).
 - Full cluster population is retained; remaining curb is not certified unrestricted.
+
+- Expanded access review: nine installations plus White House streets, Blue Plains process roads, and unresolved Capitol Plaza records; see Notebook 05.

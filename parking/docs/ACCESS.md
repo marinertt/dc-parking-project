@@ -1,6 +1,6 @@
 # Access review: parking curb length
 
-- Current release: `20261210-access-reviewed`.
+- Current release: `20261210-access-expanded`.
 - Default numerator: mapped curb length **outside the reviewed installation masks**.
 - This is not certification that every remaining curb is publicly accessible or legally parkable.
 - Population denominator: full 2020 planning-cluster residents; on-site residents have not been subtracted.
@@ -21,7 +21,7 @@
 - Advanced **Include excluded-site curbs · audit view** restores the original inventory; dashed charcoal identifies excluded fragments.
 - No conversion to parking spaces; no occupancy, vacancy, or observed competition estimate.
 
-## Reconciliation
+## Original nine-installation reconciliation
 
 | Scope | All mapped curb | Outside reviewed sites | Restricted | Unresolved access |
 | --- | ---: | ---: | ---: | ---: |
@@ -52,3 +52,31 @@ python3 parking/src/export_site.py parking/data/20261210-access-reviewed --site-
 
 - Notebook 04 verifies pinned inputs, reconciliation, Southwest changes, and Fourth Street retention.
 - Earlier count and length releases remain available for audit; they do not apply this access exclusion.
+
+## Expanded road review
+
+- Twelve reviewed entries: nine installation footprints plus three source-record rules.
+- `expand_access.py` pins the existing DDOT source hash and original boundary hashes; selects exact source IDs using the recorded street/block labels.
+- White House: 18 sides on Executive Avenues, Hamilton Place, 1600 State Place, and the 1500/1600 blocks of E Street and Pennsylvania Avenue. The 1700 State Place sides remain outside this rule.
+- Evidence: [2026 White House environmental assessment, traffic section](https://www.ncpc.gov/files/projects/2026/8733_East_Wing_Modernization_Project_NPS_EA_Mar2026.pdf), plus [NPS closure notice](https://www.nps.gov/whho/learn/management/temporary-area-closures.htm) for E Street. E Street closure evidence is dated; recheck when refreshing the snapshot.
+- Blue Plains: 24 sides on named internal process roads: Aeration, Electric, Maintenance, North South, Operations, Perimeter East/North/South/West, Solids, West Primary. No blanket Blue Plains Drive exclusion; nearby approach roads remain under their existing classification.
+- Evidence: [DC Water engineering report, Security section](https://www.dcwater.com/sites/default/files/Engineering_Feasibility_Report_FY2013.pdf), describing clearance at plant gates. Historical evidence; current access should be rechecked periodically.
+- Capitol: two `CAPITOL PLZ SE` inventory sides are **unresolved**, excluded pending geometry/field verification. [Regulation 16.7.20](https://www.uscp.gov/sites/evo-subsites/www.uscp.gov/files/evo-media-document/uscp-traffic-regulations-effective-03.14.2025.pdf) restricts the center of East Front Plaza, but the inventory labels alone do not prove these two lines lie in that center. Nearby Capitol Hill streets are not blanket-excluded.
+- Road-rule masks: 3-metre corridors for display only. Classifications use exact source IDs, so corridors cannot remove neighboring curb or erase a street by proximity.
+- Output ledger includes both status and matched site IDs. Road-rule IDs override the geographic installation mask for those selected records.
+- Current ratios retain full population. Southwest and Fourth Street results are unchanged from the first access-reviewed release.
+- This is an expanding registry, not a complete inventory of DC private roads. Reservoirs, correctional campuses, and other gated sites need reliable boundaries and access evidence before additional claims.
+
+```sh
+python3 parking/src/expand_access.py parking/data/20261210-access-reviewed parking/data/access-expanded-20261210
+python3 parking/src/access.py parking/data/20261210-curb-length parking/data/20261210-access-expanded parking/data/access-expanded-20261210/restricted-sites.geojson parking/data/access-expanded-20261210/access-registry.json parking/data/access-expanded-20261210/restricted-sites-metadata.json parking/data/access-expanded-20261210/restricted-sites-source.json
+python3 parking/src/export_site.py parking/data/20261210-access-expanded --site-root /path/to/marinertt.github.io
+```
+
+### Expanded release totals
+
+- Outside reviewed scope: **3,642.399 km**.
+- Restricted: **145.429 km**; unresolved access: **7.498 km**.
+- Additional default exclusion versus the nine-installation review: **15.946 km**.
+- Eight restricted and four unresolved registry entries; 44 selected road records.
+- Individual records can split across clusters; regression checks count distinct source IDs.
