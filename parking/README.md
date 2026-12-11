@@ -78,3 +78,5 @@ python3 parking/src/export_site.py parking/data/20261210-curb-length --site-root
 
 - Notebooks 00–02 retain the original source/count audit. Notebook 03 documents the current length map.
 - Current app export requires the length release; the earlier count-audit payload is not used by the redesigned map.
+
+- Default map measure: curb metres per 1,000 residents. Red = lower ratio / greater relative pressure; muted colors = higher ratio.

@@ -95,3 +95,5 @@ python3 transit/transit_connectivity/refresh_ratios.py
 - Advanced sections start collapsed; closing a section preserves settings.
 
 - Water: separate light-cyan DC GIS mask above population shading, below streets; display only. Source provenance in `assets/water-source.json`.
+
+- Severity colors: weaker transport / more residents relative to service → red; stronger connections / lower pressure → muted cool colors. Applies to the advanced composite-connection color option too.

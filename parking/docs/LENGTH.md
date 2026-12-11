@@ -66,7 +66,7 @@
 - Fixed descriptive bands; numerical metrics do not change.
 - Zero opacity: legend says area shading is off.
 
-- Area palette: warm buff → gold → terracotta → burgundy, distinct from water and the cooler curb-line colors.
+- Area palette: red for lower curb ratios / higher relative pressure → muted gray-blue for higher ratios / lower relative pressure. Same severity convention as the transit view; water stays pale cyan.
 
 ## Water display
 
@@ -76,3 +76,6 @@
 - Display simplified by 1 metre with topology preserved; raw-source hash and query in `web/water-source.json`.
 - Same water color on Public Transport; local transit HTML embeds the mask.
 - Rebuild: `python3 parking/src/build_water.py RAW_GEOJSON METADATA_JSON PROVENANCE_JSON parking/web --transit-assets transit/transit_connectivity/assets`.
+
+- Default measure: curb metres per 1,000 residents. Lower ratios are more severe; no arithmetic values or thresholds changed.
+- Relative parking pressure is a supply/resident indicator, not observed competition or occupancy. Total-length mode remains available and is explicitly not population-normalized.
