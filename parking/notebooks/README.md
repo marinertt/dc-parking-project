@@ -24,3 +24,5 @@
 - [08 · Wharf curb eligibility](08_wharf_curb_eligibility.ipynb): current Wharf/Maine exclusions, opposite-side preservation, and revised scenarios.
 
 - [09 · Current Southwest frontages](09_southwest_frontages.ipynb): all Maine Avenue sides, Arena Stage frontage, temporary curb, and revised scenarios.
+
+- [10 · Bridge and South Capitol exclusions](10_bridge_exclusions.ipynb): current totals, partial road clips, grade uncertainty, and what-if geometry verification.

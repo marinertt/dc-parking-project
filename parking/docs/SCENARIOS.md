@@ -1,6 +1,6 @@
 # Parking what-if scenarios
 
-- Current baseline: `20261214-sw-frontages`; [current eligibility rules](SOUTHWEST_FRONTAGES.md).
+- Current baseline: `20261214-bridge-exclusions`; [current eligibility rules](BRIDGES.md).
 - Enable **Select curb sections on the map**, zoom to 16+, click sections to remove or restore.
 - Sections are at most 25 m; opposite street sides are independent where eligible.
 - Undo reverses the latest action. Reset restores the baseline. Turning selection off keeps edits active; reloading clears them.
@@ -22,10 +22,10 @@
 
 - Projected measurement in EPSG:26985, precision grid 0.001 m; cluster clipping and access/road exclusions precede selection.
 - Coincident geometry unioned; evidence precedence: policy review, paid policy, permit zone, inventory only.
-- 197,032 disjoint selectable sections, no more than 25 m each; approximately 5.7 MB compressed, SHA-256 checked on first use.
+- 194,685 disjoint selectable sections, no more than 25 m each; approximately 5.7 MB compressed, SHA-256 checked on first use.
 - Rounded display coordinates do not determine subtraction; stored projected lengths do.
 - Reconciliation to baseline KPIs is recorded in section metadata; tiny precision-grid residuals are disclosed.
-- Highway, Wharf, Maine Avenue, and Arena Stage frontage exclusions remain uneditable and excluded in audit mode. Controlled-site audit supply remains a separate advanced comparison.
+- Highway, Wharf, Maine Avenue, Arena Stage frontage, South Capitol corridor, and bridge-mask exclusions remain uneditable and excluded in audit mode. Controlled-site audit supply remains a separate advanced comparison.
 - No parking-space conversion, occupancy, relocation, population change, or arbitrary cut point within a section is modeled.
 - Supplemental scenario files are versioned alongside the frozen snapshot. Original raw records and prior releases remain available for audit.
-- Current verification: Notebook 09; earlier notebooks are pinned to historical releases.
+- Current verification: Notebook 10; earlier notebooks are pinned to historical releases.

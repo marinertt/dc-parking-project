@@ -1,4 +1,4 @@
-- **Current release: `20261214-sw-frontages`.** [Eligibility corrections](docs/SOUTHWEST_FRONTAGES.md) · [Verification notebook](notebooks/09_southwest_frontages.ipynb).
+- **Current release: `20261214-bridge-exclusions`.** [Bridge and South Capitol correction](docs/BRIDGES.md) · [Verification notebook](notebooks/10_bridge_exclusions.ipynb).
 
 # Parking curb length by planning cluster
 
@@ -70,7 +70,7 @@ python3 parking/src/analyze.py parking/data/NEW_SNAPSHOT_ID
 
 ```sh
 python3 parking/src/lengths.py parking/data/20261210-source-audit parking/data/20261210-curb-length
-python3 parking/src/export_site.py parking/data/20261214-sw-frontages --site-root /path/to/marinertt.github.io
+python3 parking/src/export_site.py parking/data/20261214-bridge-exclusions --site-root /path/to/marinertt.github.io
 ```
 
 - Exports app code, exact source ZIP, aggregate payload, CSVs, manifest, and index.

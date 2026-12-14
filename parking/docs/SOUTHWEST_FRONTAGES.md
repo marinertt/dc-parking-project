@@ -1,3 +1,5 @@
+> Component rules remain active. [Current totals and bridge policy](BRIDGES.md) supersede the pre-bridge totals below.
+
 # Current Southwest frontage exclusions
 
 - Release: `20261214-sw-frontages`; policy `wharf-curb-v2`.

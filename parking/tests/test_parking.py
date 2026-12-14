@@ -100,4 +100,24 @@ class SouthwestFrontageTests(unittest.TestCase):
         from road_eligibility import is_southwest_nonparking
         for a in ['1000 6TH ST SW E','900 6TH ST SW W','1200 4TH ST SW E','1200 4TH ST SW W','1800 WATER ST SW E']:
             self.assertFalse(is_southwest_nonparking({'BLOCK_ADDRESS_COMBINED':a}))
+class BridgeEligibilityTests(unittest.TestCase):
+    def policy(self):
+        from bridge_eligibility import BridgeExclusions
+        from shapely.geometry import box
+        p=BridgeExclusions.__new__(BridgeExclusions);p.mask=box(4,-1,6,1);return p
+    def test_partial_bridge_clip_preserves_approach(self):
+        p=self.policy();keep,removed,reason=p.split(LineString([(0,0),(10,0)]),{'BLOCK_ADDRESS_COMBINED':'100 C ST SW N'})
+        self.assertAlmostEqual(keep.length,8);self.assertAlmostEqual(removed.length,2)
+    def test_south_capitol_corridor_and_named_bridges_are_fully_excluded(self):
+        p=self.policy()
+        for address in ['200 SOUTH CAPITOL ST SE E','2100 SOUTH CAPITOL ST SE W','0 ARLINGTON MEMORIAL BRG SW N']:
+            keep,removed,reason=p.split(LineString([(0,0),(10,0)]),{'BLOCK_ADDRESS_COMBINED':address})
+            self.assertTrue(keep.is_empty);self.assertAlmostEqual(removed.length,10)
+    def test_chain_bridge_road_and_south_capitol_terrace_are_not_name_filtered(self):
+        from bridge_eligibility import whole_record_reason
+        for address in ['2500 CHAIN BRIDGE RD NW N','3100 WALBRIDGE PL NW W','4000 SOUTH CAPITOL TER SW W','2600 SOUTH CAPITOL ST SW W']:
+            self.assertIsNone(whole_record_reason({'BLOCK_ADDRESS_COMBINED':address}))
+    def test_street_outside_bridge_mask_remains(self):
+        keep,removed,reason=self.policy().split(LineString([(0,4),(10,4)]),{'BLOCK_ADDRESS_COMBINED':'1200 4TH ST SW E'})
+        self.assertAlmostEqual(keep.length,10);self.assertTrue(removed.is_empty)
 if __name__=='__main__':unittest.main()

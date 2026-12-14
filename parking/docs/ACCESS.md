@@ -113,3 +113,7 @@ python3 parking/src/export_site.py parking/data/20261213-no-highways --site-root
 ## Current Southwest correction
 
 - [Both Maine Avenue sides, Arena Stage frontage, and temporary curb exclusions](SOUTHWEST_FRONTAGES.md).
+
+## Current bridge policy
+
+- [South Capitol corridor, bridge-footprint clipping, and grade uncertainty](BRIDGES.md).

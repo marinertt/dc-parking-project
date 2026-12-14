@@ -1,0 +1,35 @@
+{
+  "downloaded_at": "2026-12-14T05:32:03.326143+00:00",
+  "sources": [
+    {
+      "layer": 9,
+      "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Transportation_WebMercator/MapServer/9",
+      "features": 583,
+      "sha256": "e0fc2caf973a62b30d4e4f7f07cac670b00870f49206758eda8b044db852e820"
+    },
+    {
+      "layer": 71,
+      "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Transportation_WebMercator/MapServer/71",
+      "features": 8,
+      "sha256": "0887de8686508c0264feb13a33f93f27132384a50692bf6981b9663eaf669d4a"
+    },
+    {
+      "layer": 133,
+      "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Transportation_WebMercator/MapServer/133",
+      "features": 352,
+      "sha256": "a1f60db99a734a5157ae4a5b39eb4f274d5ded788977fee63e8652396f04fa01"
+    }
+  ],
+  "rule": "bridge-road-v1",
+  "selected_codes": [
+    1500,
+    1501
+  ],
+  "deleted_features_excluded": true,
+  "deduplication": "GLOBALID",
+  "footprint_count": 311,
+  "alignment_metres": 1.0,
+  "footprints_sha256": "a9a24c12a5c306d531978d599042bda2d9d00f10ee1a0ceb2ce3d365d056d001",
+  "south_capitol_max_source_block": 2100,
+  "grade_policy": "Exclude footprint overlap pending grade review; two-dimensional curb data cannot certify whether a curb is on or beneath a deck."
+}

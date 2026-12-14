@@ -1,0 +1,677 @@
+object_id,cluster_id,cluster,address,access_status,evidence,reason,length_m
+12260596,NbhClusPly_40,Cluster 26,0 M ST SE N,candidate,paid_policy,Bridge footprint or unresolved vertical overlap,3.0038711690035926
+12260596,NbhClusPly_43,Cluster 27,0 M ST SE N,candidate,paid_policy,Bridge footprint or unresolved vertical overlap,27.528662887937642
+12260597,NbhClusPly_36,Cluster 25,0 N ST NE S,candidate,paid_policy,Bridge footprint or unresolved vertical overlap,10.086179240168223
+12260597,NbhClusPly_37,Cluster 8,0 N ST NE S,candidate,paid_policy,Bridge footprint or unresolved vertical overlap,5.003034479184526
+12260631,NbhClusPly_29,Cluster 4,1000 29TH ST NW W,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,36.76165199763972
+12260633,NbhClusPly_29,Cluster 4,1000 30TH ST NW E,candidate,paid_policy,Bridge footprint or unresolved vertical overlap,22.948937647652013
+12260634,NbhClusPly_29,Cluster 4,1000 31ST ST NW E,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,23.428182095366
+12260651,NbhClusPly_29,Cluster 4,1000 THOMAS JEFFERSON ST NW E,candidate,paid_policy,Bridge footprint or unresolved vertical overlap,21.91259123876207
+12260654,NbhClusPly_29,Cluster 4,1000 WISCONSIN AVE NW E,candidate,paid_policy,Bridge footprint or unresolved vertical overlap,28.56071735978772
+12260715,NbhClusPly_17,Cluster 21,1200 NORTH CAPITOL ST NE E,candidate,paid_policy,Bridge footprint or unresolved vertical overlap,15.296999999991385
+12260715,NbhClusPly_36,Cluster 25,1200 NORTH CAPITOL ST NE E,candidate,paid_policy,Bridge footprint or unresolved vertical overlap,21.96422281201697
+12260920,NbhClusPly_41,Cluster 9,200 9TH ST SW W,candidate,paid_policy,Bridge footprint or unresolved vertical overlap,37.05642780126179
+12260925,NbhClusPly_37,Cluster 8,200 E ST NW N,candidate,paid_policy,Bridge footprint or unresolved vertical overlap,54.93180366437049
+12260983,NbhClusPly_35,Cluster 5,2200 VIRGINIA AVE NW N,candidate,paid_policy,Bridge footprint or unresolved vertical overlap,43.501876149601536
+12261061,NbhClusPly_29,Cluster 4,1000 29TH ST NW E,candidate,paid_policy,Bridge footprint or unresolved vertical overlap,36.373601820176674
+12261064,NbhClusPly_29,Cluster 4,1000 30TH ST NW W,candidate,paid_policy,Bridge footprint or unresolved vertical overlap,22.602893607112016
+12261065,NbhClusPly_29,Cluster 4,1000 33RD ST NW W,candidate,paid_policy,Bridge footprint or unresolved vertical overlap,8.864089913786378
+12261080,NbhClusPly_29,Cluster 4,1000 POTOMAC ST NW W,candidate,paid_policy,Bridge footprint or unresolved vertical overlap,9.509295767817354
+12261081,NbhClusPly_41,Cluster 9,1000 SOUTH CAPITOL ST SE E,candidate,needs_review,South Capitol Street: Capitol to bridge and landing,53.228232440197125
+12261081,NbhClusPly_43,Cluster 27,1000 SOUTH CAPITOL ST SE E,candidate,needs_review,South Capitol Street: Capitol to bridge and landing,365.2052352699779
+12261082,NbhClusPly_29,Cluster 4,1000 THOMAS JEFFERSON ST NW W,candidate,paid_policy,Bridge footprint or unresolved vertical overlap,21.70456394256967
+12261085,NbhClusPly_29,Cluster 4,1000 WISCONSIN AVE NW W,candidate,paid_policy,Bridge footprint or unresolved vertical overlap,29.260858253648983
+12261318,NbhClusPly_41,Cluster 9,200 9TH ST SW E,candidate,paid_policy,Bridge footprint or unresolved vertical overlap,36.878415341636554
+12261324,NbhClusPly_37,Cluster 8,200 E ST NW S,candidate,paid_policy,Bridge footprint or unresolved vertical overlap,54.287796043675414
+12261329,NbhClusPly_41,Cluster 9,400 L'ENFANT PLZ SW W,candidate,paid_policy,Bridge footprint or unresolved vertical overlap,114.37945960375336
+12261382,NbhClusPly_35,Cluster 5,2200 VIRGINIA AVE NW S,candidate,paid_policy,Bridge footprint or unresolved vertical overlap,47.53567956071106
+12261409,NbhClusPly_29,Cluster 4,2600 PENNSYLVANIA AVE NW N,candidate,paid_policy,Bridge footprint or unresolved vertical overlap,57.018658323712856
+12261409,NbhClusPly_35,Cluster 5,2600 PENNSYLVANIA AVE NW N,candidate,paid_policy,Bridge footprint or unresolved vertical overlap,29.351086308905742
+12261427,NbhClusPly_41,Cluster 9,300 6TH ST SW E,candidate,paid_policy,Bridge footprint or unresolved vertical overlap,23.238788608708443
+12261456,NbhClusPly_29,Cluster 4,3100 K ST NW S,candidate,paid_policy,Bridge footprint or unresolved vertical overlap,140.63391232672456
+12261469,NbhClusPly_29,Cluster 4,3200 WATER ST NW S,candidate,paid_policy,Bridge footprint or unresolved vertical overlap,297.6482169573529
+12261473,NbhClusPly_29,Cluster 4,3300 WATER ST NW N,candidate,paid_policy,Bridge footprint or unresolved vertical overlap,165.87844391181912
+12261487,NbhClusPly_15,Cluster 20,3500 JOHN MCCORMACK RD NE W,candidate,paid_policy,Bridge footprint or unresolved vertical overlap,21.81691194123706
+12261516,NbhClusPly_23,Cluster 45,400 23RD ST NW W,candidate,paid_policy,Bridge footprint or unresolved vertical overlap,26.61491126471118
+12261543,NbhClusPly_41,Cluster 9,400 SOUTH CAPITOL ST SW W,candidate,paid_policy,South Capitol Street: Capitol to bridge and landing,206.738562370816
+12261602,NbhClusPly_35,Cluster 5,500 23RD ST NW E,candidate,paid_policy,Bridge footprint or unresolved vertical overlap,19.074403057494226
+12261617,NbhClusPly_40,Cluster 26,500 NEW JERSEY AVE SE W,candidate,paid_policy,Bridge footprint or unresolved vertical overlap,24.811283940404316
+12261716,NbhClusPly_41,Cluster 9,700 D ST SW S,candidate,paid_policy,Bridge footprint or unresolved vertical overlap,16.78193922512995
+12261720,NbhClusPly_41,Cluster 9,700 FRONTAGE RD SW N,candidate,paid_policy,Bridge footprint or unresolved vertical overlap,18.71203940231496
+12261741,NbhClusPly_4,Cluster 17,7100 PINEY BRANCH RD NW E,candidate,paid_policy,Bridge footprint or unresolved vertical overlap,29.08342694399689
+12261808,NbhClusPly_29,Cluster 4,2600 PENNSYLVANIA AVE NW S,candidate,paid_policy,Bridge footprint or unresolved vertical overlap,56.31427453813286
+12261808,NbhClusPly_35,Cluster 5,2600 PENNSYLVANIA AVE NW S,candidate,paid_policy,Bridge footprint or unresolved vertical overlap,30.06379441284738
+12261826,NbhClusPly_41,Cluster 9,300 6TH ST SW W,candidate,paid_policy,Bridge footprint or unresolved vertical overlap,23.27376896852691
+12261833,NbhClusPly_4,Cluster 17,300 CEDAR ST NW S,candidate,paid_policy,Bridge footprint or unresolved vertical overlap,26.903373630186753
+12261851,NbhClusPly_29,Cluster 4,3000 K ST NW N,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,174.9710766616669
+12261867,NbhClusPly_29,Cluster 4,3200 WATER ST NW N,candidate,paid_policy,Bridge footprint or unresolved vertical overlap,295.94878783118395
+12261872,NbhClusPly_29,Cluster 4,3300 WATER ST NW S,candidate,paid_policy,Bridge footprint or unresolved vertical overlap,165.62882930601853
+12261885,NbhClusPly_15,Cluster 20,3500 JOHN MCCORMACK RD NE E,candidate,paid_policy,Bridge footprint or unresolved vertical overlap,21.803281832151175
+12261916,NbhClusPly_41,Cluster 9,400 3RD ST SW E,candidate,paid_policy,Bridge footprint or unresolved vertical overlap,25.00443626638759
+12262001,NbhClusPly_35,Cluster 5,500 23RD ST NW W,candidate,paid_policy,Bridge footprint or unresolved vertical overlap,19.02740405310349
+12262097,NbhClusPly_36,Cluster 25,700 1ST ST NE W,candidate,paid_policy,Bridge footprint or unresolved vertical overlap,31.93011661999423
+12262114,NbhClusPly_41,Cluster 9,700 D ST SW N,candidate,paid_policy,Bridge footprint or unresolved vertical overlap,16.787935424859185
+12262140,NbhClusPly_4,Cluster 17,7100 PINEY BRANCH RD NW W,candidate,paid_policy,Bridge footprint or unresolved vertical overlap,29.020029864324826
+12262200,NbhClusPly_35,Cluster 5,900 24TH ST NW E,candidate,paid_policy,Bridge footprint or unresolved vertical overlap,18.66100868119754
+12262205,NbhClusPly_40,Cluster 26,900 8TH ST SE W,candidate,paid_policy,Bridge footprint or unresolved vertical overlap,40.987036559091344
+12262205,NbhClusPly_43,Cluster 27,900 8TH ST SE W,candidate,paid_policy,Bridge footprint or unresolved vertical overlap,20.509015237209244
+12262291,NbhClusPly_17,Cluster 21,0 FRANKLIN ST NE S,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,45.73715583504833
+12262315,NbhClusPly_17,Cluster 21,0 NEW YORK AVE NW N,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,8.925113892826191
+12262348,NbhClusPly_17,Cluster 21,0 T ST NE S,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,9.567012158436263
+12262349,NbhClusPly_17,Cluster 21,0 T ST NW S,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,9.836011621036938
+12262460,NbhClusPly_29,Cluster 4,1000 33RD ST NW E,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,6.35178722879985
+12262484,NbhClusPly_29,Cluster 4,1000 CECIL PL NW E,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,6.3408773052200855
+12262689,NbhClusPly_17,Cluster 21,0 FRANKLIN ST NE N,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,45.73815590667742
+12262713,NbhClusPly_17,Cluster 21,0 NEW YORK AVE NE N,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,11.643233270859932
+12262714,NbhClusPly_37,Cluster 8,0 NEW YORK AVE NW S,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,11.663842420032072
+12262746,NbhClusPly_17,Cluster 21,0 T ST NE N,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,9.623011926199437
+12262747,NbhClusPly_17,Cluster 21,0 T ST NW N,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,9.875014550143312
+12262858,NbhClusPly_29,Cluster 4,1000 31ST ST NW W,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,23.360186341949074
+12262883,NbhClusPly_29,Cluster 4,1000 CECIL PL NW W,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,8.303764206689028
+12262929,NbhClusPly_29,Cluster 4,1000 POTOMAC ST NW E,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,6.574205655431521
+12263303,NbhClusPly_43,Cluster 27,1300 SOUTH CAPITOL ST SE E,candidate,permit_zone,South Capitol Street: Capitol to bridge and landing,184.78737729078378
+12263702,NbhClusPly_41,Cluster 9,1300 SOUTH CAPITOL ST SW W,candidate,permit_zone,South Capitol Street: Capitol to bridge and landing,184.69336743540794
+12263841,NbhClusPly_43,Cluster 27,1400 SOUTH CAPITOL ST SE E,candidate,permit_zone,South Capitol Street: Capitol to bridge and landing,104.69407709099426
+12263923,NbhClusPly_30,Cluster 29,1500 KENILWORTH AVE NE E,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,25.13498219542558
+12263923,NbhClusPly_33,Cluster 31,1500 KENILWORTH AVE NE E,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,22.46922586254986
+12263923,NbhClusPly_34,Cluster 30,1500 KENILWORTH AVE NE E,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,268.7861045951846
+12263923,NbhClusPly_38,Cluster 32,1500 KENILWORTH AVE NE E,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,71.20421283358844
+12264240,NbhClusPly_41,Cluster 9,1400 SOUTH CAPITOL ST SW W,candidate,permit_zone,South Capitol Street: Capitol to bridge and landing,104.89010833227896
+12264322,NbhClusPly_30,Cluster 29,1500 KENILWORTH AVE NE W,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,49.72373760880821
+12264322,NbhClusPly_34,Cluster 30,1500 KENILWORTH AVE NE W,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,261.61211760927023
+12264322,NbhClusPly_38,Cluster 32,1500 KENILWORTH AVE NE W,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,62.23273228901782
+12264644,NbhClusPly_17,Cluster 21,1800 NORTH CAPITOL ST NW W,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,19.67807686235033
+12264782,NbhClusPly_4,Cluster 17,200 ASPEN ST NW N,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,26.86985788221393
+12264833,NbhClusPly_4,Cluster 17,200 VAN BUREN ST NW N,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,13.218748059062927
+12264833,NbhClusPly_6,Cluster 19,200 VAN BUREN ST NW N,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,12.453784163815438
+12264866,NbhClusPly_19,Cluster 15,2000 CALVERT ST NW N,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,26.587923894113977
+12264866,NbhClusPly_2,Cluster 41,2000 CALVERT ST NW N,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,97.44719032070876
+12264866,NbhClusPly_25,Cluster 1,2000 CALVERT ST NW N,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,41.263681100162685
+12264867,NbhClusPly_19,Cluster 15,2000 CATHEDRAL AVE NW E,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,34.28168355994728
+12264867,NbhClusPly_2,Cluster 41,2000 CATHEDRAL AVE NW E,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,14.634973220869638
+12264887,NbhClusPly_22,Cluster 2,2000 PARK RD NW W,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,44.564525589296146
+12264887,NbhClusPly_8,Cluster 18,2000 PARK RD NW W,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,58.248609217097396
+12264932,NbhClusPly_35,Cluster 5,2100 K ST NW S,candidate,paid_policy,Bridge footprint or unresolved vertical overlap,20.048075656766187
+12264933,NbhClusPly_2,Cluster 41,2100 KLINGLE RD NW S,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,92.46109371658508
+12265042,NbhClusPly_17,Cluster 21,1800 NORTH CAPITOL ST NE E,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,19.67707686623812
+12265181,NbhClusPly_4,Cluster 17,200 ASPEN ST NW S,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,26.970738163650676
+12265232,NbhClusPly_4,Cluster 17,200 VAN BUREN ST NW S,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,13.434632366203559
+12265232,NbhClusPly_6,Cluster 19,200 VAN BUREN ST NW S,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,12.367018394607028
+12265265,NbhClusPly_19,Cluster 15,2000 CALVERT ST NW S,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,125.22531020546711
+12265265,NbhClusPly_25,Cluster 1,2000 CALVERT ST NW S,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,40.024240542513894
+12265266,NbhClusPly_19,Cluster 15,2000 CATHEDRAL AVE NW W,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,48.902104917071604
+12265285,NbhClusPly_22,Cluster 2,2000 PARK RD NW E,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,44.900833633666146
+12265285,NbhClusPly_8,Cluster 18,2000 PARK RD NW E,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,57.951572335362584
+12265330,NbhClusPly_35,Cluster 5,2100 K ST NW N,candidate,paid_policy,Bridge footprint or unresolved vertical overlap,20.076075546083384
+12265331,NbhClusPly_2,Cluster 41,2100 KLINGLE RD NW N,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,92.44976830868497
+12265427,NbhClusPly_19,Cluster 15,2300 CONNECTICUT AVE NW W,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,200.2297600662556
+12265427,NbhClusPly_25,Cluster 1,2300 CONNECTICUT AVE NW W,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,210.37912721248446
+12265440,NbhClusPly_27,Cluster 6,2300 P ST NW N,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,21.335027091637198
+12265440,NbhClusPly_29,Cluster 4,2300 P ST NW N,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,46.02289017781624
+12265442,NbhClusPly_25,Cluster 1,2300 Q ST NW N,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,42.458228088203
+12265442,NbhClusPly_29,Cluster 4,2300 Q ST NW N,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,38.69871940421863
+12265518,NbhClusPly_35,Cluster 5,2500 K ST NW S,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,94.42914599033432
+12265564,NbhClusPly_29,Cluster 4,2600 M ST NW S,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,45.300336828001605
+12265564,NbhClusPly_35,Cluster 5,2600 M ST NW S,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,42.908419868066396
+12265566,NbhClusPly_19,Cluster 15,2600 MASSACHUSETTS AVE NW S,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,51.466604071035825
+12265566,NbhClusPly_25,Cluster 1,2600 MASSACHUSETTS AVE NW S,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,78.68483673934031
+12265685,NbhClusPly_22,Cluster 2,2800 PARK PL NW S,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,12.26606023218086
+12265825,NbhClusPly_19,Cluster 15,2300 CONNECTICUT AVE NW E,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,196.12350817899875
+12265825,NbhClusPly_25,Cluster 1,2300 CONNECTICUT AVE NW E,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,214.36226839457703
+12265839,NbhClusPly_27,Cluster 6,2300 P ST NW S,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,20.437026642812526
+12265839,NbhClusPly_29,Cluster 4,2300 P ST NW S,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,46.960891915708984
+12265841,NbhClusPly_27,Cluster 6,2300 Q ST NW S,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,42.56514834549602
+12265841,NbhClusPly_29,Cluster 4,2300 Q ST NW S,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,41.95900107400896
+12265916,NbhClusPly_35,Cluster 5,2500 K ST NW N,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,94.5501475413251
+12265962,NbhClusPly_29,Cluster 4,2600 M ST NW N,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,45.75424307656456
+12265962,NbhClusPly_35,Cluster 5,2600 M ST NW N,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,42.37257382082269
+12265964,NbhClusPly_19,Cluster 15,2600 MASSACHUSETTS AVE NW N,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,51.008082056293716
+12265964,NbhClusPly_25,Cluster 1,2600 MASSACHUSETTS AVE NW N,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,79.27394489910284
+12266083,NbhClusPly_22,Cluster 2,2800 PARK PL NW N,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,12.65711592818127
+12266200,NbhClusPly_4,Cluster 17,300 CEDAR ST NW N,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,26.849266430925475
+12266231,NbhClusPly_22,Cluster 2,300 MICHIGAN AVE NW S,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,45.49021392332067
+12266231,NbhClusPly_24,Cluster 3,300 MICHIGAN AVE NW S,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,22.71999705913755
+12266252,NbhClusPly_40,Cluster 26,300 VIRGINIA AVE SE N,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,15.567038286097151
+12266293,NbhClusPly_29,Cluster 4,3000 K ST NW S,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,177.55301786338478
+12266299,NbhClusPly_19,Cluster 15,3000 NORMANSTONE DR NW N,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,18.728469112298676
+12266403,NbhClusPly_19,Cluster 15,3200 CONNECTICUT AVE NW E,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,85.11221397256205
+12266629,NbhClusPly_17,Cluster 21,300 MICHIGAN AVE NW N,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,22.326516634570922
+12266629,NbhClusPly_22,Cluster 2,300 MICHIGAN AVE NW N,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,48.82387934320859
+12266651,NbhClusPly_40,Cluster 26,300 VIRGINIA AVE SE S,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,30.064247650270048
+12266698,NbhClusPly_19,Cluster 15,3000 NORMANSTONE DR NW S,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,17.989409765686077
+12267053,NbhClusPly_22,Cluster 2,3700 16TH ST NW W,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,44.58751925536218
+12267053,NbhClusPly_8,Cluster 18,3700 16TH ST NW W,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,40.33707362280545
+12267334,NbhClusPly_40,Cluster 26,400 SOUTH CAPITOL ST SE E,candidate,permit_zone,South Capitol Street: Capitol to bridge and landing,206.80557052016522
+12267451,NbhClusPly_8,Cluster 18,3700 16TH ST NW E,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,84.82058794740321
+12267761,NbhClusPly_18,Cluster 14,4000 CATHEDRAL AVE NW S,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,14.126317370254204
+12267845,NbhClusPly_18,Cluster 14,4200 EMBASSY PARK DR NW N,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,27.97089310541269
+12267849,NbhClusPly_34,Cluster 30,4200 GAULT PL NE N,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,27.495663246312148
+12268244,NbhClusPly_18,Cluster 14,4200 EMBASSY PARK DR NW S,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,27.18366966425086
+12268248,NbhClusPly_34,Cluster 30,4200 GAULT PL NE S,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,27.86788674687981
+12268632,NbhClusPly_41,Cluster 9,500 4TH ST SW E,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,49.646721096558935
+12268902,NbhClusPly_40,Cluster 26,600 3RD ST SE E,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,7.137323938301138
+12268912,NbhClusPly_41,Cluster 9,600 7TH ST SW E,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,55.56408060560901
+12269031,NbhClusPly_41,Cluster 9,500 4TH ST SW W,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,49.61172862639324
+12269301,NbhClusPly_40,Cluster 26,600 3RD ST SE W,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,9.368432312813782
+12269311,NbhClusPly_41,Cluster 9,600 7TH ST SW W,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,56.28408057142095
+12269314,NbhClusPly_41,Cluster 9,600 9TH ST SW W,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,14.579022757197311
+12269494,NbhClusPly_40,Cluster 26,700 4TH ST SE W,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,13.058328119742097
+12269494,NbhClusPly_43,Cluster 27,700 4TH ST SE W,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,41.079900498903676
+12269497,NbhClusPly_40,Cluster 26,700 6TH ST SE W,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,14.340561669615647
+12269497,NbhClusPly_43,Cluster 27,700 6TH ST SE W,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,31.813778001349036
+12269535,NbhClusPly_44,Cluster 37,700 HOWARD RD SE S,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,81.15119477768825
+12269725,NbhClusPly_35,Cluster 5,900 24TH ST NW W,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,18.566008725646203
+12269892,NbhClusPly_40,Cluster 26,700 4TH ST SE E,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,12.726284003519854
+12269892,NbhClusPly_43,Cluster 27,700 4TH ST SE E,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,40.99189580878595
+12269895,NbhClusPly_40,Cluster 26,700 6TH ST SE E,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,14.24031287772712
+12269895,NbhClusPly_43,Cluster 27,700 6TH ST SE E,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,31.744412462736815
+12269933,NbhClusPly_44,Cluster 37,700 HOWARD RD SE N,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,81.1501261679283
+12270223,NbhClusPly_41,Cluster 9,0 9TH ST SW W,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,103.7016689438758
+12270226,NbhClusPly_23,Cluster 45,0 E STREET EXPY NW N,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,115.62003693238067
+12270227,NbhClusPly_41,Cluster 9,0 FRONTAGE RD SW N,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,35.50230068634481
+12270234,NbhClusPly_23,Cluster 45,0 OHIO DR SW W,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,30.02257833915648
+12270236,NbhClusPly_23,Cluster 45,100 12TH EXPY SW W,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,201.99528546938302
+12270236,NbhClusPly_41,Cluster 9,100 12TH EXPY SW W,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,296.422176689076
+12270240,NbhClusPly_36,Cluster 25,100 L ST NE S,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,57.15842160117765
+12270242,NbhClusPly_40,Cluster 26,1000 11TH ST SE E,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,21.370364085743518
+12270242,NbhClusPly_43,Cluster 27,1000 11TH ST SE E,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,30.168387571510124
+12270248,NbhClusPly_41,Cluster 9,1000 D ST SW N,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,7.809932778185899
+12270249,NbhClusPly_41,Cluster 9,1000 FRONTAGE RD SW N,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,29.849831421859733
+12270256,NbhClusPly_43,Cluster 27,1100 M ST SE N,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,37.4102457453079
+12270265,NbhClusPly_17,Cluster 21,1200 NORTH CAPITOL ST NW W,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,15.308017289933822
+12270265,NbhClusPly_37,Cluster 8,1200 NORTH CAPITOL ST NW W,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,19.26421023558857
+12270287,NbhClusPly_40,Cluster 26,1600 PENNSYLVANIA AVE SE N,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,42.89946159334769
+12270333,NbhClusPly_29,Cluster 4,2700 K ST NW N,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,11.405380221622957
+12270333,NbhClusPly_35,Cluster 5,2700 K ST NW N,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,79.77092496560834
+12270420,NbhClusPly_41,Cluster 9,600 12TH ST SW E,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,14.096845404586396
+12270432,NbhClusPly_17,Cluster 21,700 EDGEWOOD ST NE S,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,9.978729902074368
+12270442,NbhClusPly_35,Cluster 5,900 27TH ST NW E,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,12.176609501609764
+12270443,NbhClusPly_29,Cluster 4,900 30TH ST NW W,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,15.039394339106362
+12270457,NbhClusPly_23,Cluster 45,0 14TH ST SW E,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,709.0853876007769
+12270469,NbhClusPly_40,Cluster 26,0 22ND ST SE S,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,15.608077418421086
+12270473,NbhClusPly_38,Cluster 32,0 35TH ST NE E,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,15.297654286394945
+12270474,NbhClusPly_38,Cluster 32,0 35TH ST SE E,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,9.858022925512184
+12270475,NbhClusPly_20,Cluster 24,0 36TH PL NE N,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,29.639641866898568
+12270505,NbhClusPly_42,Cluster 34,0 ANACOSTIA DR SE S,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,36.31705919860157
+12270513,NbhClusPly_23,Cluster 45,0 ARLINGTON MEMORIAL BRG SW N,candidate,permit_zone,Source record explicitly labeled bridge,646.2189397297946
+12270527,NbhClusPly_2,Cluster 41,0 BEACH DR NW N,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,15.751460134370086
+12270528,NbhClusPly_2,Cluster 41,0 BEACH DR NW W,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,147.78878541938064
+12270530,NbhClusPly_28,Cluster 46,0 BEECHWOOD RD NE W,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,18.557442316982012
+12270535,NbhClusPly_2,Cluster 41,0 BINGHAM DR NW S,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,8.424574326592035
+12270555,NbhClusPly_16,Cluster 13,0 CHAIN BRIDGE RD NW S,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,363.41697796742494
+12270555,NbhClusPly_23,Cluster 45,0 CHAIN BRIDGE RD NW S,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,49.104605492321724
+12270569,NbhClusPly_28,Cluster 46,0 CRABTREE RD NE S,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,18.42196143375357
+12270587,NbhClusPly_46,Cluster 44,0 DOROTHEA DIX AVE SE E,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,103.66201906794633
+12270605,NbhClusPly_44,Cluster 37,0 FIRTH STERLING AVE SE N,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,48.685077257758266
+12270619,NbhClusPly_41,Cluster 9,0 12TH EXPY SW W,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,28.282629900371727
+12270621,NbhClusPly_41,Cluster 9,0 9TH ST SW E,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,94.66363567223743
+12270622,NbhClusPly_11,Cluster 36,0 ALABAMA AVE SE N,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,17.75129436150841
+12270626,NbhClusPly_41,Cluster 9,0 FRONTAGE RD SW S,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,36.168272903591244
+12270632,NbhClusPly_17,Cluster 21,0 N ST NE N,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,1.1177441567634516
+12270632,NbhClusPly_36,Cluster 25,0 N ST NE N,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,8.7289028528352
+12270634,NbhClusPly_23,Cluster 45,100 12TH EXPY SW E,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,201.22041428184838
+12270634,NbhClusPly_41,Cluster 9,100 12TH EXPY SW E,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,303.0712795561313
+12270647,NbhClusPly_41,Cluster 9,1000 D ST SW S,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,6.317602393336974
+12270648,NbhClusPly_41,Cluster 9,1000 FRONTAGE RD SW S,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,34.3556209605179
+12270677,NbhClusPly_40,Cluster 26,1400 M ST SE N,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,17.460324487109208
+12270686,NbhClusPly_43,Cluster 27,1600 PENNSYLVANIA AVE SE S,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,47.26590476229072
+12270708,NbhClusPly_41,Cluster 9,400 L'ENFANT PLZ SW E,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,114.36945964935312
+12270730,NbhClusPly_44,Cluster 37,2500 MARTIN LUTHER KING JR AVE SE W,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,13.759868495029039
+12270736,NbhClusPly_29,Cluster 4,2900 K ST NW N,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,71.97255498850481
+12270766,NbhClusPly_41,Cluster 9,400 10TH ST SW E,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,32.1682618267349
+12270767,NbhClusPly_23,Cluster 45,400 23RD ST NW E,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,26.321849788389258
+12270768,NbhClusPly_41,Cluster 9,400 3RD ST SW W,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,24.962427966827555
+12270769,NbhClusPly_41,Cluster 9,400 4TH ST SW W,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,21.13307959101239
+12270819,NbhClusPly_41,Cluster 9,600 12TH ST SW W,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,14.097011006575652
+12270841,NbhClusPly_29,Cluster 4,900 30TH ST NW E,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,15.241420601761046
+12270850,NbhClusPly_41,Cluster 9,0 12TH EXPY SW E,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,30.374169337878225
+12270856,NbhClusPly_23,Cluster 45,0 14TH ST SW W,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,706.425487094031
+12270867,NbhClusPly_40,Cluster 26,0 22ND ST SE N,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,14.832010011186835
+12270872,NbhClusPly_38,Cluster 32,0 35TH ST NE W,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,11.370748612106393
+12270873,NbhClusPly_38,Cluster 32,0 35TH ST SE W,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,13.83684785090795
+12270874,NbhClusPly_20,Cluster 24,0 36TH PL NE S,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,21.010365846418384
+12270900,NbhClusPly_11,Cluster 36,0 ALABAMA AVE SE S,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,19.985426907017086
+12270900,NbhClusPly_13,Cluster 38,0 ALABAMA AVE SE S,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,2.3194518748778985
+12270903,NbhClusPly_42,Cluster 34,0 ANACOSTIA DR SE N,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,36.381957088371166
+12270912,NbhClusPly_23,Cluster 45,0 ARLINGTON MEMORIAL BRG SW S,candidate,permit_zone,Source record explicitly labeled bridge,646.2260629567498
+12270925,NbhClusPly_2,Cluster 41,0 BEACH DR NW E,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,150.60737956123978
+12270926,NbhClusPly_2,Cluster 41,0 BEACH DR NW S,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,17.691504986299822
+12270928,NbhClusPly_28,Cluster 46,0 BEECHWOOD RD NE E,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,18.77347862676704
+12270933,NbhClusPly_2,Cluster 41,0 BINGHAM DR NW N,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,8.77863082103902
+12270953,NbhClusPly_16,Cluster 13,0 CHAIN BRIDGE RD NW N,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,363.4071022872977
+12270953,NbhClusPly_23,Cluster 45,0 CHAIN BRIDGE RD NW N,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,48.14397962000094
+12270967,NbhClusPly_28,Cluster 46,0 CRABTREE RD NE N,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,18.430435220870418
+12270986,NbhClusPly_46,Cluster 44,0 DOROTHEA DIX AVE SE W,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,103.89347880507657
+12270993,NbhClusPly_23,Cluster 45,0 E STREET EXPY NW S,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,109.3994171848515
+12271004,NbhClusPly_44,Cluster 37,0 FIRTH STERLING AVE SE S,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,47.891678180405975
+12271011,NbhClusPly_23,Cluster 45,0 FRANCIS SCOTT KEY BRG NW E,candidate,permit_zone,Source record explicitly labeled bridge,324.8931818769599
+12271011,NbhClusPly_29,Cluster 4,0 FRANCIS SCOTT KEY BRG NW E,candidate,permit_zone,Source record explicitly labeled bridge,145.7607188520693
+12271013,NbhClusPly_23,Cluster 45,0 G W MEMORIAL PKWY SW E,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,102.88177593525427
+12271014,NbhClusPly_23,Cluster 45,0 G W MEMORIAL PKWY SW S,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,185.9089656834093
+12271030,NbhClusPly_36,Cluster 25,0 H ST NE N,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,306.222017327202
+12271045,NbhClusPly_28,Cluster 46,0 HICKEY LN NE S,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,8.1903347035986
+12271057,NbhClusPly_17,Cluster 21,0 IRVING ST NE N,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,22.930700926954806
+12271058,NbhClusPly_17,Cluster 21,0 IRVING ST NW N,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,19.1980484945765
+12271062,NbhClusPly_2,Cluster 41,0 JOYCE RD NW W,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,13.435398390266037
+12271062,NbhClusPly_4,Cluster 17,0 JOYCE RD NW W,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,15.252450897401406
+12271062,NbhClusPly_8,Cluster 18,0 JOYCE RD NW W,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,16.528474491008804
+12271066,NbhClusPly_38,Cluster 32,0 KENILWORTH AVE NE W,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,25.47359347502625
+12271084,NbhClusPly_23,Cluster 45,0 LINCOLN MEMORIAL CIR SW N,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,9.736210449683048
+12271085,NbhClusPly_23,Cluster 45,0 LINCOLN MEMORIAL CIR SW W,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,9.944633656616181
+12271106,NbhClusPly_46,Cluster 44,0 MALCOLM X AVE SE N,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,80.0473758959656
+12271107,NbhClusPly_46,Cluster 44,0 MALCOLM X AVE SW N,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,10.731064395374219
+12271109,NbhClusPly_42,Cluster 34,0 MARION BARRY AVE SE E,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,21.948294395120516
+12271110,NbhClusPly_45,Cluster 28,0 MARION BARRY AVE SE S,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,52.930895329319334
+12271112,NbhClusPly_44,Cluster 37,0 MARTIN LUTHER KING JR AVE SE E,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,14.546517452642208
+12271125,NbhClusPly_23,Cluster 45,0 MEMORIAL AVE SW S,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,75.13465147953887
+12271129,NbhClusPly_38,Cluster 32,0 MINNESOTA AVE SE E,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,8.244625077950218
+12271138,NbhClusPly_40,Cluster 26,700 NEW JERSEY AVE SE W,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,47.25711875474178
+12271138,NbhClusPly_43,Cluster 27,700 NEW JERSEY AVE SE W,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,29.437331578279007
+12271146,NbhClusPly_23,Cluster 45,0 OHIO DR NW E,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,29.306969790571195
+12271148,NbhClusPly_23,Cluster 45,0 OHIO DR SW E,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,30.04751588243667
+12271149,NbhClusPly_23,Cluster 45,0 OHIO DR SW S,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,136.09910477009396
+12271174,NbhClusPly_22,Cluster 2,0 PINEY BRANCH PKWY NW E,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,11.898521336701382
+12271174,NbhClusPly_8,Cluster 18,0 PINEY BRANCH PKWY NW E,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,12.507799397648363
+12271175,NbhClusPly_22,Cluster 2,0 PINEY BRANCH PKWY NW S,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,18.846374129439063
+12271184,NbhClusPly_9,Cluster 12,0 RIDGE RD NW W,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,24.13809334602206
+12271189,NbhClusPly_4,Cluster 17,200 RIGGS RD NE N,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,12.554933232478433
+12271189,NbhClusPly_6,Cluster 19,200 RIGGS RD NE N,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,11.974828433018946
+12271194,NbhClusPly_23,Cluster 45,0 ROCHAMBEAU BRG SW N,candidate,permit_zone,Source record explicitly labeled bridge,2168.312999611098
+12271195,NbhClusPly_23,Cluster 45,0 ROCK CREEK AND POTOMAC PKWY NW E,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,44.66896995678793
+12271195,NbhClusPly_25,Cluster 1,0 ROCK CREEK AND POTOMAC PKWY NW E,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,75.50048091568837
+12271195,NbhClusPly_27,Cluster 6,0 ROCK CREEK AND POTOMAC PKWY NW E,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,42.86172444179898
+12271195,NbhClusPly_29,Cluster 4,0 ROCK CREEK AND POTOMAC PKWY NW E,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,90.65711817600172
+12271195,NbhClusPly_35,Cluster 5,0 ROCK CREEK AND POTOMAC PKWY NW E,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,81.72550297446696
+12271196,NbhClusPly_19,Cluster 15,0 ROCK CREEK AND POTOMAC PKWY NW S,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,30.979570094832667
+12271196,NbhClusPly_23,Cluster 45,0 ROCK CREEK AND POTOMAC PKWY NW S,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,53.266872707508284
+12271196,NbhClusPly_25,Cluster 1,0 ROCK CREEK AND POTOMAC PKWY NW S,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,31.65877816620104
+12271199,NbhClusPly_2,Cluster 41,0 ROSS DR NW E,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,75.3831250597399
+12271203,NbhClusPly_17,Cluster 21,0 SCALE GATE RD NE S,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,20.756776229282465
+12271204,NbhClusPly_17,Cluster 21,0 SCALE GATE RD NW S,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,23.742771952751923
+12271216,NbhClusPly_28,Cluster 46,0 SOUTHEAST BLVD SE S,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,6.919026015251181
+12271216,NbhClusPly_40,Cluster 26,0 SOUTHEAST BLVD SE S,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,57.01654119098895
+12271216,NbhClusPly_43,Cluster 27,0 SOUTHEAST BLVD SE S,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,4.280004322449587
+12271217,NbhClusPly_11,Cluster 36,0 SOUTHERN AVE SE S,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,60.75434135483969
+12271217,NbhClusPly_13,Cluster 38,0 SOUTHERN AVE SE S,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,6.985513939565533
+12271224,NbhClusPly_11,Cluster 36,0 SUITLAND PKWY SE N,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,56.57154260204091
+12271224,NbhClusPly_44,Cluster 37,0 SUITLAND PKWY SE N,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,96.64423148234154
+12271225,NbhClusPly_44,Cluster 37,0 SUITLAND PKWY SE W,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,72.81961521401897
+12271266,NbhClusPly_40,Cluster 26,0 VIRGINIA AVE SE S,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,73.0668874344798
+12271266,NbhClusPly_43,Cluster 27,0 VIRGINIA AVE SE S,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,85.02728813930129
+12271271,NbhClusPly_23,Cluster 45,0 WASHINGTON BLVD SW N,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,58.85348860307106
+12271272,NbhClusPly_23,Cluster 45,0 WASHINGTON BLVD SW W,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,182.25910220836082
+12271331,NbhClusPly_14,Cluster 39,100 ATLANTIC ST SE S,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,26.245654670307943
+12271357,NbhClusPly_15,Cluster 20,100 GALLOWAY ST NE S,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,1.3491701152748585
+12271357,NbhClusPly_6,Cluster 19,100 GALLOWAY ST NE S,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,31.80970968625149
+12271373,NbhClusPly_36,Cluster 25,100 K ST NE N,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,129.98101249800874
+12271377,NbhClusPly_36,Cluster 25,100 L ST NE N,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,54.45135618935328
+12271381,NbhClusPly_36,Cluster 25,100 M ST NE N,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,58.75800085225251
+12271410,NbhClusPly_23,Cluster 45,0 FRANCIS SCOTT KEY BRG NW W,candidate,permit_zone,Source record explicitly labeled bridge,321.7879333163674
+12271410,NbhClusPly_29,Cluster 4,0 FRANCIS SCOTT KEY BRG NW W,candidate,permit_zone,Source record explicitly labeled bridge,146.4187591633458
+12271412,NbhClusPly_23,Cluster 45,0 G W MEMORIAL PKWY SW N,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,185.75702211383043
+12271413,NbhClusPly_23,Cluster 45,0 G W MEMORIAL PKWY SW W,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,104.7291625505226
+12271429,NbhClusPly_36,Cluster 25,0 H ST NE S,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,307.91501756347265
+12271443,NbhClusPly_28,Cluster 46,0 HICKEY LN NE N,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,8.467477929945261
+12271456,NbhClusPly_17,Cluster 21,0 IRVING ST NE S,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,19.68024250359278
+12271457,NbhClusPly_17,Cluster 21,0 IRVING ST NW S,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,21.95474932675989
+12271459,NbhClusPly_2,Cluster 41,0 JOYCE RD NW E,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,10.17409444945251
+12271459,NbhClusPly_4,Cluster 17,0 JOYCE RD NW E,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,15.957849910925741
+12271459,NbhClusPly_8,Cluster 18,0 JOYCE RD NW E,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,16.668251155640334
+12271463,NbhClusPly_38,Cluster 32,0 KENILWORTH AVE NE E,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,33.96157047916407
+12271482,NbhClusPly_23,Cluster 45,0 LINCOLN MEMORIAL CIR SW E,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,10.17368135798459
+12271483,NbhClusPly_23,Cluster 45,0 LINCOLN MEMORIAL CIR SW S,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,10.689603879299547
+12271494,NbhClusPly_43,Cluster 27,0 M ST SE S,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,23.584212516006158
+12271505,NbhClusPly_46,Cluster 44,0 MALCOLM X AVE SE S,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,79.8022617882796
+12271506,NbhClusPly_46,Cluster 44,0 MALCOLM X AVE SW S,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,11.179064705268125
+12271508,NbhClusPly_42,Cluster 34,0 MARION BARRY AVE SE N,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,53.00161809643899
+12271509,NbhClusPly_45,Cluster 28,0 MARION BARRY AVE SE W,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,21.157801190031318
+12271511,NbhClusPly_44,Cluster 37,0 MARTIN LUTHER KING JR AVE SE W,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,17.602777054112078
+12271523,NbhClusPly_23,Cluster 45,0 MEMORIAL AVE SW N,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,77.0635916319432
+12271528,NbhClusPly_38,Cluster 32,0 MINNESOTA AVE SE W,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,11.86015563914056
+12271536,NbhClusPly_40,Cluster 26,700 NEW JERSEY AVE SE E,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,49.083190218245456
+12271536,NbhClusPly_43,Cluster 27,700 NEW JERSEY AVE SE E,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,29.546533482420564
+12271537,NbhClusPly_36,Cluster 25,0 NEW YORK AVE NE S,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,8.896479416015705
+12271537,NbhClusPly_37,Cluster 8,0 NEW YORK AVE NE S,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,0.008944271944360418
+12271546,NbhClusPly_23,Cluster 45,0 OHIO DR NW W,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,28.833799147132453
+12271547,NbhClusPly_23,Cluster 45,0 OHIO DR SW N,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,136.00432608140207
+12271573,NbhClusPly_8,Cluster 18,0 PINEY BRANCH PKWY NW N,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,18.852265145396665
+12271574,NbhClusPly_8,Cluster 18,0 PINEY BRANCH PKWY NW W,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,24.356291513767047
+12271582,NbhClusPly_9,Cluster 12,0 RIDGE RD NW E,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,26.084999483587687
+12271588,NbhClusPly_6,Cluster 19,200 RIGGS RD NE S,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,24.554485113832207
+12271593,NbhClusPly_23,Cluster 45,0 ROCHAMBEAU BRG SW S,candidate,permit_zone,Source record explicitly labeled bridge,2159.2378639550298
+12271594,NbhClusPly_19,Cluster 15,0 ROCK CREEK AND POTOMAC PKWY NW N,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,31.76393551540289
+12271594,NbhClusPly_23,Cluster 45,0 ROCK CREEK AND POTOMAC PKWY NW N,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,53.262800148111445
+12271594,NbhClusPly_25,Cluster 1,0 ROCK CREEK AND POTOMAC PKWY NW N,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,32.563284070639064
+12271595,NbhClusPly_23,Cluster 45,0 ROCK CREEK AND POTOMAC PKWY NW W,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,40.82065175866208
+12271595,NbhClusPly_25,Cluster 1,0 ROCK CREEK AND POTOMAC PKWY NW W,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,75.68443225485689
+12271595,NbhClusPly_27,Cluster 6,0 ROCK CREEK AND POTOMAC PKWY NW W,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,40.606320750080386
+12271595,NbhClusPly_29,Cluster 4,0 ROCK CREEK AND POTOMAC PKWY NW W,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,95.47873593334045
+12271595,NbhClusPly_35,Cluster 5,0 ROCK CREEK AND POTOMAC PKWY NW W,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,80.07729627728338
+12271598,NbhClusPly_2,Cluster 41,0 ROSS DR NW W,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,75.6325911361866
+12271601,NbhClusPly_6,Cluster 19,0 SCALE GATE RD NE N,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,20.266606906732836
+12271602,NbhClusPly_17,Cluster 21,0 SCALE GATE RD NW N,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,23.10920288540025
+12271602,NbhClusPly_6,Cluster 19,0 SCALE GATE RD NW N,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,0.7720213727862029
+12271614,NbhClusPly_28,Cluster 46,0 SOUTHEAST BLVD SE N,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,4.384142789646753
+12271614,NbhClusPly_40,Cluster 26,0 SOUTHEAST BLVD SE N,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,61.685791157026614
+12271615,NbhClusPly_11,Cluster 36,0 SOUTHERN AVE SE N,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,60.41731062120219
+12271622,NbhClusPly_44,Cluster 37,0 SUITLAND PKWY SE E,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,74.3325478848131
+12271623,NbhClusPly_13,Cluster 38,0 SUITLAND PKWY SE S,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,57.01253436805112
+12271623,NbhClusPly_44,Cluster 37,0 SUITLAND PKWY SE S,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,97.66192238211974
+12271664,NbhClusPly_40,Cluster 26,0 VIRGINIA AVE SE N,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,77.72350872782278
+12271664,NbhClusPly_43,Cluster 27,0 VIRGINIA AVE SE N,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,76.77709565309605
+12271669,NbhClusPly_23,Cluster 45,0 WASHINGTON BLVD SW E,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,181.54124343220218
+12271670,NbhClusPly_23,Cluster 45,0 WASHINGTON BLVD SW S,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,58.309057030905976
+12271729,NbhClusPly_14,Cluster 39,100 ATLANTIC ST SE N,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,26.421002125118694
+12271755,NbhClusPly_6,Cluster 19,100 GALLOWAY ST NE N,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,33.18483418213498
+12271772,NbhClusPly_36,Cluster 25,100 K ST NE S,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,133.74205987370587
+12271780,NbhClusPly_36,Cluster 25,100 M ST NE S,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,58.83400068851546
+12271837,NbhClusPly_40,Cluster 26,1000 11TH ST SE W,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,22.710393867829854
+12271837,NbhClusPly_43,Cluster 27,1000 11TH ST SE W,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,26.423344306151456
+12271962,NbhClusPly_43,Cluster 27,1100 M ST SE S,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,37.414224692783506
+12271964,NbhClusPly_41,Cluster 9,1100 MARYLAND AVE SW N,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,16.312743364876006
+12271968,NbhClusPly_43,Cluster 27,1100 N ST SE N,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,50.47743601935272
+12271971,NbhClusPly_43,Cluster 27,1100 O ST SE S,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,40.93284763834186
+12271973,NbhClusPly_23,Cluster 45,1100 OHIO DR SW W,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,103.8234614842392
+12271982,NbhClusPly_40,Cluster 26,1100 SOUTHEAST BLVD SE S,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,24.536749224602723
+12271982,NbhClusPly_43,Cluster 27,1100 SOUTHEAST BLVD SE S,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,127.25114229520895
+12272202,NbhClusPly_28,Cluster 46,1400 11TH ST SE E,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,206.44941121881024
+12272202,NbhClusPly_42,Cluster 34,1400 11TH ST SE E,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,123.25755252393672
+12272202,NbhClusPly_43,Cluster 27,1400 11TH ST SE E,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,42.154838242342635
+12272305,NbhClusPly_41,Cluster 9,1000 SOUTH CAPITOL ST SW W,candidate,permit_zone,South Capitol Street: Capitol to bridge and landing,419.04910360054214
+12272363,NbhClusPly_41,Cluster 9,1100 MARYLAND AVE SW S,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,16.33648729524274
+12272367,NbhClusPly_43,Cluster 27,1100 N ST SE S,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,49.96543054340289
+12272369,NbhClusPly_43,Cluster 27,1100 O ST SE N,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,41.486405264413065
+12272371,NbhClusPly_23,Cluster 45,1100 OHIO DR SW E,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,105.13971647375708
+12272380,NbhClusPly_40,Cluster 26,1100 SOUTHEAST BLVD SE N,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,8.183815552643614
+12272380,NbhClusPly_43,Cluster 27,1100 SOUTHEAST BLVD SE N,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,102.25741465349421
+12272601,NbhClusPly_28,Cluster 46,1400 11TH ST SE W,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,199.48827889236938
+12272601,NbhClusPly_42,Cluster 34,1400 11TH ST SE W,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,121.94404220759802
+12272601,NbhClusPly_43,Cluster 27,1400 11TH ST SE W,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,50.14415708087425
+12272666,NbhClusPly_2,Cluster 41,1400 MILITARY RD NW N,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,103.75696329068256
+12272666,NbhClusPly_4,Cluster 17,1400 MILITARY RD NW N,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,69.54298630262386
+12272666,NbhClusPly_8,Cluster 18,1400 MILITARY RD NW N,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,1.0617956488387787
+12272739,NbhClusPly_33,Cluster 31,1500 EASTERN AVE NE W,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,37.690930195557556
+12272759,NbhClusPly_23,Cluster 45,1500 INDEPENDENCE AVE SW N,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,18.966809468973757
+12272787,NbhClusPly_41,Cluster 9,1500 SOUTH CAPITOL ST SE E,candidate,permit_zone,South Capitol Street: Capitol to bridge and landing,79.31828861326312
+12272787,NbhClusPly_43,Cluster 27,1500 SOUTH CAPITOL ST SE E,candidate,permit_zone,South Capitol Street: Capitol to bridge and landing,127.43572441759846
+12272788,NbhClusPly_41,Cluster 9,1500 SOUTH CAPITOL ST SW W,candidate,permit_zone,South Capitol Street: Capitol to bridge and landing,139.74081608038642
+12272839,NbhClusPly_23,Cluster 45,1600 INDEPENDENCE AVE SW S,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,194.83514527274178
+12272866,NbhClusPly_21,Cluster 22,1600 NEW YORK AVE NE N,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,9.0736877288559
+12272876,NbhClusPly_2,Cluster 41,1600 SHERRILL DR NW N,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,46.44534250314439
+12272877,NbhClusPly_41,Cluster 9,1600 SOUTH CAPITOL ST SW E,candidate,permit_zone,South Capitol Street: Capitol to bridge and landing,171.77262874952612
+12272878,NbhClusPly_28,Cluster 46,1600 SOUTH CAPITOL ST SE S,candidate,permit_zone,South Capitol Street: Capitol to bridge and landing,343.8056477696094
+12272878,NbhClusPly_41,Cluster 9,1600 SOUTH CAPITOL ST SE S,candidate,permit_zone,South Capitol Street: Capitol to bridge and landing,185.82441491580894
+12272878,NbhClusPly_43,Cluster 27,1600 SOUTH CAPITOL ST SE S,candidate,permit_zone,South Capitol Street: Capitol to bridge and landing,54.50096537142074
+12272878,NbhClusPly_44,Cluster 37,1600 SOUTH CAPITOL ST SE S,candidate,permit_zone,South Capitol Street: Capitol to bridge and landing,99.69136940237317
+12272878,NbhClusPly_46,Cluster 44,1600 SOUTH CAPITOL ST SE S,candidate,permit_zone,South Capitol Street: Capitol to bridge and landing,105.69527785052942
+12272982,NbhClusPly_28,Cluster 46,1700 SOUTH CAPITOL ST SW S,candidate,permit_zone,South Capitol Street: Capitol to bridge and landing,341.3496554255948
+12272982,NbhClusPly_41,Cluster 9,1700 SOUTH CAPITOL ST SW S,candidate,permit_zone,South Capitol Street: Capitol to bridge and landing,166.63321567788225
+12272982,NbhClusPly_46,Cluster 44,1700 SOUTH CAPITOL ST SW S,candidate,permit_zone,South Capitol Street: Capitol to bridge and landing,218.4149927277664
+12272983,NbhClusPly_41,Cluster 9,1700 SOUTH CAPITOL ST SW W,candidate,permit_zone,South Capitol Street: Capitol to bridge and landing,70.27021898259727
+12273057,NbhClusPly_40,Cluster 26,1400 M ST SE S,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,18.728892209280062
+12273057,NbhClusPly_43,Cluster 27,1400 M ST SE S,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,1.8118843782389593
+12273065,NbhClusPly_2,Cluster 41,1400 MILITARY RD NW S,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,103.744323607267
+12273065,NbhClusPly_8,Cluster 18,1400 MILITARY RD NW S,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,71.12927285584554
+12273136,NbhClusPly_33,Cluster 31,1500 EASTERN AVE NE E,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,37.7043657883114
+12273158,NbhClusPly_23,Cluster 45,1500 INDEPENDENCE AVE SW S,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,18.74717992347602
+12273186,NbhClusPly_41,Cluster 9,1500 SOUTH CAPITOL ST SE N,candidate,permit_zone,South Capitol Street: Capitol to bridge and landing,16.848510869700377
+12273186,NbhClusPly_43,Cluster 27,1500 SOUTH CAPITOL ST SE N,candidate,permit_zone,South Capitol Street: Capitol to bridge and landing,44.51902513819467
+12273237,NbhClusPly_23,Cluster 45,1600 INDEPENDENCE AVE SW N,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,194.80014624883307
+12273265,NbhClusPly_31,Cluster 23,1600 NEW YORK AVE NE S,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,9.077516302498225
+12273275,NbhClusPly_2,Cluster 41,1600 SHERRILL DR NW S,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,46.57508904600733
+12273276,NbhClusPly_28,Cluster 46,1600 SOUTH CAPITOL ST SE N,candidate,permit_zone,South Capitol Street: Capitol to bridge and landing,350.82805595749716
+12273276,NbhClusPly_41,Cluster 9,1600 SOUTH CAPITOL ST SE N,candidate,permit_zone,South Capitol Street: Capitol to bridge and landing,162.60965209419007
+12273276,NbhClusPly_43,Cluster 27,1600 SOUTH CAPITOL ST SE N,candidate,permit_zone,South Capitol Street: Capitol to bridge and landing,66.7436824704939
+12273276,NbhClusPly_44,Cluster 37,1600 SOUTH CAPITOL ST SE N,candidate,permit_zone,South Capitol Street: Capitol to bridge and landing,113.27237331778325
+12273276,NbhClusPly_46,Cluster 44,1600 SOUTH CAPITOL ST SE N,candidate,permit_zone,South Capitol Street: Capitol to bridge and landing,95.25657424358259
+12273277,NbhClusPly_41,Cluster 9,1600 SOUTH CAPITOL ST SW W,candidate,permit_zone,South Capitol Street: Capitol to bridge and landing,182.92853282307266
+12273380,NbhClusPly_28,Cluster 46,1700 SOUTH CAPITOL ST SW N,candidate,permit_zone,South Capitol Street: Capitol to bridge and landing,340.94576319415876
+12273380,NbhClusPly_41,Cluster 9,1700 SOUTH CAPITOL ST SW N,candidate,permit_zone,South Capitol Street: Capitol to bridge and landing,168.24192266964025
+12273380,NbhClusPly_44,Cluster 37,1700 SOUTH CAPITOL ST SW N,candidate,permit_zone,South Capitol Street: Capitol to bridge and landing,99.81406272069387
+12273380,NbhClusPly_46,Cluster 44,1700 SOUTH CAPITOL ST SW N,candidate,permit_zone,South Capitol Street: Capitol to bridge and landing,125.19502961780198
+12273381,NbhClusPly_41,Cluster 9,1700 SOUTH CAPITOL ST SE E,candidate,permit_zone,South Capitol Street: Capitol to bridge and landing,74.9598767948108
+12273417,NbhClusPly_17,Cluster 21,1800 9TH ST NE E,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,186.73326985032287
+12273417,NbhClusPly_31,Cluster 23,1800 9TH ST NE E,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,29.095086406494868
+12273421,NbhClusPly_42,Cluster 34,1800 ANACOSTIA DR SE N,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,75.15435309145872
+12273455,NbhClusPly_21,Cluster 22,1800 MONTANA AVE NE W,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,31.492783713272765
+12273463,NbhClusPly_28,Cluster 46,1800 PENNSYLVANIA AVE SE N,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,4.257447592144228
+12273463,NbhClusPly_40,Cluster 26,1800 PENNSYLVANIA AVE SE N,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,29.19437370570062
+12273548,NbhClusPly_28,Cluster 46,1900 PENNSYLVANIA AVE SE S,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,273.27625753439645
+12273548,NbhClusPly_42,Cluster 34,1900 PENNSYLVANIA AVE SE S,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,91.3506991538205
+12273612,NbhClusPly_33,Cluster 31,200 58TH ST NE E,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,14.477005983554843
+12273628,NbhClusPly_46,Cluster 44,200 CHESAPEAKE ST SW N,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,38.73652131010938
+12273640,NbhClusPly_31,Cluster 23,200 FLORIDA AVE NE N,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,57.860180334905884
+12273651,NbhClusPly_46,Cluster 44,200 LABORATORY RD SW S,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,39.131590006892225
+12273664,NbhClusPly_31,Cluster 23,200 NEW YORK AVE NE S,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,149.839921586349
+12273681,NbhClusPly_23,Cluster 45,200 SOUTH CAPITOL ST SE E,candidate,permit_zone,South Capitol Street: Capitol to bridge and landing,0.4460835495983185
+12273681,NbhClusPly_40,Cluster 26,200 SOUTH CAPITOL ST SE E,candidate,permit_zone,South Capitol Street: Capitol to bridge and landing,172.0362068926989
+12273722,NbhClusPly_20,Cluster 24,2000 BLADENSBURG RD NE E,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,19.076297938861565
+12273759,NbhClusPly_13,Cluster 38,2000 SOUTHERN AVE SE S,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,63.784965439388
+12273789,NbhClusPly_36,Cluster 25,2100 C ST NE S,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,50.46631477814788
+12273801,NbhClusPly_40,Cluster 26,2100 INDEPENDENCE AVE SE S,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,14.746267134774124
+12273816,NbhClusPly_17,Cluster 21,1800 9TH ST NE W,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,186.49434173187302
+12273816,NbhClusPly_31,Cluster 23,1800 9TH ST NE W,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,29.28841499638994
+12273820,NbhClusPly_42,Cluster 34,1800 ANACOSTIA DR SE S,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,76.60369611287852
+12273852,NbhClusPly_21,Cluster 22,1800 MONTANA AVE NE E,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,31.461525894187936
+12273862,NbhClusPly_28,Cluster 46,1800 PENNSYLVANIA AVE SE S,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,9.039731245985875
+12273862,NbhClusPly_43,Cluster 27,1800 PENNSYLVANIA AVE SE S,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,24.565213914846762
+12273946,NbhClusPly_28,Cluster 46,1900 PENNSYLVANIA AVE SE N,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,277.803063240834
+12273946,NbhClusPly_42,Cluster 34,1900 PENNSYLVANIA AVE SE N,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,92.01425834422837
+12274011,NbhClusPly_33,Cluster 31,200 58TH ST NE W,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,14.47300464295378
+12274027,NbhClusPly_46,Cluster 44,200 CHESAPEAKE ST SW S,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,38.591891040225036
+12274039,NbhClusPly_36,Cluster 25,200 FLORIDA AVE NE S,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,57.658117961637764
+12274049,NbhClusPly_46,Cluster 44,200 LABORATORY RD SW N,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,39.01658344442377
+12274062,NbhClusPly_17,Cluster 21,200 NEW YORK AVE NE N,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,205.78005279668557
+12274080,NbhClusPly_41,Cluster 9,200 SOUTH CAPITOL ST SW W,candidate,permit_zone,South Capitol Street: Capitol to bridge and landing,171.9867032792102
+12274121,NbhClusPly_21,Cluster 22,2000 BLADENSBURG RD NE W,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,19.061117753178742
+12274157,NbhClusPly_13,Cluster 38,2000 SOUTHERN AVE SE N,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,67.12179414981789
+12274187,NbhClusPly_36,Cluster 25,2100 C ST NE N,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,52.08997908272534
+12274199,NbhClusPly_40,Cluster 26,2100 INDEPENDENCE AVE SE N,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,14.170669038866231
+12274209,NbhClusPly_42,Cluster 34,2100 NICHOLSON ST SE W,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,70.77878968164863
+12274213,NbhClusPly_21,Cluster 22,2100 QUEENS CHAPEL RD NE W,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,33.77251499370304
+12274221,NbhClusPly_44,Cluster 37,2100 SOUTH CAPITOL ST SE E,candidate,permit_zone,South Capitol Street: Capitol to bridge and landing,138.8236700306492
+12274222,NbhClusPly_44,Cluster 37,2100 SOUTH CAPITOL ST SE S,candidate,permit_zone,South Capitol Street: Capitol to bridge and landing,50.09282548718081
+12274223,NbhClusPly_20,Cluster 24,2100 SOUTH DAKOTA AVE NE N,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,33.68826073539178
+12274255,NbhClusPly_11,Cluster 36,2200 ALABAMA AVE SE N,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,1.4890255202497291
+12274255,NbhClusPly_13,Cluster 38,2200 ALABAMA AVE SE N,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,17.098282213814123
+12274333,NbhClusPly_23,Cluster 45,2300 CONSTITUTION AVE NW N,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,232.14484011781263
+12274335,NbhClusPly_28,Cluster 46,2300 EAST CAPITOL ST SE S,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,458.1841778255762
+12274335,NbhClusPly_36,Cluster 25,2300 EAST CAPITOL ST SE S,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,10.088014640302168
+12274335,NbhClusPly_38,Cluster 32,2300 EAST CAPITOL ST SE S,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,219.21798042247244
+12274362,NbhClusPly_19,Cluster 15,2300 PORTER ST NW N,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,17.27608207900216
+12274362,NbhClusPly_2,Cluster 41,2300 PORTER ST NW N,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,34.561546933274656
+12274370,NbhClusPly_2,Cluster 41,2300 TILDEN ST NW E,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,42.01309383420057
+12274402,NbhClusPly_19,Cluster 15,2400 BEACH DR NW E,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,35.6280984152176
+12274402,NbhClusPly_2,Cluster 41,2400 BEACH DR NW E,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,106.75221642076431
+12274402,NbhClusPly_25,Cluster 1,2400 BEACH DR NW E,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,11.452022069636683
+12274408,NbhClusPly_23,Cluster 45,2400 E EXPY NW N,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,90.21173122706068
+12274482,NbhClusPly_19,Cluster 15,2500 KLINGLE RD NW N,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,30.799039481647814
+12274482,NbhClusPly_2,Cluster 41,2500 KLINGLE RD NW N,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,11.986266683169564
+12274508,NbhClusPly_13,Cluster 38,2500 SOUTHERN AVE SE S,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,61.115971341602204
+12274596,NbhClusPly_17,Cluster 21,2700 8TH ST NE W,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,9.347212311709217
+12274598,NbhClusPly_28,Cluster 46,2700 BENNING RD NE N,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,178.31669339068534
+12274598,NbhClusPly_34,Cluster 30,2700 BENNING RD NE N,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,29.78067257253709
+12274607,NbhClusPly_42,Cluster 34,2100 NICHOLSON ST SE E,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,71.40996886706091
+12274611,NbhClusPly_21,Cluster 22,2100 QUEENS CHAPEL RD NE E,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,33.82448610103879
+12274620,NbhClusPly_44,Cluster 37,2100 SOUTH CAPITOL ST SE N,candidate,permit_zone,South Capitol Street: Capitol to bridge and landing,43.55956441660167
+12274621,NbhClusPly_44,Cluster 37,2100 SOUTH CAPITOL ST SE W,candidate,permit_zone,South Capitol Street: Capitol to bridge and landing,134.4420153011612
+12274622,NbhClusPly_20,Cluster 24,2100 SOUTH DAKOTA AVE NE S,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,35.47969296789085
+12274654,NbhClusPly_13,Cluster 38,2200 ALABAMA AVE SE S,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,14.98020372004978
+12274732,NbhClusPly_23,Cluster 45,2300 CONSTITUTION AVE NW S,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,226.84957284501
+12274733,NbhClusPly_28,Cluster 46,2300 EAST CAPITOL ST NE N,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,460.5751810650428
+12274733,NbhClusPly_36,Cluster 25,2300 EAST CAPITOL ST NE N,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,8.4080116555539
+12274733,NbhClusPly_38,Cluster 32,2300 EAST CAPITOL ST NE N,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,215.98139144026692
+12274761,NbhClusPly_19,Cluster 15,2300 PORTER ST NW S,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,17.06955751196834
+12274761,NbhClusPly_2,Cluster 41,2300 PORTER ST NW S,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,34.69966653200562
+12274769,NbhClusPly_2,Cluster 41,2300 TILDEN ST NW W,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,43.17029748688394
+12274801,NbhClusPly_19,Cluster 15,2400 BEACH DR NW W,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,35.70533394323207
+12274801,NbhClusPly_2,Cluster 41,2400 BEACH DR NW W,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,118.74834518066399
+12274807,NbhClusPly_23,Cluster 45,2400 E EXPY NW S,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,90.00859919007956
+12274881,NbhClusPly_2,Cluster 41,2500 KLINGLE RD NW S,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,48.707773217434024
+12274885,NbhClusPly_44,Cluster 37,2500 MARTIN LUTHER KING JR AVE SE E,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,16.995011768153446
+12274906,NbhClusPly_11,Cluster 36,2500 SOUTHERN AVE SE N,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,0.8273161427259824
+12274906,NbhClusPly_13,Cluster 38,2500 SOUTHERN AVE SE N,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,67.91833752872617
+12274994,NbhClusPly_17,Cluster 21,2700 8TH ST NE E,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,9.388211384503105
+12274997,NbhClusPly_28,Cluster 46,2700 BENNING RD NE S,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,191.38070762716023
+12274997,NbhClusPly_38,Cluster 32,2700 BENNING RD NE S,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,29.849145147830257
+12275019,NbhClusPly_36,Cluster 25,2700 INDEPENDENCE AVE SE S,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,9.203059980236532
+12275019,NbhClusPly_40,Cluster 26,2700 INDEPENDENCE AVE SE S,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,10.150739475596447
+12275043,NbhClusPly_46,Cluster 44,2700 SOUTH CAPITOL ST SE E,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,22.583140529667975
+12275044,NbhClusPly_20,Cluster 24,2700 SOUTH DAKOTA AVE NE E,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,49.56550033034867
+12275174,NbhClusPly_29,Cluster 4,2900 K ST NW S,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,74.89744039140093
+12275335,NbhClusPly_41,Cluster 9,300 SOUTH CAPITOL ST SW W,candidate,permit_zone,South Capitol Street: Capitol to bridge and landing,107.79108604127347
+12275417,NbhClusPly_36,Cluster 25,2700 INDEPENDENCE AVE SE N,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,11.049187948470172
+12275417,NbhClusPly_40,Cluster 26,2700 INDEPENDENCE AVE SE N,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,5.754421430925197
+12275420,NbhClusPly_29,Cluster 4,2700 K ST NW S,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,11.110319212343615
+12275420,NbhClusPly_35,Cluster 5,2700 K ST NW S,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,81.7116894623073
+12275442,NbhClusPly_46,Cluster 44,2700 SOUTH CAPITOL ST SW W,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,22.625326840502225
+12275443,NbhClusPly_21,Cluster 22,2700 SOUTH DAKOTA AVE NE W,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,49.75167617537031
+12275733,NbhClusPly_40,Cluster 26,300 SOUTH CAPITOL ST SE E,candidate,permit_zone,South Capitol Street: Capitol to bridge and landing,107.78908602646618
+12275812,NbhClusPly_17,Cluster 21,3000 NORTH CAPITOL ST NW W,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,56.15163614276362
+12275888,NbhClusPly_29,Cluster 4,3100 K ST NW N,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,140.37384243739115
+12275975,NbhClusPly_20,Cluster 24,3200 EASTERN AVE NE E,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,37.92159964929492
+12275997,NbhClusPly_38,Cluster 32,3200 MINNESOTA AVE SE E,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,32.23252967219569
+12276148,NbhClusPly_38,Cluster 32,3400 BENNING RD NE S,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,161.78604255971328
+12276194,NbhClusPly_29,Cluster 4,3400 WATER ST NW S,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,214.77795577651725
+12276210,NbhClusPly_17,Cluster 21,3000 NORTH CAPITOL ST NE E,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,48.19047052352628
+12276210,NbhClusPly_6,Cluster 19,3000 NORTH CAPITOL ST NE E,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,7.969126901840103
+12276368,NbhClusPly_19,Cluster 15,3200 CONNECTICUT AVE NW W,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,85.11138898902165
+12276374,NbhClusPly_20,Cluster 24,3200 EASTERN AVE NE W,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,37.28024615249662
+12276396,NbhClusPly_42,Cluster 34,3200 MINNESOTA AVE SE W,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,32.251759915132936
+12276546,NbhClusPly_34,Cluster 30,3400 BENNING RD NE N,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,162.10384714562915
+12276592,NbhClusPly_29,Cluster 4,3400 WATER ST NW N,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,223.54068554197224
+12276666,NbhClusPly_15,Cluster 20,3600 9TH ST NE E,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,23.253657460315736
+12276693,NbhClusPly_38,Cluster 32,3600 MINNESOTA AVE NE W,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,14.767233375974362
+12276762,NbhClusPly_20,Cluster 24,3700 NEW YORK AVE NE S,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,292.1160789087615
+12276762,NbhClusPly_28,Cluster 46,3700 NEW YORK AVE NE S,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,142.5543860929425
+12276762,NbhClusPly_30,Cluster 29,3700 NEW YORK AVE NE S,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,21.679216576660917
+12276771,NbhClusPly_14,Cluster 39,3700 WHEELER RD SE W,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,21.39063886809778
+12276788,NbhClusPly_14,Cluster 39,3800 4TH ST SE E,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,21.25201041293748
+12276824,NbhClusPly_46,Cluster 44,3800 SOUTH CAPITOL ST SE E,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,63.51134034237989
+12276888,NbhClusPly_41,Cluster 9,400 14TH ST SW E,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,17.046568113191306
+12276893,NbhClusPly_41,Cluster 9,400 2ND ST SW E,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,23.728000000002794
+12276910,NbhClusPly_33,Cluster 31,400 55TH ST NE E,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,12.426007342411422
+12276970,NbhClusPly_17,Cluster 21,400 NEW YORK AVE NE N,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,28.143495694541045
+12276997,NbhClusPly_15,Cluster 20,400 TAYLOR ST NE S,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,106.96310074607786
+12277065,NbhClusPly_15,Cluster 20,3600 9TH ST NE W,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,22.99830331240915
+12277091,NbhClusPly_38,Cluster 32,3600 MINNESOTA AVE NE E,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,18.7632911439591
+12277160,NbhClusPly_20,Cluster 24,3700 NEW YORK AVE NE N,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,317.5791943362619
+12277160,NbhClusPly_28,Cluster 46,3700 NEW YORK AVE NE N,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,116.352191852032
+12277160,NbhClusPly_30,Cluster 29,3700 NEW YORK AVE NE N,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,21.974639974294107
+12277169,NbhClusPly_14,Cluster 39,3700 WHEELER RD SE E,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,21.38734389993998
+12277187,NbhClusPly_14,Cluster 39,3800 4TH ST SE W,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,21.18801049705015
+12277223,NbhClusPly_46,Cluster 44,3800 SOUTH CAPITOL ST SW W,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,62.495947920523804
+12277283,NbhClusPly_41,Cluster 9,400 10TH ST SW W,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,28.707230795123756
+12277287,NbhClusPly_41,Cluster 9,400 14TH ST SW W,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,19.067923106358087
+12277292,NbhClusPly_41,Cluster 9,400 2ND ST SW W,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,24.125653446587087
+12277303,NbhClusPly_41,Cluster 9,400 4TH ST SW E,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,21.076079806264765
+12277309,NbhClusPly_33,Cluster 31,400 55TH ST NE W,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,12.352007461155504
+12277369,NbhClusPly_31,Cluster 23,400 NEW YORK AVE NE S,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,28.165925964678276
+12277395,NbhClusPly_15,Cluster 20,400 TAYLOR ST NE N,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,107.06109677123762
+12277404,NbhClusPly_41,Cluster 9,400 WASHINGTON AVE SW E,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,12.594711310731048
+12277405,NbhClusPly_41,Cluster 9,400 WASHINGTON AVE SW S,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,12.67749728035351
+12277406,NbhClusPly_41,Cluster 9,400 WASHINGTON AVE SW N,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,12.608147564155711
+12277407,NbhClusPly_41,Cluster 9,400 WASHINGTON AVE SW W,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,12.486759288599083
+12277452,NbhClusPly_9,Cluster 12,4000 BROAD BRANCH RD NW E,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,38.73798023586314
+12277509,NbhClusPly_2,Cluster 41,4100 BEACH DR NW W,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,56.2686387893019
+12277526,NbhClusPly_34,Cluster 30,4100 NANNIE HELEN BURROUGHS AVE NE S,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,33.69198965259345
+12277585,NbhClusPly_34,Cluster 30,4200 HUNT PL NE N,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,24.24600474381659
+12277599,NbhClusPly_34,Cluster 30,4200 MINNESOTA AVE NE W,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,18.234438189275153
+12277600,NbhClusPly_34,Cluster 30,4200 NANNIE HELEN BURROUGHS AVE NE S,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,37.61648631780084
+12277851,NbhClusPly_9,Cluster 12,4000 BROAD BRANCH RD NW W,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,34.723245604037686
+12277907,NbhClusPly_2,Cluster 41,4100 BEACH DR NW E,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,51.69465863863337
+12277924,NbhClusPly_30,Cluster 29,4100 NANNIE HELEN BURROUGHS AVE NE N,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,25.62428470796656
+12277924,NbhClusPly_33,Cluster 31,4100 NANNIE HELEN BURROUGHS AVE NE N,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,8.071032214051101
+12277984,NbhClusPly_34,Cluster 30,4200 HUNT PL NE S,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,24.080004743848257
+12277996,NbhClusPly_34,Cluster 30,4200 MINNESOTA AVE NE E,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,18.329143110452982
+12277998,NbhClusPly_33,Cluster 31,4200 NANNIE HELEN BURROUGHS AVE NE N,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,37.615676364938935
+12278343,NbhClusPly_14,Cluster 39,4600 SOUTH CAPITOL ST SE ,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,35.050905317884116
+12278477,NbhClusPly_14,Cluster 39,4800 SOUTH CAPITOL ST SW W,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,7.689262744412739
+12278560,NbhClusPly_23,Cluster 45,500 14TH ST SW W,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,259.75870567651253
+12278560,NbhClusPly_41,Cluster 9,500 14TH ST SW W,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,49.06098687332153
+12278591,NbhClusPly_34,Cluster 30,500 ANACOSTIA AVE NE W,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,112.19867722870677
+12278596,NbhClusPly_33,Cluster 31,500 DIVISION AVE NE E,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,14.874930544452045
+12278742,NbhClusPly_14,Cluster 39,4600 SOUTH CAPITOL ST SW S,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,35.13872067792613
+12278875,NbhClusPly_14,Cluster 39,4800 SOUTH CAPITOL ST SE E,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,7.663218070988517
+12278958,NbhClusPly_23,Cluster 45,500 14TH ST SW E,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,252.7882303871714
+12278958,NbhClusPly_41,Cluster 9,500 14TH ST SW E,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,54.42040691412486
+12278989,NbhClusPly_34,Cluster 30,500 ANACOSTIA AVE NE E,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,111.10438092436863
+12278995,NbhClusPly_33,Cluster 31,500 DIVISION AVE NE W,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,14.831630648877152
+12279010,NbhClusPly_34,Cluster 30,500 KENILWORTH AVE NE E,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,17.433216683378397
+12279017,NbhClusPly_40,Cluster 26,500 NEW JERSEY AVE SE E,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,20.673136262020932
+12279031,NbhClusPly_17,Cluster 21,500 RHODE ISLAND AVE NE N,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,25.11600605193304
+12279039,NbhClusPly_40,Cluster 26,500 SOUTH CAPITOL ST SE E,candidate,permit_zone,South Capitol Street: Capitol to bridge and landing,100.71134727415946
+12279144,NbhClusPly_3,Cluster 10,5100 27TH ST NW E,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,12.966386195489576
+12279148,NbhClusPly_9,Cluster 12,5100 36TH ST NW E,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,10.356833397276139
+12279409,NbhClusPly_34,Cluster 30,500 KENILWORTH AVE NE W,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,10.666830691482414
+12279430,NbhClusPly_17,Cluster 21,500 RHODE ISLAND AVE NE S,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,25.18508518947336
+12279438,NbhClusPly_41,Cluster 9,500 SOUTH CAPITOL ST SW W,candidate,permit_zone,South Capitol Street: Capitol to bridge and landing,100.65534847962468
+12279543,NbhClusPly_3,Cluster 10,5100 27TH ST NW W,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,13.012940586362992
+12279547,NbhClusPly_3,Cluster 10,5100 36TH ST NW W,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,10.358060087234001
+12279891,NbhClusPly_4,Cluster 17,5700 NEW HAMPSHIRE AVE NE W,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,35.667490046307805
+12279891,NbhClusPly_6,Cluster 19,5700 NEW HAMPSHIRE AVE NE W,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,40.573534875879375
+12279976,NbhClusPly_36,Cluster 25,600 1ST ST NE E,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,9.219949362105897
+12280053,NbhClusPly_40,Cluster 26,600 SOUTH CAPITOL ST SW W,candidate,paid_policy,South Capitol Street: Capitol to bridge and landing,7.2712643663433605
+12280053,NbhClusPly_41,Cluster 9,600 SOUTH CAPITOL ST SW W,candidate,paid_policy,South Capitol Street: Capitol to bridge and landing,326.82249713824604
+12280070,NbhClusPly_4,Cluster 17,6000 16TH ST NW E,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,13.521128725081168
+12280070,NbhClusPly_8,Cluster 18,6000 16TH ST NW E,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,11.736110812364865
+12280094,NbhClusPly_4,Cluster 17,6000 KANSAS AVE NW W,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,15.378820826056414
+12280094,NbhClusPly_6,Cluster 19,6000 KANSAS AVE NW W,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,13.369162913214783
+12280161,NbhClusPly_33,Cluster 31,6200 SOUTHERN AVE NE W,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,33.29301117505721
+12280202,NbhClusPly_3,Cluster 10,6400 OREGON AVE NW E,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,14.488034925418471
+12280289,NbhClusPly_4,Cluster 17,5700 NEW HAMPSHIRE AVE NE E,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,35.27147949940196
+12280289,NbhClusPly_6,Cluster 19,5700 NEW HAMPSHIRE AVE NE E,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,40.27659803017916
+12280375,NbhClusPly_36,Cluster 25,600 1ST ST NE W,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,9.271600089551635
+12280451,NbhClusPly_40,Cluster 26,600 SOUTH CAPITOL ST SE E,candidate,permit_zone,South Capitol Street: Capitol to bridge and landing,72.19973168734184
+12280451,NbhClusPly_41,Cluster 9,600 SOUTH CAPITOL ST SE E,candidate,permit_zone,South Capitol Street: Capitol to bridge and landing,86.34375795423287
+12280451,NbhClusPly_43,Cluster 27,600 SOUTH CAPITOL ST SE E,candidate,permit_zone,South Capitol Street: Capitol to bridge and landing,175.5952928208298
+12280469,NbhClusPly_4,Cluster 17,6000 16TH ST NW W,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,13.564128316982451
+12280469,NbhClusPly_8,Cluster 18,6000 16TH ST NW W,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,11.703111124833658
+12280492,NbhClusPly_4,Cluster 17,6000 KANSAS AVE NW E,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,14.265335327321962
+12280492,NbhClusPly_6,Cluster 19,6000 KANSAS AVE NW E,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,13.902402957739845
+12280558,NbhClusPly_33,Cluster 31,6200 SOUTHERN AVE NE E,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,33.65787968938925
+12280601,NbhClusPly_3,Cluster 10,6400 OREGON AVE NW W,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,14.648165277597686
+12280673,NbhClusPly_36,Cluster 25,700 1ST ST NE E,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,33.84256490750882
+12280678,NbhClusPly_36,Cluster 25,700 2ND ST NE E,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,33.70216617614588
+12280682,NbhClusPly_40,Cluster 26,700 3RD ST SE E,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,9.821821038087062
+12280682,NbhClusPly_43,Cluster 27,700 3RD ST SE E,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,33.59488634717553
+12280683,NbhClusPly_34,Cluster 30,700 44TH ST NE E,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,15.802017053720295
+12280723,NbhClusPly_23,Cluster 45,700 EAST BASIN DR SW S,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,40.9575849661858
+12280725,NbhClusPly_17,Cluster 21,700 EDGEWOOD ST NE N,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,10.329018573516647
+12280728,NbhClusPly_17,Cluster 21,700 FRANKLIN ST NE N,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,105.15842118620587
+12280728,NbhClusPly_21,Cluster 22,700 FRANKLIN ST NE N,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,26.284049048981444
+12280729,NbhClusPly_41,Cluster 9,700 FRONTAGE RD SW S,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,18.7540392879091
+12280751,NbhClusPly_15,Cluster 20,700 MICHIGAN AVE NE S,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,190.55585590652313
+12280829,NbhClusPly_2,Cluster 41,7700 WEST BEACH DR NW E,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,33.06830339613887
+12280868,NbhClusPly_40,Cluster 26,800 7TH ST SE W,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,27.67536455649449
+12280868,NbhClusPly_43,Cluster 27,800 7TH ST SE W,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,26.691346481576236
+12280878,NbhClusPly_15,Cluster 20,800 BUNKER HILL RD NE S,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,11.040549178239697
+12280911,NbhClusPly_15,Cluster 20,800 MICHIGAN AVE NE W,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,10.799930370140505
+12280913,NbhClusPly_17,Cluster 21,800 MONROE ST NE S,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,52.18896270505677
+12280981,NbhClusPly_35,Cluster 5,900 27TH ST NW W,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,11.885533718307421
+12280982,NbhClusPly_29,Cluster 4,900 34TH ST NW E,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,7.400022702672111
+12281077,NbhClusPly_36,Cluster 25,700 2ND ST NE W,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,36.10289144431758
+12281081,NbhClusPly_40,Cluster 26,700 3RD ST SE W,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,7.511448078085441
+12281081,NbhClusPly_43,Cluster 27,700 3RD ST SE W,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,32.57782699492
+12281082,NbhClusPly_34,Cluster 30,700 44TH ST NE W,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,15.802017073860032
+12281121,NbhClusPly_23,Cluster 45,700 EAST BASIN DR SW N,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,41.07519905992256
+12281127,NbhClusPly_17,Cluster 21,700 FRANKLIN ST NE S,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,104.99342141072086
+12281127,NbhClusPly_21,Cluster 22,700 FRANKLIN ST NE S,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,26.699048177919813
+12281149,NbhClusPly_15,Cluster 20,700 MICHIGAN AVE NE N,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,190.96068582482252
+12281228,NbhClusPly_2,Cluster 41,7700 WEST BEACH DR NW W,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,33.069327029858115
+12281266,NbhClusPly_40,Cluster 26,800 7TH ST SE E,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,28.576366902566416
+12281266,NbhClusPly_43,Cluster 27,800 7TH ST SE E,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,26.595347732264404
+12281276,NbhClusPly_15,Cluster 20,800 BUNKER HILL RD NE N,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,8.195211528697303
+12281309,NbhClusPly_15,Cluster 20,800 MICHIGAN AVE NE E,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,14.416805540770602
+12281311,NbhClusPly_15,Cluster 20,800 MONROE ST NE N,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,52.19728926711126
+12281381,NbhClusPly_29,Cluster 4,900 34TH ST NW W,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,9.40848303394786
+12281396,NbhClusPly_40,Cluster 26,900 8TH ST SE E,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,41.209033550630004
+12281396,NbhClusPly_43,Cluster 27,900 8TH ST SE E,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,20.421016560119835
+12281422,NbhClusPly_34,Cluster 30,900 KENILWORTH AVE NE W,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,20.000153534351007
+12281423,NbhClusPly_34,Cluster 30,900 KENILWORTH TER NE W,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,25.70805720279148
+12281438,NbhClusPly_23,Cluster 45,900 OHIO DR SW E,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,79.60868113446672
+12281450,NbhClusPly_43,Cluster 27,900 SOUTH CAPITOL ST SE E,candidate,permit_zone,South Capitol Street: Capitol to bridge and landing,96.9989934226336
+12281501,NbhClusPly_34,Cluster 30,900 KENILWORTH AVE NE E,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,19.816195175796576
+12281502,NbhClusPly_34,Cluster 30,900 KENILWORTH TER NE E,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,25.69717783590355
+12281519,NbhClusPly_23,Cluster 45,900 OHIO DR SW W,candidate,permit_zone,Bridge footprint or unresolved vertical overlap,79.62142268777504
+12281530,NbhClusPly_41,Cluster 9,900 SOUTH CAPITOL ST SW W,candidate,permit_zone,South Capitol Street: Capitol to bridge and landing,96.99899342260476
