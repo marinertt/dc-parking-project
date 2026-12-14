@@ -80,3 +80,27 @@ python3 parking/src/export_site.py parking/data/20261210-access-expanded --site-
 - Additional default exclusion versus the nine-installation review: **15.946 km**.
 - Eight restricted and four unresolved registry entries; 44 selected road records.
 - Individual records can split across clusters; regression checks count distinct source IDs.
+
+## Highway correction · December 13, 2026
+
+- Current release: `20261213-no-highways`; supersedes the highway-inflated totals in the December 10 releases.
+- Named interstate, freeway, expressway, highway edges are excluded from the numerator, displayed curb records, audit-view supply, and selectable what-if sections.
+- Raw source records remain in the source archive; `highway_exclusions.csv` records removed IDs and measured source lengths. Source record lengths can overlap; supply changes use unions.
+- Recompute area lengths and both ratios with unchanged population; rebuild what-if geometry from eligible curb.
+- Street-name rule: whole-word `INTERSTATE`, `FWY`, `FREEWAY`, `EXPRESSWAY`, `HWY`, `HIGHWAY`. This covers I-295, I-395, I-66, I-695, source-labeled I-95, Anacostia Freeway, and Whitehurst Freeway.
+- Parkway names are not blanket-excluded: some are ordinary residential streets. Unnamed/mislabeled ramps and other non-parkable roads still need separate verification.
+- Earlier notebooks/releases remain historical; Notebook 07 verifies this correction.
+
+### Corrected totals
+
+- Named highway source records excluded: **20**, representing **96.842 km** of unioned source geometry, including outside cluster boundaries.
+- Inside clusters: **96.586 km** removed from parking supply.
+- Default outside-reviewed-site supply: **3,545.813 km**, previously 3,642.399 km.
+- Southwest default: **76.622 km**, previously 87.233 km; ratio **4,685.227 m / 1,000 residents**, population still 16,354.
+- Both sides of the 1200–1400 Fourth Street SW blocks remain: 979.212 m.
+
+```sh
+python3 parking/src/access.py parking/data/20261210-curb-length parking/data/20261213-no-highways parking/data/20261210-access-expanded/restricted-sites.geojson parking/data/20261210-access-expanded/access-registry.json parking/data/20261210-access-expanded/restricted-sites-metadata.json parking/data/20261210-access-expanded/restricted-sites-source.json --exclude-highways
+python3 parking/src/scenario_sections.py parking/data/20261213-no-highways parking/data/20261213-no-highways/results/scenario-sections-v1.json.gz
+python3 parking/src/export_site.py parking/data/20261213-no-highways --site-root /path/to/marinertt.github.io
+```

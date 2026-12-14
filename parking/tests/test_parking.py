@@ -64,4 +64,13 @@ class AccessTests(unittest.TestCase):
         parts=split_access(LineString([(2,0),(8,0)]),box(1,-2,9,2),box(0,-2,10,2).difference(box(1,-2,9,2)))
         self.assertTrue(parts['candidate'].is_empty)
         self.assertAlmostEqual(parts['restricted'].length,6)
+class HighwayEligibilityTests(unittest.TestCase):
+    def test_named_highway_edges_are_excluded(self):
+        from road_eligibility import is_highway
+        for address in ['0 INTERSTATE 295 I BN E','0 INTERSTATE 395 BN N','0 INTERSTATE 66 BN W','0 INTERSTATE 695 I BN S','0 INTERSTATE 95 BN N','0 ANACOSTIA FWY SE N','0 WHITEHURST FWY NW S']:
+            self.assertTrue(is_highway({'BLOCK_ADDRESS_COMBINED':address}))
+    def test_normal_streets_and_parkway_names_are_not_blanket_excluded(self):
+        from road_eligibility import is_highway
+        for address in ['1200 4TH ST SW E','5000 CHEVY CHASE PKWY NW E','3400 WHITEHAVEN PKWY NW N',None]:
+            self.assertFalse(is_highway({'BLOCK_ADDRESS_COMBINED':address}))
 if __name__=='__main__':unittest.main()

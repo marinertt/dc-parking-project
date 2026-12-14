@@ -28,21 +28,21 @@
 
 ## Geometry and verification
 
-- Pinned source: `20261210-access-expanded`, retaining its access exclusions.
+- Pinned source: `20261213-no-highways`, retaining its access exclusions.
 - Reuse the projected cluster clipping and access model; select candidate geometry only.
 - Union coincident geometry, then partition evidence in the existing precedence: policy review, paid policy, permit zone, inventory only.
 - Split resulting line components into equal pieces no longer than 25 m, measured in EPSG:26985.
 - Display coordinates are rounded to 7 decimal places; subtraction uses projected measured lengths, not screen distance or rounded coordinates.
 - Stable section IDs in a versioned file; a Set prevents selecting a section twice.
-- 202,395 sections; approximately 5.9 MB compressed, fetched and SHA-256 checked on first use.
+- 197,662 sections; approximately 5.7 MB compressed, fetched and SHA-256 checked on first use.
 - Reconciliation to existing candidate KPIs: maximum absolute per-cluster residual 0.303 m, caused by precision-grid evidence overlays. No recalibration of published baseline totals; remaining length is clamped at zero.
 - Supplemental files: `scenario-sections-v1.json` (metadata, input hashes) and `.json.gz` (section lengths/geometry and reconciliation), alongside the frozen snapshot. Original payload and source archive hashes remain unchanged.
 - Notebook 06 verifies section totals and both ratio directions; browser tests exercise selection, undo, reset, area changes, and mobile layout.
 
 ```sh
-python3 parking/src/scenario_sections.py parking/data/20261210-access-expanded parking/data/20261210-access-expanded/results/scenario-sections-v1.json.gz
+python3 parking/src/scenario_sections.py parking/data/20261213-no-highways parking/data/20261213-no-highways/results/scenario-sections-v1.json.gz
 node --test parking/tests/scenario.test.cjs
-python3 parking/src/export_site.py parking/data/20261210-access-expanded --site-root /path/to/marinertt.github.io
+python3 parking/src/export_site.py parking/data/20261213-no-highways --site-root /path/to/marinertt.github.io
 ```
 
 ## Interpretation limits
@@ -52,3 +52,13 @@ python3 parking/src/export_site.py parking/data/20261210-access-expanded --site-
 - No redistribution to adjacent neighborhoods, change in population, or transit change is assumed.
 - Current source restrictions, driveways, loading zones, and other uncertainty remain.
 - Selectable pieces follow source topology; this version does not support arbitrary drawn cut points within a piece.
+
+## Highway correction · December 13, 2026
+
+- Current release: `20261213-no-highways`; supersedes the highway-inflated totals in the December 10 releases.
+- Named interstate, freeway, expressway, highway edges are excluded from the numerator, displayed curb records, audit-view supply, and selectable what-if sections.
+- Raw source records remain in the source archive; `highway_exclusions.csv` records removed IDs and measured source lengths. Source record lengths can overlap; supply changes use unions.
+- Recompute area lengths and both ratios with unchanged population; rebuild what-if geometry from eligible curb.
+- Street-name rule: whole-word `INTERSTATE`, `FWY`, `FREEWAY`, `EXPRESSWAY`, `HWY`, `HIGHWAY`. This covers I-295, I-395, I-66, I-695, source-labeled I-95, Anacostia Freeway, and Whitehurst Freeway.
+- Parkway names are not blanket-excluded: some are ordinary residential streets. Unnamed/mislabeled ramps and other non-parkable roads still need separate verification.
+- Earlier notebooks/releases remain historical; Notebook 07 verifies this correction.

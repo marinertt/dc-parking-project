@@ -1,3 +1,5 @@
+- **Current highway-free release: `20261213-no-highways`.** [Verification notebook](notebooks/07_highway_exclusions.ipynb).
+
 # Parking curb length by planning cluster
 
 - **[Parking tab](https://www.sparktacus.io/dc-transit/#parking)**
@@ -68,7 +70,7 @@ python3 parking/src/analyze.py parking/data/NEW_SNAPSHOT_ID
 
 ```sh
 python3 parking/src/lengths.py parking/data/20261210-source-audit parking/data/20261210-curb-length
-python3 parking/src/export_site.py parking/data/20261210-access-expanded --site-root /path/to/marinertt.github.io
+python3 parking/src/export_site.py parking/data/20261213-no-highways --site-root /path/to/marinertt.github.io
 ```
 
 - Exports app code, exact source ZIP, aggregate payload, CSVs, manifest, and index.
@@ -90,3 +92,13 @@ python3 parking/src/export_site.py parking/data/20261210-access-expanded --site-
 - Expanded access review: nine installations plus White House streets, Blue Plains process roads, and unresolved Capitol Plaza records; see Notebook 05.
 
 - Parking what-if: select curb sections, compare both ratios, undo/reset. [Method and use](docs/SCENARIOS.md).
+
+## Highway correction · December 13, 2026
+
+- Current release: `20261213-no-highways`; supersedes the highway-inflated totals in the December 10 releases.
+- Named interstate, freeway, expressway, highway edges are excluded from the numerator, displayed curb records, audit-view supply, and selectable what-if sections.
+- Raw source records remain in the source archive; `highway_exclusions.csv` records removed IDs and measured source lengths. Source record lengths can overlap; supply changes use unions.
+- Recompute area lengths and both ratios with unchanged population; rebuild what-if geometry from eligible curb.
+- Street-name rule: whole-word `INTERSTATE`, `FWY`, `FREEWAY`, `EXPRESSWAY`, `HWY`, `HIGHWAY`. This covers I-295, I-395, I-66, I-695, source-labeled I-95, Anacostia Freeway, and Whitehurst Freeway.
+- Parkway names are not blanket-excluded: some are ordinary residential streets. Unnamed/mislabeled ramps and other non-parkable roads still need separate verification.
+- Earlier notebooks/releases remain historical; Notebook 07 verifies this correction.

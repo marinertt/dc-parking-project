@@ -20,6 +20,7 @@ def export(snapshot,site_root):
     if not (results/'cluster_lengths.csv').is_file() or not (results/'curb_lengths.csv').is_file():raise ValueError('Build a curb-length release before publishing the current map')
     with gzip.open(results/'parking.json.gz','rt') as stream:payload=json.load(stream)
     if payload.get('schema_version')!=3:raise ValueError('The current map requires an access-reviewed curb-length payload')
+    if manifest.get('road_eligibility')!='exclude-named-highways-v1':raise ValueError('Current map requires a highway-free release')
     for name in ['scenario-sections-v1.json','scenario-sections-v1.json.gz']:
         source=results/name
         if not source.exists():raise ValueError('Build selectable scenario sections before publishing')
@@ -35,6 +36,9 @@ def export(snapshot,site_root):
     for filename,expected in manifest.get('access_files',{}).items():
         if hashlib.sha256((snapshot/filename).read_bytes()).hexdigest()!=expected:raise ValueError('Access source hash mismatch')
         shutil.copy2(snapshot/filename,target/filename)
+    if (results/'highway_exclusions.csv').exists():
+        if (target/'highway_exclusions.csv').exists() and (target/'highway_exclusions.csv').read_bytes()!=(results/'highway_exclusions.csv').read_bytes():raise ValueError('Immutable highway exclusions changed')
+        shutil.copy2(results/'highway_exclusions.csv',target/'highway_exclusions.csv')
     # Fixed metadata makes identical source content produce an identical archive.
     with zipfile.ZipFile(target/'source-data.zip','w',compression=zipfile.ZIP_DEFLATED,compresslevel=9) as archive:
         for p in sorted(snapshot.iterdir()):
