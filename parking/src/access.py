@@ -6,7 +6,7 @@ import numpy as np
 import shapely
 from shapely.geometry import shape,mapping
 from pyproj import Transformer
-from road_eligibility import is_highway
+from road_eligibility import is_highway,is_wharf_nonparking,is_wharf_facing_maine
 from lengths import GRID,CATEGORIES,linear,union_length,evidence
 STATUSES=('candidate','restricted','access_review')
 def union(items):return shapely.set_precision(linear(shapely.union_all(items,grid_size=GRID)),GRID)
@@ -15,7 +15,7 @@ def split_access(line,restricted,review):
     a=linear(shapely.difference(shapely.intersection(line,review,grid_size=GRID),r,grid_size=GRID))
     c=linear(shapely.difference(line,shapely.union_all([r,a],grid_size=GRID),grid_size=GRID))
     return {'candidate':c,'restricted':r,'access_review':a}
-def build(parent,destination,boundaries,registry,metadata,provenance,section_writer=None,exclude_highways=False):
+def build(parent,destination,boundaries,registry,metadata,provenance,section_writer=None,exclude_highways=False,exclude_wharf=False):
     parent=Path(parent);destination=Path(destination)
     if parent.resolve()==destination.resolve() or parent.resolve() in destination.resolve().parents:raise ValueError('Use a separate sibling release directory')
     provenance_data=json.loads(Path(provenance).read_text())
@@ -26,11 +26,14 @@ def build(parent,destination,boundaries,registry,metadata,provenance,section_wri
     if len(set(site_ids))!=len(site_ids) or set(boundary_ids)!=set(site_ids):raise ValueError('Boundary/registry IDs differ')
     if any(s['status'] not in ('restricted','access_review') for s in registry_data['sites']):raise ValueError('Unknown access status')
     if registry_data['boundary_review_metres']<0:raise ValueError('Negative boundary band')
+    parent_manifest=json.loads((parent/'manifest.json').read_text())
+    if exclude_wharf and (not exclude_highways or parent_manifest.get('road_eligibility')!='exclude-named-highways-v1' or parent_manifest.get('wharf_exclusions')):raise ValueError('Wharf correction requires a highway-free, pre-Wharf parent')
     if not destination.exists():shutil.copytree(parent,destination)
     manifest=json.loads((parent/'manifest.json').read_text());manifest['parent_snapshot_id']=manifest['snapshot_id'];manifest['snapshot_id']=destination.name;manifest['calculation']='curb-length-access-v1'
     if exclude_highways:
         manifest['road_eligibility']='exclude-named-highways-v1'
         manifest['calculation']='curb-length-access-road-eligibility-v1'
+    if exclude_wharf:manifest['wharf_exclusions']='wharf-curb-v1'
     for source in manifest['sources']:
         if hashlib.sha256((parent/(source['layer']+'.geojson')).read_bytes()).hexdigest()!=source['sha256']:raise ValueError('Source hash mismatch')
     for source,name in [(boundaries,'restricted-sites.geojson'),(registry,'access-registry.json'),(metadata,'restricted-sites-metadata.json'),(provenance,'restricted-sites-source.json')]:shutil.copy2(source,destination/name)
@@ -55,11 +58,14 @@ def build(parent,destination,boundaries,registry,metadata,provenance,section_wri
     restricted=shapely.set_precision(shapely.union_all(restricted),GRID);review=shapely.set_precision(shapely.union_all(reviews).difference(restricted),GRID)
     clusters=sorted(payload['clusters'],key=lambda c:c['kpi']['cluster_id']);byid={f['properties']['GIS_ID']:f for f in json.loads((parent/'clusters.geojson').read_text())['features']};zones=np.array([projected(byid[c['kpi']['cluster_id']]) for c in clusters],dtype=object);tree=shapely.STRtree(zones)
     for c in clusters:c['curbs']=[]
-    groups=defaultdict(lambda:defaultdict(lambda:defaultdict(list)));ledger=[];outside=[];highways=[];highway_rows=[];eligible_geometries=[]
+    groups=defaultdict(lambda:defaultdict(lambda:defaultdict(list)));ledger=[];outside=[];highways=[];highway_rows=[];eligible_geometries=[];wharf_geometries=[];wharf_rows=[]
     for feature in json.loads((parent/'curbs.geojson').read_text())['features']:
         p=feature['properties'];g=projected(feature);used=shapely.LineString();cat=evidence(p)
         if exclude_highways and is_highway(p):
             highways.append(g);highway_rows.append(dict(object_id=p['OBJECTID'],address=p.get('BLOCK_ADDRESS_COMBINED'),reason='Named highway/freeway edge; not parking supply',source_length_m=g.length))
+            continue
+        if exclude_wharf and is_wharf_nonparking(p):
+            wharf_geometries.append(g);wharf_rows.append(dict(object_id=p['OBJECTID'],address=p.get('BLOCK_ADDRESS_COMBINED'),reason=('Wharf-facing Maine Avenue curb' if is_wharf_facing_maine(p) else 'Wharf internal street/promenade curb')+' excluded following user local observation; garage access is not curb parking',source_length_m=g.length))
             continue
         if exclude_highways:eligible_geometries.append(g)
         for idx in sorted(tree.query(g,predicate='intersects')):
@@ -86,9 +92,13 @@ def build(parent,destination,boundaries,registry,metadata,provenance,section_wri
             for cat in ['needs_review','paid_policy','permit_zone','inventory_only']:
                 geo=linear(shapely.difference(union(parts[cat]),assigned,grid_size=GRID));assigned=union([assigned,geo]);k[status+'_'+cat+'_length_m']=geo.length
         if exclude_highways:
+            previous_inventory=k.get('inventory_curb_length_m');previous_highway=k.get('highway_length_removed_m');previous_length=k['curb_length_m']
             k['inventory_curb_length_m']=k['curb_length_m']
             k['curb_length_m']=union_length([g for status in STATUSES for cat in CATEGORIES for g in groups[key][status][cat]])
             k['highway_length_removed_m']=k['inventory_curb_length_m']-k['curb_length_m']
+            if exclude_wharf:
+                k['wharf_baseline_curb_length_m']=previous_length;k['wharf_length_removed_m']=previous_length-k['curb_length_m']
+                k['inventory_curb_length_m']=previous_inventory;k['highway_length_removed_m']=previous_highway
             k['curb_length_per_1000']=1000*k['curb_length_m']/k['residents_2020'] if k['residents_2020'] else None
             assigned=shapely.LineString()
             for cat in ['needs_review','paid_policy','permit_zone','inventory_only']:
@@ -96,15 +106,19 @@ def build(parent,destination,boundaries,registry,metadata,provenance,section_wri
         delta=sum(k[s+'_length_m'] for s in STATUSES)-k['curb_length_m'];k['access_partition_residual_m']=delta
         if abs(delta)>max(.5,k['curb_length_m']*1e-5):raise ValueError('Access partition mismatch: '+str((k['cluster'],delta)))
         totals['partition_residual_m']+=delta
-        rows.append({name:k[name] for name in ['cluster_id','cluster','neighborhood_names','residents_2020','curb_length_m','curb_length_per_1000',*[s+'_length_m' for s in STATUSES],*[s+'_per_1000' for s in STATUSES],*(['inventory_curb_length_m','highway_length_removed_m'] if exclude_highways else [])]})
+        rows.append({name:k[name] for name in ['cluster_id','cluster','neighborhood_names','residents_2020','curb_length_m','curb_length_per_1000',*[s+'_length_m' for s in STATUSES],*[s+'_per_1000' for s in STATUSES],*(['inventory_curb_length_m','highway_length_removed_m'] if exclude_highways else []),*(['wharf_baseline_curb_length_m','wharf_length_removed_m'] if exclude_wharf else [])]})
     if exclude_highways:
-        payload['summary']['inventory_lengths']=dict(payload['summary']['lengths'])
+        payload['summary']['inventory_lengths']=dict(payload['summary'].get('inventory_lengths',payload['summary']['lengths']))
         assigned_length=sum(c['kpi']['curb_length_m'] for c in clusters);outside_length=union_length(outside);eligible_length=union_length(eligible_geometries);source_length=sum(g.length for g in eligible_geometries)
         category_totals={cat+'_length_m':sum(c['kpi'][cat+'_length_m'] for c in clusters) for cat in CATEGORIES}
         payload['summary']['lengths']=dict(**category_totals,category_residual_m=sum(category_totals.values())-assigned_length,assigned_curb_length_m=assigned_length,partition_residual_m=assigned_length+outside_length-eligible_length,topology_grid_m=GRID,curb_length_m=eligible_length,outside_length_m=outside_length,source_record_length_m=source_length,duplicate_overlap_removed_m=source_length-eligible_length,curb_length_per_1000=1000*eligible_length/payload['summary']['totals']['residents'])
         payload['summary']['highway_exclusions']=dict(rule='exclude-named-highways-v1',source_records=len(highway_rows),source_union_length_m=union_length(highways),assigned_length_removed_m=sum(c['kpi']['highway_length_removed_m'] for c in clusters),excluded_in_audit_view=True)
         with (destination/'results/highway_exclusions.csv').open('w',newline='') as stream:
             writer=csv.DictWriter(stream,fieldnames=['object_id','address','reason','source_length_m']);writer.writeheader();writer.writerows(highway_rows)
+    if exclude_wharf:
+        payload['summary']['wharf_exclusions']=dict(rule='wharf-curb-v1',source_records=len(wharf_rows),source_union_length_m=union_length(wharf_geometries),assigned_length_removed_m=sum(c['kpi']['wharf_length_removed_m'] for c in clusters),excluded_in_audit_view=True,review_date='2026-12-14',evidence='User local observation: no curb parking inside The Wharf; official site lists garage entrances, not street-parking eligibility.',evidence_url='https://www.wharfdc.com/getting-here/car-parking/',scope='Internal named streets and legacy Water Street blocks, plus Wharf-facing Maine Avenue source sides in blocks 600 through 1100. Opposite Maine Avenue sides and other neighboring streets preserved.')
+        with (destination/'results/wharf_exclusions.csv').open('w',newline='') as stream:
+            writer=csv.DictWriter(stream,fieldnames=['object_id','address','reason','source_length_m']);writer.writeheader();writer.writerows(wharf_rows)
     if section_writer:section_writer(groups,clusters,inv)
     payload['snapshot_id']=destination.name;payload['source_snapshot_id']=manifest['parent_snapshot_id'];payload['schema_version']=3;payload['clusters']=clusters;payload['restricted_sites']=display_sites
     payload['summary']['snapshot_id']=destination.name;payload['summary']['access_review']=dict(totals);payload['summary']['access_policy']=registry['policy'];payload['summary']['population_scope']='Full 2020 cluster residents retained; no population subtraction or claim of verified unrestricted access outside reviewed footprints.'
@@ -115,4 +129,4 @@ def build(parent,destination,boundaries,registry,metadata,provenance,section_wri
     (results/'verification.json').write_text(json.dumps(payload['summary'],indent=2));(results/'parking.json.gz').write_bytes(gzip.compress(json.dumps(payload,separators=(',',':'),allow_nan=False).encode(),mtime=0))
     print(json.dumps(dict(totals),indent=2));print(next(r for r in rows if r['cluster']=='Cluster 9'));return payload
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('parent',type=Path);p.add_argument('destination',type=Path);p.add_argument('boundaries',type=Path);p.add_argument('registry',type=Path);p.add_argument('metadata',type=Path);p.add_argument('provenance',type=Path);p.add_argument('--exclude-highways',action='store_true');a=p.parse_args();build(a.parent,a.destination,a.boundaries,a.registry,a.metadata,a.provenance,exclude_highways=a.exclude_highways)
+    p=argparse.ArgumentParser();p.add_argument('parent',type=Path);p.add_argument('destination',type=Path);p.add_argument('boundaries',type=Path);p.add_argument('registry',type=Path);p.add_argument('metadata',type=Path);p.add_argument('provenance',type=Path);p.add_argument('--exclude-highways',action='store_true');p.add_argument('--exclude-wharf',action='store_true');a=p.parse_args();build(a.parent,a.destination,a.boundaries,a.registry,a.metadata,a.provenance,exclude_highways=a.exclude_highways,exclude_wharf=a.exclude_wharf)

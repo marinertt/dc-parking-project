@@ -104,3 +104,8 @@ python3 parking/src/access.py parking/data/20261210-curb-length parking/data/202
 python3 parking/src/scenario_sections.py parking/data/20261213-no-highways parking/data/20261213-no-highways/results/scenario-sections-v1.json.gz
 python3 parking/src/export_site.py parking/data/20261213-no-highways --site-root /path/to/marinertt.github.io
 ```
+
+## Wharf correction · December 14, 2026
+
+- [Current Wharf exclusion scope and evidence](WHARF.md).
+- Current eligible default supply excludes these records in normal, audit, and what-if modes.

@@ -21,6 +21,7 @@ def export(snapshot,site_root):
     with gzip.open(results/'parking.json.gz','rt') as stream:payload=json.load(stream)
     if payload.get('schema_version')!=3:raise ValueError('The current map requires an access-reviewed curb-length payload')
     if manifest.get('road_eligibility')!='exclude-named-highways-v1':raise ValueError('Current map requires a highway-free release')
+    if manifest.get('wharf_exclusions')!='wharf-curb-v1':raise ValueError('Current map requires the Wharf curb correction')
     for name in ['scenario-sections-v1.json','scenario-sections-v1.json.gz']:
         source=results/name
         if not source.exists():raise ValueError('Build selectable scenario sections before publishing')
@@ -39,6 +40,9 @@ def export(snapshot,site_root):
     if (results/'highway_exclusions.csv').exists():
         if (target/'highway_exclusions.csv').exists() and (target/'highway_exclusions.csv').read_bytes()!=(results/'highway_exclusions.csv').read_bytes():raise ValueError('Immutable highway exclusions changed')
         shutil.copy2(results/'highway_exclusions.csv',target/'highway_exclusions.csv')
+    if (results/'wharf_exclusions.csv').exists():
+        if (target/'wharf_exclusions.csv').exists() and (target/'wharf_exclusions.csv').read_bytes()!=(results/'wharf_exclusions.csv').read_bytes():raise ValueError('Immutable Wharf exclusions changed')
+        shutil.copy2(results/'wharf_exclusions.csv',target/'wharf_exclusions.csv')
     # Fixed metadata makes identical source content produce an identical archive.
     with zipfile.ZipFile(target/'source-data.zip','w',compression=zipfile.ZIP_DEFLATED,compresslevel=9) as archive:
         for p in sorted(snapshot.iterdir()):

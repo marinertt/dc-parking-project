@@ -1,4 +1,4 @@
-- **Current highway-free release: `20261213-no-highways`.** [Verification notebook](notebooks/07_highway_exclusions.ipynb).
+- **Current release: `20261214-no-wharf-curbs`.** [Wharf correction](docs/WHARF.md) · [Verification notebook](notebooks/08_wharf_curb_eligibility.ipynb).
 
 # Parking curb length by planning cluster
 
@@ -70,7 +70,7 @@ python3 parking/src/analyze.py parking/data/NEW_SNAPSHOT_ID
 
 ```sh
 python3 parking/src/lengths.py parking/data/20261210-source-audit parking/data/20261210-curb-length
-python3 parking/src/export_site.py parking/data/20261213-no-highways --site-root /path/to/marinertt.github.io
+python3 parking/src/export_site.py parking/data/20261214-no-wharf-curbs --site-root /path/to/marinertt.github.io
 ```
 
 - Exports app code, exact source ZIP, aggregate payload, CSVs, manifest, and index.

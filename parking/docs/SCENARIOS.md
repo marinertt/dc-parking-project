@@ -34,7 +34,7 @@
 - Split resulting line components into equal pieces no longer than 25 m, measured in EPSG:26985.
 - Display coordinates are rounded to 7 decimal places; subtraction uses projected measured lengths, not screen distance or rounded coordinates.
 - Stable section IDs in a versioned file; a Set prevents selecting a section twice.
-- 197,662 sections; approximately 5.7 MB compressed, fetched and SHA-256 checked on first use.
+- 197,292 sections; approximately 5.7 MB compressed, fetched and SHA-256 checked on first use.
 - Reconciliation to existing candidate KPIs: maximum absolute per-cluster residual 0.303 m, caused by precision-grid evidence overlays. No recalibration of published baseline totals; remaining length is clamped at zero.
 - Supplemental files: `scenario-sections-v1.json` (metadata, input hashes) and `.json.gz` (section lengths/geometry and reconciliation), alongside the frozen snapshot. Original payload and source archive hashes remain unchanged.
 - Notebook 06 verifies section totals and both ratio directions; browser tests exercise selection, undo, reset, area changes, and mobile layout.
@@ -62,3 +62,9 @@ python3 parking/src/export_site.py parking/data/20261213-no-highways --site-root
 - Street-name rule: whole-word `INTERSTATE`, `FWY`, `FREEWAY`, `EXPRESSWAY`, `HWY`, `HIGHWAY`. This covers I-295, I-395, I-66, I-695, source-labeled I-95, Anacostia Freeway, and Whitehurst Freeway.
 - Parkway names are not blanket-excluded: some are ordinary residential streets. Unnamed/mislabeled ramps and other non-parkable roads still need separate verification.
 - Earlier notebooks/releases remain historical; Notebook 07 verifies this correction.
+
+## Wharf correction · December 14, 2026
+
+- Current source: `20261214-no-wharf-curbs`.
+- Wharf interior curb and the Wharf-facing side of Maine Avenue are excluded from baselines and selection.
+- [Scope, evidence, source IDs, and reconciliation](WHARF.md).

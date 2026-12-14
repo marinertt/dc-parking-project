@@ -73,4 +73,22 @@ class HighwayEligibilityTests(unittest.TestCase):
         from road_eligibility import is_highway
         for address in ['1200 4TH ST SW E','5000 CHEVY CHASE PKWY NW E','3400 WHITEHAVEN PKWY NW N',None]:
             self.assertFalse(is_highway({'BLOCK_ADDRESS_COMBINED':address}))
+class WharfEligibilityTests(unittest.TestCase):
+    def test_internal_wharf_curbs_are_excluded(self):
+        from road_eligibility import is_wharf_internal
+        for address in ['600 WHARF ST SW E','900 WHARF ST SW S','500 WATER ST SW W','800 WATER ST SW E','0 DISTRICT SQ SW E','0 RILEY ST SW N','0 PARKER ROW SW S','0 PEARL ST SW N','0 SUTTON SQ SW W','600 M PL SW N']:
+            self.assertTrue(is_wharf_internal({'BLOCK_ADDRESS_COMBINED':address}))
+    def test_surrounding_streets_and_other_water_streets_are_preserved(self):
+        from road_eligibility import is_wharf_internal
+        for address in ['1200 4TH ST SW E','700 MAINE AVE SW N','1800 WATER ST SW E','1900 WATER ST SW W','1000 WATER ST SE N','600 WATER ST NW E',None]:
+            self.assertFalse(is_wharf_internal({'BLOCK_ADDRESS_COMBINED':address}))
+class WharfMaineTests(unittest.TestCase):
+    def test_wharf_facing_sides_including_curved_west_sides_are_removed(self):
+        from road_eligibility import is_wharf_facing_maine
+        for address in ['600 MAINE AVE SW S','600 MAINE AVE SW W','700 MAINE AVE SW S','700 MAINE AVE SW W','800 MAINE AVE SW W','900 MAINE AVE SW S','1100 MAINE AVE SW S']:
+            self.assertTrue(is_wharf_facing_maine({'BLOCK_ADDRESS_COMBINED':address}))
+    def test_opposite_sides_and_beyond_wharf_are_preserved(self):
+        from road_eligibility import is_wharf_facing_maine
+        for address in ['600 MAINE AVE SW N','600 MAINE AVE SW E','700 MAINE AVE SW N','700 MAINE AVE SW E','800 MAINE AVE SW E','900 MAINE AVE SW N','1100 MAINE AVE SW N','1200 MAINE AVE SW S','1400 MAINE AVE SW S']:
+            self.assertFalse(is_wharf_facing_maine({'BLOCK_ADDRESS_COMBINED':address}))
 if __name__=='__main__':unittest.main()
