@@ -21,7 +21,7 @@ def export(snapshot,site_root):
     with gzip.open(results/'parking.json.gz','rt') as stream:payload=json.load(stream)
     if payload.get('schema_version')!=3:raise ValueError('The current map requires an access-reviewed curb-length payload')
     if manifest.get('road_eligibility')!='exclude-named-highways-v1':raise ValueError('Current map requires a highway-free release')
-    if manifest.get('wharf_exclusions')!='wharf-curb-v1':raise ValueError('Current map requires the Wharf curb correction')
+    if manifest.get('wharf_exclusions')!='wharf-curb-v2':raise ValueError('Current map requires the Wharf curb correction')
     for name in ['scenario-sections-v1.json','scenario-sections-v1.json.gz']:
         source=results/name
         if not source.exists():raise ValueError('Build selectable scenario sections before publishing')

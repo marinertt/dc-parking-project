@@ -109,3 +109,7 @@ python3 parking/src/export_site.py parking/data/20261213-no-highways --site-root
 
 - [Current Wharf exclusion scope and evidence](WHARF.md).
 - Current eligible default supply excludes these records in normal, audit, and what-if modes.
+
+## Current Southwest correction
+
+- [Both Maine Avenue sides, Arena Stage frontage, and temporary curb exclusions](SOUTHWEST_FRONTAGES.md).

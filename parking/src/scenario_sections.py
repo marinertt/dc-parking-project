@@ -41,7 +41,7 @@ def generate(snapshot,output):
     with tempfile.TemporaryDirectory() as directory:
         # Rebuild access from the original length release without mutating it.
         parent=snapshot.parent/manifest['parent_snapshot_id']
-        build(parent,Path(directory)/'sections-build',snapshot/'restricted-sites.geojson',snapshot/'access-registry.json',snapshot/'restricted-sites-metadata.json',snapshot/'restricted-sites-source.json',section_writer=lambda groups,clusters,inv:write_sections(groups,clusters,output,snapshot.name),exclude_highways=manifest.get('road_eligibility')=='exclude-named-highways-v1',exclude_wharf=manifest.get('wharf_exclusions')=='wharf-curb-v1')
+        build(parent,Path(directory)/'sections-build',snapshot/'restricted-sites.geojson',snapshot/'access-registry.json',snapshot/'restricted-sites-metadata.json',snapshot/'restricted-sites-source.json',section_writer=lambda groups,clusters,inv:write_sections(groups,clusters,output,snapshot.name),exclude_highways=manifest.get('road_eligibility')=='exclude-named-highways-v1',exclude_wharf=manifest.get('wharf_exclusions') in ('wharf-curb-v1','wharf-curb-v2'),southwest_frontage=manifest.get('wharf_exclusions')=='wharf-curb-v2')
     meta=dict(schema_version=1,snapshot_id=snapshot.name,payload='scenario-sections-v1.json.gz',sha256=hashlib.sha256(Path(output).read_bytes()).hexdigest(),access_files=manifest['access_files'],source_manifest_sha256=hashlib.sha256((snapshot/'manifest.json').read_bytes()).hexdigest(),max_section_metres=25)
     Path(output).with_name('scenario-sections-v1.json').write_text(json.dumps(meta,indent=2))
 if __name__=='__main__':

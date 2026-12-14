@@ -1,3 +1,5 @@
+> Historical first correction. [Current scope: both Maine Avenue sides and Arena Stage frontage](SOUTHWEST_FRONTAGES.md).
+
 # Wharf curb eligibility correction · December 14, 2026
 
 - Current release: `20261214-no-wharf-curbs`.

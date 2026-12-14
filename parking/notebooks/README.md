@@ -22,3 +22,5 @@
 - [07 · Highway correction](07_highway_exclusions.ipynb): current highway-free supply, revised ratios, preserved Fourth Street sides, rebuilt scenario checks.
 
 - [08 · Wharf curb eligibility](08_wharf_curb_eligibility.ipynb): current Wharf/Maine exclusions, opposite-side preservation, and revised scenarios.
+
+- [09 · Current Southwest frontages](09_southwest_frontages.ipynb): all Maine Avenue sides, Arena Stage frontage, temporary curb, and revised scenarios.

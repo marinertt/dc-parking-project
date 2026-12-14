@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "snapshot_id": "20261214-sw-frontages",
+  "payload": "scenario-sections-v1.json.gz",
+  "sha256": "2adc21ad04c3aa077357eff7189b2fec2d429fce44f6d100ca2db91520d49a8f",
+  "access_files": {
+    "restricted-sites.geojson": "9580f4c08395ab367f6cee3fcc0ed48c38a52ce792e3e7f960adc9a7a7496f47",
+    "access-registry.json": "13e6fc3403fed6ab53d2f3db5dad1050e47fff159b07f254123e723d92500443",
+    "restricted-sites-metadata.json": "7e35ec0fe1ab61b108f40dc8dabe6cb8e2fea1da53ba0d5e9744f7d225965545",
+    "restricted-sites-source.json": "87b9e74414e57c563bf2e95d90719190d0aafbc913eab58648256b82c055fcb8"
+  },
+  "source_manifest_sha256": "4f2cf03a32aabae34c691dfe9715342a4ac555f272fb1ffb575f997a2deb6575",
+  "max_section_metres": 25
+}

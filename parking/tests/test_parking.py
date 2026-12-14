@@ -91,4 +91,13 @@ class WharfMaineTests(unittest.TestCase):
         from road_eligibility import is_wharf_facing_maine
         for address in ['600 MAINE AVE SW N','600 MAINE AVE SW E','700 MAINE AVE SW N','700 MAINE AVE SW E','800 MAINE AVE SW E','900 MAINE AVE SW N','1100 MAINE AVE SW N','1200 MAINE AVE SW S','1400 MAINE AVE SW S']:
             self.assertFalse(is_wharf_facing_maine({'BLOCK_ADDRESS_COMBINED':address}))
+class SouthwestFrontageTests(unittest.TestCase):
+    def test_both_maine_sides_and_northwest_continuation_excluded(self):
+        from road_eligibility import is_southwest_nonparking
+        for a in ['600 MAINE AVE SW N','600 MAINE AVE SW E','700 MAINE AVE SW N','800 MAINE AVE SW E','900 MAINE AVE SW N','1100 MAINE AVE SW N','1200 MAINE AVE SW N','1400 MAINE AVE SW S','1500 MAINE AVE SW E','1000 6TH ST SW W']:
+            self.assertTrue(is_southwest_nonparking({'BLOCK_ADDRESS_COMBINED':a}))
+    def test_other_sixth_street_side_and_residential_streets_preserved(self):
+        from road_eligibility import is_southwest_nonparking
+        for a in ['1000 6TH ST SW E','900 6TH ST SW W','1200 4TH ST SW E','1200 4TH ST SW W','1800 WATER ST SW E']:
+            self.assertFalse(is_southwest_nonparking({'BLOCK_ADDRESS_COMBINED':a}))
 if __name__=='__main__':unittest.main()

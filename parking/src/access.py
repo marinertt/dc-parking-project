@@ -6,7 +6,7 @@ import numpy as np
 import shapely
 from shapely.geometry import shape,mapping
 from pyproj import Transformer
-from road_eligibility import is_highway,is_wharf_nonparking,is_wharf_facing_maine
+from road_eligibility import is_highway,is_wharf_nonparking,is_wharf_facing_maine,is_southwest_nonparking,southwest_exclusion_reason
 from lengths import GRID,CATEGORIES,linear,union_length,evidence
 STATUSES=('candidate','restricted','access_review')
 def union(items):return shapely.set_precision(linear(shapely.union_all(items,grid_size=GRID)),GRID)
@@ -15,7 +15,7 @@ def split_access(line,restricted,review):
     a=linear(shapely.difference(shapely.intersection(line,review,grid_size=GRID),r,grid_size=GRID))
     c=linear(shapely.difference(line,shapely.union_all([r,a],grid_size=GRID),grid_size=GRID))
     return {'candidate':c,'restricted':r,'access_review':a}
-def build(parent,destination,boundaries,registry,metadata,provenance,section_writer=None,exclude_highways=False,exclude_wharf=False):
+def build(parent,destination,boundaries,registry,metadata,provenance,section_writer=None,exclude_highways=False,exclude_wharf=False,southwest_frontage=False):
     parent=Path(parent);destination=Path(destination)
     if parent.resolve()==destination.resolve() or parent.resolve() in destination.resolve().parents:raise ValueError('Use a separate sibling release directory')
     provenance_data=json.loads(Path(provenance).read_text())
@@ -33,7 +33,8 @@ def build(parent,destination,boundaries,registry,metadata,provenance,section_wri
     if exclude_highways:
         manifest['road_eligibility']='exclude-named-highways-v1'
         manifest['calculation']='curb-length-access-road-eligibility-v1'
-    if exclude_wharf:manifest['wharf_exclusions']='wharf-curb-v1'
+    if southwest_frontage and not exclude_wharf:raise ValueError('Southwest frontage correction requires Wharf exclusion')
+    if exclude_wharf:manifest['wharf_exclusions']='wharf-curb-v2' if southwest_frontage else 'wharf-curb-v1'
     for source in manifest['sources']:
         if hashlib.sha256((parent/(source['layer']+'.geojson')).read_bytes()).hexdigest()!=source['sha256']:raise ValueError('Source hash mismatch')
     for source,name in [(boundaries,'restricted-sites.geojson'),(registry,'access-registry.json'),(metadata,'restricted-sites-metadata.json'),(provenance,'restricted-sites-source.json')]:shutil.copy2(source,destination/name)
@@ -64,8 +65,8 @@ def build(parent,destination,boundaries,registry,metadata,provenance,section_wri
         if exclude_highways and is_highway(p):
             highways.append(g);highway_rows.append(dict(object_id=p['OBJECTID'],address=p.get('BLOCK_ADDRESS_COMBINED'),reason='Named highway/freeway edge; not parking supply',source_length_m=g.length))
             continue
-        if exclude_wharf and is_wharf_nonparking(p):
-            wharf_geometries.append(g);wharf_rows.append(dict(object_id=p['OBJECTID'],address=p.get('BLOCK_ADDRESS_COMBINED'),reason=('Wharf-facing Maine Avenue curb' if is_wharf_facing_maine(p) else 'Wharf internal street/promenade curb')+' excluded following user local observation; garage access is not curb parking',source_length_m=g.length))
+        if exclude_wharf and (is_southwest_nonparking(p) if southwest_frontage else is_wharf_nonparking(p)):
+            wharf_geometries.append(g);wharf_rows.append(dict(object_id=p['OBJECTID'],address=p.get('BLOCK_ADDRESS_COMBINED'),reason=(southwest_exclusion_reason(p) if southwest_frontage else ('Wharf-facing Maine Avenue curb' if is_wharf_facing_maine(p) else 'Wharf internal street/promenade curb'))+' excluded following user local observation; garage access is not curb parking',source_length_m=g.length))
             continue
         if exclude_highways:eligible_geometries.append(g)
         for idx in sorted(tree.query(g,predicate='intersects')):
@@ -116,7 +117,9 @@ def build(parent,destination,boundaries,registry,metadata,provenance,section_wri
         with (destination/'results/highway_exclusions.csv').open('w',newline='') as stream:
             writer=csv.DictWriter(stream,fieldnames=['object_id','address','reason','source_length_m']);writer.writeheader();writer.writerows(highway_rows)
     if exclude_wharf:
-        payload['summary']['wharf_exclusions']=dict(rule='wharf-curb-v1',source_records=len(wharf_rows),source_union_length_m=union_length(wharf_geometries),assigned_length_removed_m=sum(c['kpi']['wharf_length_removed_m'] for c in clusters),excluded_in_audit_view=True,review_date='2026-12-14',evidence='User local observation: no curb parking inside The Wharf; official site lists garage entrances, not street-parking eligibility.',evidence_url='https://www.wharfdc.com/getting-here/car-parking/',scope='Internal named streets and legacy Water Street blocks, plus Wharf-facing Maine Avenue source sides in blocks 600 through 1100. Opposite Maine Avenue sides and other neighboring streets preserved.')
+        payload['summary']['wharf_exclusions']=dict(rule='wharf-curb-v2' if southwest_frontage else 'wharf-curb-v1',source_records=len(wharf_rows),source_union_length_m=union_length(wharf_geometries),assigned_length_removed_m=sum(c['kpi']['wharf_length_removed_m'] for c in clusters),excluded_in_audit_view=True,review_date='2026-12-14',evidence='User local observation: no curb parking inside The Wharf; official site lists garage entrances, not street-parking eligibility.',evidence_url='https://www.wharfdc.com/getting-here/car-parking/',scope='Internal named streets and legacy Water Street blocks, plus Wharf-facing Maine Avenue source sides in blocks 600 through 1100. Opposite Maine Avenue sides and other neighboring streets preserved.')
+        if southwest_frontage:
+            payload['summary']['wharf_exclusions'].update(scope='Wharf interior, all named Maine Avenue SW sides including northwest continuation, and west-side Sixth Street source block 1000 at Arena Stage. Opposite Sixth Street and other streets remain separate.',evidence='User confirms temporary curb is not baseline parking, no parking directly in front of Arena Stage, and no parking along Maine Avenue north of The Wharf.',evidence_urls=['https://www.wharfdc.com/getting-here/car-parking/','https://www.arenastage.org/tickets/plan-your-visit/accessibility/'])
         with (destination/'results/wharf_exclusions.csv').open('w',newline='') as stream:
             writer=csv.DictWriter(stream,fieldnames=['object_id','address','reason','source_length_m']);writer.writeheader();writer.writerows(wharf_rows)
     if section_writer:section_writer(groups,clusters,inv)
@@ -129,4 +132,4 @@ def build(parent,destination,boundaries,registry,metadata,provenance,section_wri
     (results/'verification.json').write_text(json.dumps(payload['summary'],indent=2));(results/'parking.json.gz').write_bytes(gzip.compress(json.dumps(payload,separators=(',',':'),allow_nan=False).encode(),mtime=0))
     print(json.dumps(dict(totals),indent=2));print(next(r for r in rows if r['cluster']=='Cluster 9'));return payload
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('parent',type=Path);p.add_argument('destination',type=Path);p.add_argument('boundaries',type=Path);p.add_argument('registry',type=Path);p.add_argument('metadata',type=Path);p.add_argument('provenance',type=Path);p.add_argument('--exclude-highways',action='store_true');p.add_argument('--exclude-wharf',action='store_true');a=p.parse_args();build(a.parent,a.destination,a.boundaries,a.registry,a.metadata,a.provenance,exclude_highways=a.exclude_highways,exclude_wharf=a.exclude_wharf)
+    p=argparse.ArgumentParser();p.add_argument('parent',type=Path);p.add_argument('destination',type=Path);p.add_argument('boundaries',type=Path);p.add_argument('registry',type=Path);p.add_argument('metadata',type=Path);p.add_argument('provenance',type=Path);p.add_argument('--exclude-highways',action='store_true');p.add_argument('--exclude-wharf',action='store_true');p.add_argument('--exclude-southwest-frontage',action='store_true');a=p.parse_args();build(a.parent,a.destination,a.boundaries,a.registry,a.metadata,a.provenance,exclude_highways=a.exclude_highways,exclude_wharf=a.exclude_wharf,southwest_frontage=a.exclude_southwest_frontage)
