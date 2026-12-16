@@ -1,0 +1,197 @@
+{
+  "version": "dc-sign-classification-v1",
+  "categories": [
+    {
+      "id": "no_stopping",
+      "label": "No stopping",
+      "color": "#67000d",
+      "sign_records": 705,
+      "zone_records": 342,
+      "segment_memberships": 0
+    },
+    {
+      "id": "no_standing",
+      "label": "No standing / no parking",
+      "color": "#a50f15",
+      "sign_records": 32255,
+      "zone_records": 24670,
+      "segment_memberships": 0
+    },
+    {
+      "id": "no_parking",
+      "label": "No parking",
+      "color": "#ef3b2c",
+      "sign_records": 20918,
+      "zone_records": 15311,
+      "segment_memberships": 0
+    },
+    {
+      "id": "no_loading",
+      "label": "Loading prohibited",
+      "color": "#8c510a",
+      "sign_records": 21,
+      "zone_records": 16,
+      "segment_memberships": 0
+    },
+    {
+      "id": "bike_lane",
+      "label": "Bike-lane restriction",
+      "color": "#36932f",
+      "sign_records": 18,
+      "zone_records": 11,
+      "segment_memberships": 0
+    },
+    {
+      "id": "residential_permit",
+      "label": "Residential permit exception (RPP)",
+      "color": "#7b3294",
+      "sign_records": 25991,
+      "zone_records": 12223,
+      "segment_memberships": 0
+    },
+    {
+      "id": "residents_only",
+      "label": "Residents only (ROP)",
+      "color": "#b05c9f",
+      "sign_records": 3840,
+      "zone_records": 1855,
+      "segment_memberships": 0
+    },
+    {
+      "id": "paid_parking",
+      "label": "Paid parking",
+      "color": "#1b9e77",
+      "sign_records": 3957,
+      "zone_records": 2214,
+      "segment_memberships": 0
+    },
+    {
+      "id": "time_limited",
+      "label": "Time-limited parking",
+      "color": "#008b8b",
+      "sign_records": 2449,
+      "zone_records": 2127,
+      "segment_memberships": 0
+    },
+    {
+      "id": "accessible",
+      "label": "Accessible / disability permit",
+      "color": "#2166ac",
+      "sign_records": 3289,
+      "zone_records": 1475,
+      "segment_memberships": 0
+    },
+    {
+      "id": "government",
+      "label": "Government / official vehicles",
+      "color": "#253494",
+      "sign_records": 380,
+      "zone_records": 174,
+      "segment_memberships": 0
+    },
+    {
+      "id": "diplomatic",
+      "label": "Diplomatic / embassy",
+      "color": "#6a51a3",
+      "sign_records": 418,
+      "zone_records": 247,
+      "segment_memberships": 0
+    },
+    {
+      "id": "reserved",
+      "label": "Other reserved / permit parking",
+      "color": "#756bb1",
+      "sign_records": 329,
+      "zone_records": 159,
+      "segment_memberships": 0
+    },
+    {
+      "id": "vehicle_specific",
+      "label": "Vehicle-specific / special use",
+      "color": "#807d3a",
+      "sign_records": 165,
+      "zone_records": 121,
+      "segment_memberships": 0
+    },
+    {
+      "id": "loading",
+      "label": "Goods loading / unloading",
+      "color": "#e66101",
+      "sign_records": 1167,
+      "zone_records": 639,
+      "segment_memberships": 0
+    },
+    {
+      "id": "pickup_dropoff",
+      "label": "Passenger pickup / drop-off / valet",
+      "color": "#d99b00",
+      "sign_records": 462,
+      "zone_records": 368,
+      "segment_memberships": 0
+    },
+    {
+      "id": "bus_zone",
+      "label": "Bus / shuttle / school-bus zone",
+      "color": "#017d8d",
+      "sign_records": 3802,
+      "zone_records": 2408,
+      "segment_memberships": 0
+    },
+    {
+      "id": "street_sweeping",
+      "label": "Street sweeping",
+      "color": "#9c8500",
+      "sign_records": 12202,
+      "zone_records": 5687,
+      "segment_memberships": 0
+    },
+    {
+      "id": "snow_emergency",
+      "label": "Snow emergency",
+      "color": "#4393c3",
+      "sign_records": 3449,
+      "zone_records": 2677,
+      "segment_memberships": 0
+    },
+    {
+      "id": "special_event",
+      "label": "Event-related restriction",
+      "color": "#dd1c77",
+      "sign_records": 561,
+      "zone_records": 388,
+      "segment_memberships": 0
+    },
+    {
+      "id": "emergency_restriction",
+      "label": "Emergency / special placard",
+      "color": "#ce1256",
+      "sign_records": 83,
+      "zone_records": 49,
+      "segment_memberships": 0
+    },
+    {
+      "id": "parking_instructions",
+      "label": "Parking arrangement / instructions",
+      "color": "#6b7b83",
+      "sign_records": 128,
+      "zone_records": 62,
+      "segment_memberships": 0
+    },
+    {
+      "id": "mixed_rules",
+      "label": "Combined rule sign \u2014 review",
+      "color": "#b35382",
+      "sign_records": 170,
+      "zone_records": 114,
+      "segment_memberships": 0
+    },
+    {
+      "id": "unresolved",
+      "label": "Unresolved classification",
+      "color": "#767676",
+      "sign_records": 4497,
+      "zone_records": 1992,
+      "segment_memberships": 14541
+    }
+  ]
+}

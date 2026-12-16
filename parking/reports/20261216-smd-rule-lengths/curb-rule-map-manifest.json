@@ -1,0 +1,12 @@
+{
+  "schema_version": 4,
+  "payload": "curb-rule-map-data-6dbdd12233a2f0a9.json.gz",
+  "sha256": "6dbdd12233a2f0a98ab1947c404f82241735ec581642706bf686f10eb840fff9",
+  "neighborhood_count": 46,
+  "geography_counts": {
+    "neighborhood": 46,
+    "ward": 8,
+    "anc": 46,
+    "smd": 345
+  }
+}

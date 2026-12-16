@@ -1,6 +1,12 @@
+- **Current rule explorer:** [methods and panel](docs/RULE_EXPLORER.md) · [executed notebooks](notebooks/current/README.md).
+
 - **Current release: `20261214-bridge-exclusions`.** [Bridge and South Capitol correction](docs/BRIDGES.md) · [Verification notebook](notebooks/10_bridge_exclusions.ipynb).
 
 # Parking curb length by planning cluster
+
+- [Four curb parking categories](web/curb-parking-categories.html): prohibited, permitted with conditions, reserved/special use, unknown.
+
+- [Parking-sign classification, colors, and curb joins](docs/SIGN_CLASSIFICATION.md) · [Searchable color catalog](web/sign-classifications.html).
 
 - **[Parking tab](https://www.sparktacus.io/dc-transit/#parking)**
 - [Executed notebooks](notebooks/README.md).

@@ -1,0 +1,7 @@
+{
+  "summary.json": "528fa95c8349b9163b435fc910c9fcb6797fa76da32d2ebd7bb4fde31d73638f",
+  "curb_parking_categories.csv.gz": "d01368780f7dbf3302d6c4704f948df6288940f27859dc2f6c2ff073b8bd8a99",
+  "unknown_segmented_sections.geojson.gz": "3c77d1ef1e3ecf6410e416fe604f85999be0b2b62a197e0ad5696d48081c47d9",
+  "curb_parking_categories.geojson.gz": "4493b47ddaf105cfbef98a012a39fe1ec239cd464e3826bbb002959ca550ac7f",
+  "unknown_nozone_sections.geojson.gz": "d0aa3fe1fa23485b4e83f85ecc5d6208cdff4e69d26583ce6c1041b7237415d8"
+}

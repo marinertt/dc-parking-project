@@ -1,0 +1,524 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Shared sections, overlap removal and adjustments</title><style>body{font:16px/1.6 system-ui;background:#f5f1e8;color:#243343;margin:0}main{max-width:1100px;margin:auto;padding:28px}a{color:#246586}h1{line-height:1.2}pre,code{font:12px/1.5 ui-monospace,monospace}pre{white-space:pre-wrap;overflow:auto;background:#fff;padding:14px;border:1px solid #dedbd3;border-radius:5px}details{margin:18px 0}summary{cursor:pointer;font-weight:600}.output{overflow:auto;margin:16px 0}table{border-collapse:collapse;background:#fff;font-size:13px}th,td{padding:7px;text-align:left;border:1px solid #ddd;vertical-align:top}td a{overflow-wrap:anywhere}img{max-width:100%}nav{display:flex;gap:18px;flex-wrap:wrap}.notice{border-left:4px solid #b67e23;padding:12px;background:#fff6df}li{margin:5px 0}</style><main><nav><a href="index.html">All math notebooks</a><a href="../curb-rule-map.html">Return to map</a><a download href="02_shared_sections_overlaps_and_adjustments.ipynb">Download notebook</a></nav><h1>Shared sections, overlap removal and adjustments</h1><ul><li>The shared-section model uses native block-face / route / side keys and route-measure endpoints.</li><li>Every interval retains all covering category bits and native zone references. Opposite street sides remain separate.</li><li>Choose the shortest covering native zone for proportional geometry placement; measure its resulting geometry in EPSG:26985 metres.</li><li>Proportional placement is an assumption about route calibration and native offset geometry, not surveyed curb precision.</li><li>Apply the existing access/road masks, then split surviving lines into sections no longer than 25 m.</li></ul><details><summary>Calculation code (executed)</summary><pre>from pathlib import Path
+import json, gzip, hashlib
+import pandas as pd
+from IPython.display import display, HTML
+root = Path.cwd()
+while not (root / &#x27;parking/src&#x27;).is_dir() and root != root.parent:
+    root = root.parent
+if not (root / &#x27;parking/src&#x27;).is_dir():
+    raise FileNotFoundError(&#x27;Run this notebook inside the dc-parking-project checkout.&#x27;)
+report = root / &#x27;parking/reports/20261216-rule-explorer&#x27;
+manifest = json.loads((report / &#x27;curb-rule-explorer-manifest.json&#x27;).read_text())
+payload_bytes = (root / &#x27;parking/web&#x27; / manifest[&#x27;payload&#x27;]).read_bytes()
+assert hashlib.sha256(payload_bytes).hexdigest() == manifest[&#x27;sha256&#x27;]
+model = json.loads(gzip.decompress(payload_bytes))
+audit = model[&#x27;metadata&#x27;]
+provenance = json.loads((report / &#x27;input-provenance.json&#x27;).read_text())
+
+pd.set_option(&#x27;display.max_colwidth&#x27;, None)
+</pre></details><details><summary>Calculation code (executed)</summary><pre>display(pd.DataFrame(audit[&#x27;stats&#x27;].items(),columns=[&#x27;Model statistic&#x27;,&#x27;Count&#x27;]))
+display(pd.DataFrame({&#x27;Measure&#x27;:[&#x27;Previous geometry-only default&#x27;,&#x27;Shared-interval default&#x27;,&#x27;Change&#x27;,&#x27;Shared-interval after prohibited/reserved exclusion&#x27;],&#x27;Metres&#x27;:[audit[&#x27;previous_geometry_union_length_m&#x27;],audit[&#x27;default_selected_length_m&#x27;],audit[&#x27;change_from_previous_m&#x27;],audit[&#x27;default_without_blocked_m&#x27;]]}))
+print(&#x27;Maximum section length:&#x27;, max(s[1] for s in model[&#x27;sections&#x27;]))
+assert max(s[1] for s in model[&#x27;sections&#x27;]) &lt;= 25.000001</pre></details><div class="output"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Model statistic</th>
+      <th>Count</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>route_intervals</td>
+      <td>62054</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>masked_intervals</td>
+      <td>919</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>section_count</td>
+      <td>128086</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>face_groups</td>
+      <td>24827</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>invalid_zones</td>
+      <td>39</td>
+    </tr>
+  </tbody>
+</table>
+</div></div><div class="output"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Measure</th>
+      <th>Metres</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>Previous geometry-only default</td>
+      <td>2.148811e+06</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>Shared-interval default</td>
+      <td>1.646819e+06</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>Change</td>
+      <td>-5.019927e+05</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>Shared-interval after prohibited/reserved exclusion</td>
+      <td>9.969705e+05</td>
+    </tr>
+  </tbody>
+</table>
+</div></div><pre>Maximum section length: 24.999978303965484
+</pre><h2>Why the earlier total changed</h2><ul><li>Shifted geometry copies can share native route intervals without being exactly coincident as lines. A geometry-only union can count them separately and miss prohibited/reserved overlap.</li><li>The new model counts each native interval once on its street side. Choosing source geometry proportionally changes modeled lengths; the difference is recorded rather than hidden.</li><li>Exclusion masks are unchanged: reviewed access sites, named highways, Wharf/Maine Avenue, Arena Stage, South Capitol Street and bridge footprints.</li><li>Display-alignment masks use 8 m around excluded reference curb lines and 1 m around bridge footprints. These are conservative modeling adjustments.</li><li>Small missing or zero-length source records are listed in the audit. They do not contribute invented length.</li></ul><details><summary>Calculation code (executed)</summary><pre>import sys
+sys.path.insert(0,str(root / &#x27;parking/src&#x27;))
+from rule_sections import make_sections, selected
+from shapely.geometry import LineString, GeometryCollection
+def toy(a,b,category):
+    return dict(zone_id=f&#x27;{a}-{b}-{category}&#x27;,measure_from=a,measure_to=b,key=(&#x27;toy-face&#x27;,&#x27;toy-route&#x27;,&#x27;left&#x27;),category=category,geometry=LineString([(a,0),(b,0)]))
+sections,stats,invalid,ratios = make_sections([toy(0,100,&#x27;permitted_with_conditions&#x27;),toy(50,150,&#x27;scheduled_restriction&#x27;),toy(100,200,&#x27;unknown&#x27;),toy(120,140,&#x27;prohibited&#x27;)],GeometryCollection())
+combined = sum(s[&#x27;length_m&#x27;] for s in sections if selected(s[&#x27;mask&#x27;]))
+net = sum(s[&#x27;length_m&#x27;] for s in sections if selected(s[&#x27;mask&#x27;],exclude_blocked=True))
+assert combined == 200 and net == 180
+print(&#x27;Toy source category lengths: 100 + 100 + 100 = 300 m&#x27;)
+print(&#x27;Shared selected length:&#x27;,combined,&#x27;m; after removing the 20 m prohibited overlap:&#x27;,net,&#x27;m&#x27;)
+display(pd.DataFrame([{&#x27;Length (m)&#x27;:s[&#x27;length_m&#x27;],&#x27;Category mask&#x27;:s[&#x27;mask&#x27;],&#x27;X start&#x27;:s[&#x27;geometry&#x27;].bounds[0],&#x27;X end&#x27;:s[&#x27;geometry&#x27;].bounds[2]} for s in sections]))</pre></details><pre>Toy source category lengths: 100 + 100 + 100 = 300 m
+Shared selected length: 200.0 m; after removing the 20 m prohibited overlap: 180.0 m
+</pre><div class="output"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Length (m)</th>
+      <th>Category mask</th>
+      <th>X start</th>
+      <th>X end</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>25.0</td>
+      <td>1</td>
+      <td>0.0</td>
+      <td>25.0</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>25.0</td>
+      <td>1</td>
+      <td>25.0</td>
+      <td>50.0</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>25.0</td>
+      <td>3</td>
+      <td>50.0</td>
+      <td>75.0</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>25.0</td>
+      <td>3</td>
+      <td>75.0</td>
+      <td>100.0</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>20.0</td>
+      <td>10</td>
+      <td>100.0</td>
+      <td>120.0</td>
+    </tr>
+    <tr>
+      <th>5</th>
+      <td>20.0</td>
+      <td>26</td>
+      <td>120.0</td>
+      <td>140.0</td>
+    </tr>
+    <tr>
+      <th>6</th>
+      <td>10.0</td>
+      <td>10</td>
+      <td>140.0</td>
+      <td>150.0</td>
+    </tr>
+    <tr>
+      <th>7</th>
+      <td>25.0</td>
+      <td>8</td>
+      <td>150.0</td>
+      <td>175.0</td>
+    </tr>
+    <tr>
+      <th>8</th>
+      <td>25.0</td>
+      <td>8</td>
+      <td>175.0</td>
+      <td>200.0</td>
+    </tr>
+  </tbody>
+</table>
+</div></div><details><summary>Calculation code (executed)</summary><pre>display(pd.DataFrame(audit[&#x27;invalid_zones&#x27;]))
+print(&#x27;Geometry-length / route-span ratio quantiles [min, 1%, median, 99%, max]:&#x27;, audit[&#x27;reference_geometry_to_route_measure_ratio_quantiles&#x27;])</pre></details><div class="output"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>zone_index</th>
+      <th>zone_id</th>
+      <th>reference_length_m</th>
+      <th>reason</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>6443</td>
+      <td>20275e7f5f2586b23c34fa27a6e9a46f-right-1</td>
+      <td>0.0</td>
+      <td>missing/equal route measures or empty geometry</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>6775</td>
+      <td>1cae46ef30eed52764c1a089b3284e71-right-0</td>
+      <td>0.0</td>
+      <td>missing/equal route measures or empty geometry</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>7340</td>
+      <td>17ed2ad2edcc6069d83e015e6893982b-left-0</td>
+      <td>0.0</td>
+      <td>missing/equal route measures or empty geometry</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>8633</td>
+      <td>2171b0417a283fd7b4c9a7bfe90ac29f-right-4</td>
+      <td>0.0</td>
+      <td>missing/equal route measures or empty geometry</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>10950</td>
+      <td>29e2ade3f620564d6f55e4c25f1369e6-right-2</td>
+      <td>0.0</td>
+      <td>missing/equal route measures or empty geometry</td>
+    </tr>
+    <tr>
+      <th>5</th>
+      <td>12123</td>
+      <td>26127bd12067c1251e966eac821a1807-right-0</td>
+      <td>0.0</td>
+      <td>missing/equal route measures or empty geometry</td>
+    </tr>
+    <tr>
+      <th>6</th>
+      <td>12828</td>
+      <td>2adf030c8138b4315b59acee173e2237-left-0</td>
+      <td>0.0</td>
+      <td>missing/equal route measures or empty geometry</td>
+    </tr>
+    <tr>
+      <th>7</th>
+      <td>13490</td>
+      <td>28071ca7554b28461a5066a0ff36399e-right-2</td>
+      <td>0.0</td>
+      <td>missing/equal route measures or empty geometry</td>
+    </tr>
+    <tr>
+      <th>8</th>
+      <td>15608</td>
+      <td>3ada426ccc918d2e5bb9488e5f7ce4b8-right-0</td>
+      <td>0.0</td>
+      <td>missing/equal route measures or empty geometry</td>
+    </tr>
+    <tr>
+      <th>9</th>
+      <td>15651</td>
+      <td>3b5be3a16fd33a08c7b060d77f4de6a0-left-0</td>
+      <td>0.0</td>
+      <td>missing/equal route measures or empty geometry</td>
+    </tr>
+    <tr>
+      <th>10</th>
+      <td>16068</td>
+      <td>40700cbf3d39e0da172f90a57b468602-left-1</td>
+      <td>0.0</td>
+      <td>missing/equal route measures or empty geometry</td>
+    </tr>
+    <tr>
+      <th>11</th>
+      <td>16074</td>
+      <td>433715c051f52e95a9cecf928c9f96f9-right-1</td>
+      <td>0.0</td>
+      <td>missing/equal route measures or empty geometry</td>
+    </tr>
+    <tr>
+      <th>12</th>
+      <td>18641</td>
+      <td>3a1cda794c2adea70fb309fb31f20512-right-0</td>
+      <td>0.0</td>
+      <td>missing/equal route measures or empty geometry</td>
+    </tr>
+    <tr>
+      <th>13</th>
+      <td>20433</td>
+      <td>54cae48214aafd614acbfa005ee6f459-left-6</td>
+      <td>0.0</td>
+      <td>missing/equal route measures or empty geometry</td>
+    </tr>
+    <tr>
+      <th>14</th>
+      <td>21802</td>
+      <td>553dcbfabad3477c410b9328cb328ced-right-1</td>
+      <td>0.0</td>
+      <td>missing/equal route measures or empty geometry</td>
+    </tr>
+    <tr>
+      <th>15</th>
+      <td>21970</td>
+      <td>551f2a0bded66394c812e56a307939e0-right-3</td>
+      <td>0.0</td>
+      <td>missing/equal route measures or empty geometry</td>
+    </tr>
+    <tr>
+      <th>16</th>
+      <td>24086</td>
+      <td>54cae48214aafd614acbfa005ee6f459-left-9</td>
+      <td>0.0</td>
+      <td>missing/equal route measures or empty geometry</td>
+    </tr>
+    <tr>
+      <th>17</th>
+      <td>24100</td>
+      <td>52355a32d484fc0bfa72b6bbdad40591-right-1</td>
+      <td>0.0</td>
+      <td>missing/equal route measures or empty geometry</td>
+    </tr>
+    <tr>
+      <th>18</th>
+      <td>25436</td>
+      <td>5ab3400e5fd1511e449896fbd954ebdc-left-2</td>
+      <td>0.0</td>
+      <td>missing/equal route measures or empty geometry</td>
+    </tr>
+    <tr>
+      <th>19</th>
+      <td>31007</td>
+      <td>7106d0c058de7640ee7bb82aba7a9ead-left-1</td>
+      <td>0.0</td>
+      <td>missing/equal route measures or empty geometry</td>
+    </tr>
+    <tr>
+      <th>20</th>
+      <td>32399</td>
+      <td>6ffd468ff0b4a82fc9dc145063aa8d59-right-1</td>
+      <td>0.0</td>
+      <td>missing/equal route measures or empty geometry</td>
+    </tr>
+    <tr>
+      <th>21</th>
+      <td>33374</td>
+      <td>76068d6038ffe23b1b806b74c4db0dbb-right-2</td>
+      <td>0.0</td>
+      <td>missing/equal route measures or empty geometry</td>
+    </tr>
+    <tr>
+      <th>22</th>
+      <td>34949</td>
+      <td>76068d6038ffe23b1b806b74c4db0dbb-right-5</td>
+      <td>0.0</td>
+      <td>missing/equal route measures or empty geometry</td>
+    </tr>
+    <tr>
+      <th>23</th>
+      <td>35966</td>
+      <td>875c17c38cf62c796af2157fbe7fe811-left-0</td>
+      <td>0.0</td>
+      <td>missing/equal route measures or empty geometry</td>
+    </tr>
+    <tr>
+      <th>24</th>
+      <td>37813</td>
+      <td>878674d40754ae179ced57e5642c89ff-left-1</td>
+      <td>0.0</td>
+      <td>missing/equal route measures or empty geometry</td>
+    </tr>
+    <tr>
+      <th>25</th>
+      <td>40606</td>
+      <td>9319f8e2701754a44cea39afe699a515-right-2</td>
+      <td>0.0</td>
+      <td>missing/equal route measures or empty geometry</td>
+    </tr>
+    <tr>
+      <th>26</th>
+      <td>42488</td>
+      <td>907882cff85f3b6ad14175cdf4b95788-right-5</td>
+      <td>0.0</td>
+      <td>missing/equal route measures or empty geometry</td>
+    </tr>
+    <tr>
+      <th>27</th>
+      <td>42782</td>
+      <td>8df38fd6f4be9de38dabae0ed990fa69-left-1</td>
+      <td>0.0</td>
+      <td>missing/equal route measures or empty geometry</td>
+    </tr>
+    <tr>
+      <th>28</th>
+      <td>48607</td>
+      <td>9c73cfabee551308d0b502d0d660deb9-right-0</td>
+      <td>0.0</td>
+      <td>missing/equal route measures or empty geometry</td>
+    </tr>
+    <tr>
+      <th>29</th>
+      <td>48970</td>
+      <td>a52533b7f310967c8ce53970d275d7b9-left-0</td>
+      <td>0.0</td>
+      <td>missing/equal route measures or empty geometry</td>
+    </tr>
+    <tr>
+      <th>30</th>
+      <td>52455</td>
+      <td>ba16457ae8fed42c9496c1a7767e6cdb-left-1</td>
+      <td>0.0</td>
+      <td>missing/equal route measures or empty geometry</td>
+    </tr>
+    <tr>
+      <th>31</th>
+      <td>53107</td>
+      <td>af826ba67b409ea50f404f9b75f891d6-left-0</td>
+      <td>0.0</td>
+      <td>missing/equal route measures or empty geometry</td>
+    </tr>
+    <tr>
+      <th>32</th>
+      <td>53201</td>
+      <td>b06927c289851b09ec207e2d8ce52371-right-0</td>
+      <td>0.0</td>
+      <td>missing/equal route measures or empty geometry</td>
+    </tr>
+    <tr>
+      <th>33</th>
+      <td>56536</td>
+      <td>c113b94e29209c985a8da131152d0c7e-right-3</td>
+      <td>0.0</td>
+      <td>missing/equal route measures or empty geometry</td>
+    </tr>
+    <tr>
+      <th>34</th>
+      <td>61867</td>
+      <td>d0513b8bd2e013ddbff280a2a7dd1a75-right-1</td>
+      <td>0.0</td>
+      <td>missing/equal route measures or empty geometry</td>
+    </tr>
+    <tr>
+      <th>35</th>
+      <td>67689</td>
+      <td>e196ab7821c9367ed5ad3c44d1e25374-left-0</td>
+      <td>0.0</td>
+      <td>missing/equal route measures or empty geometry</td>
+    </tr>
+    <tr>
+      <th>36</th>
+      <td>68418</td>
+      <td>ea256a8eb67375ef7c055474dc5d8fa6-right-0</td>
+      <td>0.0</td>
+      <td>missing/equal route measures or empty geometry</td>
+    </tr>
+    <tr>
+      <th>37</th>
+      <td>70436</td>
+      <td>f6f3f5579fd4332919ca48dd96fb2c0d-left-0</td>
+      <td>0.0</td>
+      <td>missing/equal route measures or empty geometry</td>
+    </tr>
+    <tr>
+      <th>38</th>
+      <td>72280</td>
+      <td>f6f3f5579fd4332919ca48dd96fb2c0d-left-3</td>
+      <td>0.0</td>
+      <td>missing/equal route measures or empty geometry</td>
+    </tr>
+  </tbody>
+</table>
+</div></div><pre>Geometry-length / route-span ratio quantiles [min, 1%, median, 99%, max]: [0.02018752195135275, 0.930445167090174, 0.9999979082094959, 1.0685582054889744, 1.667958327912187]
+</pre></main></html>

@@ -1,0 +1,12 @@
+{
+  "schema_version": 5,
+  "payload": "curb-rule-explorer-78df30f2825fc2e4.json.gz",
+  "sha256": "78df30f2825fc2e448007e822394c00cb72332314db036c885ba9e2183abec8c",
+  "section_count": 128086,
+  "geography_counts": {
+    "neighborhood": 46,
+    "ward": 8,
+    "anc": 46,
+    "smd": 345
+  }
+}

@@ -1,0 +1,98 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Geographies, residents and metres per 1,000</title><style>body{font:16px/1.6 system-ui;background:#f5f1e8;color:#243343;margin:0}main{max-width:1100px;margin:auto;padding:28px}a{color:#246586}h1{line-height:1.2}pre,code{font:12px/1.5 ui-monospace,monospace}pre{white-space:pre-wrap;overflow:auto;background:#fff;padding:14px;border:1px solid #dedbd3;border-radius:5px}details{margin:18px 0}summary{cursor:pointer;font-weight:600}.output{overflow:auto;margin:16px 0}table{border-collapse:collapse;background:#fff;font-size:13px}th,td{padding:7px;text-align:left;border:1px solid #ddd;vertical-align:top}td a{overflow-wrap:anywhere}img{max-width:100%}nav{display:flex;gap:18px;flex-wrap:wrap}.notice{border-left:4px solid #b67e23;padding:12px;background:#fff6df}li{margin:5px 0}</style><main><nav><a href="index.html">All math notebooks</a><a href="../curb-rule-map.html">Return to map</a><a download href="03_geographies_residents_and_rates.ipynb">Download notebook</a></nav><h1>Geographies, residents and metres per 1,000</h1><ul><li>Neighborhood = planning cluster, not an individually drawn boundary for every neighborhood name.</li><li>Ward = 2022 polygons; ANC and SMD = 2023 polygons. Parent ANC uses the official ANC_ID field, including cross-ward 3/4G.</li><li>Neighborhood residents retain the existing Census totals; ward/ANC residents are whole-block allocations; SMD residents use the published Office of Planning table.</li><li>The published SMD table differs from whole-block spatial assignment for 45 districts. Never replace missing counts with 2,000.</li><li>Within each geography, section lengths are clipped to full source polygons. Subtract each polygon before visiting the next, so shared boundaries count once.</li><li>Unassigned length is retained. Different geography views cover the same curbs and must not be added together.</li></ul><details><summary>Calculation code (executed)</summary><pre>from pathlib import Path
+import json, gzip, hashlib
+import pandas as pd
+from IPython.display import display, HTML
+root = Path.cwd()
+while not (root / &#x27;parking/src&#x27;).is_dir() and root != root.parent:
+    root = root.parent
+if not (root / &#x27;parking/src&#x27;).is_dir():
+    raise FileNotFoundError(&#x27;Run this notebook inside the dc-parking-project checkout.&#x27;)
+report = root / &#x27;parking/reports/20261216-rule-explorer&#x27;
+manifest = json.loads((report / &#x27;curb-rule-explorer-manifest.json&#x27;).read_text())
+payload_bytes = (root / &#x27;parking/web&#x27; / manifest[&#x27;payload&#x27;]).read_bytes()
+assert hashlib.sha256(payload_bytes).hexdigest() == manifest[&#x27;sha256&#x27;]
+model = json.loads(gzip.decompress(payload_bytes))
+audit = model[&#x27;metadata&#x27;]
+provenance = json.loads((report / &#x27;input-provenance.json&#x27;).read_text())
+
+pd.set_option(&#x27;display.max_colwidth&#x27;, None)
+</pre></details><details><summary>Calculation code (executed)</summary><pre>rows=[]
+for kind,areas in model[&#x27;geographies&#x27;].items():
+    pop=sum(f[&#x27;properties&#x27;][&#x27;residents_2020&#x27;] for f in areas)
+    assert pop==689545
+    a=audit[&#x27;allocations&#x27;][kind]
+    assert abs(a[&#x27;assigned_m&#x27;]+a[&#x27;unassigned_m&#x27;]-audit[&#x27;default_selected_length_m&#x27;])&lt;.01
+    rows.append(dict(Geography=kind,Areas=len(areas),Residents_2020=pop,Assigned_metres=a[&#x27;assigned_m&#x27;],Unassigned_metres=a[&#x27;unassigned_m&#x27;],Residual_metres=a[&#x27;residual_m&#x27;]))
+display(pd.DataFrame(rows))</pre></details><div class="output"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Geography</th>
+      <th>Areas</th>
+      <th>Residents_2020</th>
+      <th>Assigned_metres</th>
+      <th>Unassigned_metres</th>
+      <th>Residual_metres</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>neighborhood</td>
+      <td>46</td>
+      <td>689545</td>
+      <td>1.645760e+06</td>
+      <td>1058.215047</td>
+      <td>-3.841706e-08</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>ward</td>
+      <td>8</td>
+      <td>689545</td>
+      <td>1.646753e+06</td>
+      <td>66.096455</td>
+      <td>-3.771856e-08</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>anc</td>
+      <td>46</td>
+      <td>689545</td>
+      <td>1.646752e+06</td>
+      <td>66.225530</td>
+      <td>-3.818423e-08</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>smd</td>
+      <td>345</td>
+      <td>689545</td>
+      <td>1.646752e+06</td>
+      <td>66.229681</td>
+      <td>-3.795139e-08</td>
+    </tr>
+  </tbody>
+</table>
+</div></div><h2>Ratio and boundary example</h2><ul><li>10,000 mapped metres / 5,000 residents × 1,000 = 2,000 m per 1,000 residents.</li><li>A 20 m section crossing a boundary may allocate 6 m to one area and 14 m to another. Removing it subtracts 6 m and 14 m respectively, not 20 m from both.</li><li>Resident populations remain fixed during removals.</li><li>Zero/missing population yields an unavailable rate, not infinity.</li><li>Ward/ANC allocated populations may differ from summed published SMD populations because their methods differ.</li></ul><details><summary>Calculation code (executed)</summary><pre>kind=&#x27;smd&#x27;
+index=next(i for i,f in enumerate(model[&#x27;geographies&#x27;][kind]) if f[&#x27;properties&#x27;][&#x27;cluster_id&#x27;]==&#x27;smd:6D01&#x27;)
+population=model[&#x27;geographies&#x27;][kind][index][&#x27;properties&#x27;][&#x27;residents_2020&#x27;]
+length=sum(m for s in model[&#x27;sections&#x27;] if s[2]&amp;15 for i,m in s[4][kind] if i==index)
+print(&#x27;SMD 6D01:&#x27;,length,&#x27;mapped m;&#x27;,population,&#x27;published 2020 residents;&#x27;,length*1000/population,&#x27;m per 1,000&#x27;)
+print(&#x27;Published population source:&#x27;, &#x27;https://planning.dc.gov/sites/default/files/dc/sites/op/page_content/attachments/2023%20Single-Member%20Districts%20by%202020%20Census%20Population.xlsx&#x27;)</pre></details><pre>SMD 6D01: 13148.63263970667 mapped m; 1898 published 2020 residents; 6927.6252053249045 m per 1,000
+Published population source: https://planning.dc.gov/sites/default/files/dc/sites/op/page_content/attachments/2023%20Single-Member%20Districts%20by%202020%20Census%20Population.xlsx
+</pre></main></html>

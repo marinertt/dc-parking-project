@@ -1,0 +1,928 @@
+{
+  "allocation": {
+    "assigned_combined_length_m": 2145653.8946682066,
+    "unassigned_combined_length_m": 3157.409606855057,
+    "combined_length_residual_m": 1.3969838619232178e-08,
+    "population_2020": 689545,
+    "boundary_allocation": "Deduplicate geometry per face/route/side before clipping to clusters. Shared boundary pieces assigned once in stable cluster order. Unassigned geometry retained separately.",
+    "population_source": "Same frozen 2020 Census planning-cluster population as the existing Parking map."
+  },
+  "neighborhoods": [
+    {
+      "cluster_id": "NbhClusPly_1",
+      "cluster": "Cluster 16",
+      "neighborhood_names": "Colonial Village, Shepherd Park, North Portal Estates",
+      "residents_2020": 4471,
+      "combined_unique_length_m": 34685.5033959429,
+      "overlap_with_all_week_or_reserved_m": 4003.8212087081934,
+      "selected_length_without_blocked_overlap_m": 30681.682187234706,
+      "category_lengths_m": {
+        "prohibited": 22000.6385637485,
+        "permitted_with_conditions": 25180.22903842243,
+        "reserved_special_use": 2954.47855985288,
+        "unknown": 6741.476655423732,
+        "event_restriction": 3845.086519827722,
+        "scheduled_restriction": 2928.15828063954
+      },
+      "blockface_groups": 421,
+      "combined_metres_per_1000": 7757.884901798903,
+      "without_blocked_overlap_metres_per_1000": 6862.375796742274
+    },
+    {
+      "cluster_id": "NbhClusPly_10",
+      "cluster": "Cluster 35",
+      "neighborhood_names": "Fairfax Village, Naylor Gardens, Hillcrest, Summit Park",
+      "residents_2020": 6206,
+      "combined_unique_length_m": 13952.658064404288,
+      "overlap_with_all_week_or_reserved_m": 3570.5880411545468,
+      "selected_length_without_blocked_overlap_m": 10382.07002324974,
+      "category_lengths_m": {
+        "prohibited": 10201.711844277343,
+        "reserved_special_use": 3479.01675419164,
+        "unknown": 2522.116939211447,
+        "scheduled_restriction": 2217.6029012294007,
+        "permitted_with_conditions": 5238.0444439094435,
+        "event_restriction": 5150.0560754468825
+      },
+      "blockface_groups": 197,
+      "combined_metres_per_1000": 2248.2529913638878,
+      "without_blocked_overlap_metres_per_1000": 1672.9084794150403
+    },
+    {
+      "cluster_id": "NbhClusPly_11",
+      "cluster": "Cluster 36",
+      "neighborhood_names": "Woodland/Fort Stanton, Garfield Heights, Knox Hill",
+      "residents_2020": 7551,
+      "combined_unique_length_m": 8221.265629222364,
+      "overlap_with_all_week_or_reserved_m": 1147.1201519889237,
+      "selected_length_without_blocked_overlap_m": 7074.14547723344,
+      "category_lengths_m": {
+        "reserved_special_use": 3181.1512484422647,
+        "prohibited": 7240.673983467468,
+        "permitted_with_conditions": 2175.3663693378276,
+        "event_restriction": 3419.30314403613,
+        "unknown": 1667.9604196654814,
+        "scheduled_restriction": 2176.6890969520177
+      },
+      "blockface_groups": 133,
+      "combined_metres_per_1000": 1088.7651475595767,
+      "without_blocked_overlap_metres_per_1000": 936.8488249547662
+    },
+    {
+      "cluster_id": "NbhClusPly_12",
+      "cluster": "Cluster 43",
+      "neighborhood_names": "Saint Elizabeths",
+      "residents_2020": 982,
+      "combined_unique_length_m": 5428.0282281723175,
+      "overlap_with_all_week_or_reserved_m": 2491.328536385237,
+      "selected_length_without_blocked_overlap_m": 2936.6996917870806,
+      "category_lengths_m": {
+        "permitted_with_conditions": 1279.7805018811914,
+        "prohibited": 6813.274641941025,
+        "unknown": 2875.0510520293396,
+        "reserved_special_use": 1259.7440232077693,
+        "event_restriction": 1364.0593989763129,
+        "scheduled_restriction": 108.20401871938144
+      },
+      "blockface_groups": 56,
+      "combined_metres_per_1000": 5527.523653943296,
+      "without_blocked_overlap_metres_per_1000": 2990.529217705785
+    },
+    {
+      "cluster_id": "NbhClusPly_13",
+      "cluster": "Cluster 38",
+      "neighborhood_names": "Douglas, Shipley Terrace",
+      "residents_2020": 12750,
+      "combined_unique_length_m": 10686.525863202678,
+      "overlap_with_all_week_or_reserved_m": 1843.0881465994673,
+      "selected_length_without_blocked_overlap_m": 8843.43771660321,
+      "category_lengths_m": {
+        "prohibited": 12965.681331614212,
+        "permitted_with_conditions": 1716.4334506442783,
+        "reserved_special_use": 6587.39024974861,
+        "unknown": 4590.842545577687,
+        "scheduled_restriction": 1680.3725487942354,
+        "event_restriction": 4171.984451052803
+      },
+      "blockface_groups": 222,
+      "combined_metres_per_1000": 838.1588912315826,
+      "without_blocked_overlap_metres_per_1000": 693.6029581649576
+    },
+    {
+      "cluster_id": "NbhClusPly_14",
+      "cluster": "Cluster 39",
+      "neighborhood_names": "Congress Heights, Bellevue, Washington Highlands",
+      "residents_2020": 30607,
+      "combined_unique_length_m": 32711.98033994032,
+      "overlap_with_all_week_or_reserved_m": 6229.0192545824875,
+      "selected_length_without_blocked_overlap_m": 26482.961085357834,
+      "category_lengths_m": {
+        "unknown": 7975.459755615272,
+        "prohibited": 33230.04174907036,
+        "reserved_special_use": 14887.40897435321,
+        "scheduled_restriction": 2637.995185804476,
+        "event_restriction": 15962.121723408383,
+        "permitted_with_conditions": 9368.647059026342
+      },
+      "blockface_groups": 586,
+      "combined_metres_per_1000": 1068.7744744646754,
+      "without_blocked_overlap_metres_per_1000": 865.2583097120865
+    },
+    {
+      "cluster_id": "NbhClusPly_15",
+      "cluster": "Cluster 20",
+      "neighborhood_names": "North Michigan Park, Michigan Park, University Heights",
+      "residents_2020": 11999,
+      "combined_unique_length_m": 35272.539674841755,
+      "overlap_with_all_week_or_reserved_m": 5504.116698974408,
+      "selected_length_without_blocked_overlap_m": 29768.422975867346,
+      "category_lengths_m": {
+        "prohibited": 28587.436447612617,
+        "reserved_special_use": 5350.882968054401,
+        "unknown": 6596.420072251284,
+        "event_restriction": 11550.314041885475,
+        "scheduled_restriction": 6202.659134276109,
+        "permitted_with_conditions": 15507.602126871627
+      },
+      "blockface_groups": 513,
+      "combined_metres_per_1000": 2939.62327484305,
+      "without_blocked_overlap_metres_per_1000": 2480.9086570436993
+    },
+    {
+      "cluster_id": "NbhClusPly_16",
+      "cluster": "Cluster 13",
+      "neighborhood_names": "Spring Valley, Palisades, Wesley Heights, Foxhall Crescent, Foxhall Village, Georgetown Reservoir",
+      "residents_2020": 16350,
+      "combined_unique_length_m": 75028.08093230367,
+      "overlap_with_all_week_or_reserved_m": 11886.653321142348,
+      "selected_length_without_blocked_overlap_m": 63141.427611161314,
+      "category_lengths_m": {
+        "permitted_with_conditions": 36145.52901816843,
+        "prohibited": 42318.43786810485,
+        "unknown": 17176.23148805014,
+        "scheduled_restriction": 5196.191825176165,
+        "reserved_special_use": 5960.254033895748,
+        "event_restriction": 20021.730959750563
+      },
+      "blockface_groups": 604,
+      "combined_metres_per_1000": 4588.873451517044,
+      "without_blocked_overlap_metres_per_1000": 3861.861015973169
+    },
+    {
+      "cluster_id": "NbhClusPly_17",
+      "cluster": "Cluster 21",
+      "neighborhood_names": "Edgewood, Bloomingdale, Truxton Circle, Eckington",
+      "residents_2020": 27110,
+      "combined_unique_length_m": 109429.32960606505,
+      "overlap_with_all_week_or_reserved_m": 16587.35592154447,
+      "selected_length_without_blocked_overlap_m": 92841.97368452058,
+      "category_lengths_m": {
+        "scheduled_restriction": 11266.47957853561,
+        "event_restriction": 66727.94518895083,
+        "prohibited": 49308.32771192614,
+        "permitted_with_conditions": 31794.98003308656,
+        "unknown": 17943.14471733384,
+        "reserved_special_use": 10266.2889836943
+      },
+      "blockface_groups": 1076,
+      "combined_metres_per_1000": 4036.493161418851,
+      "without_blocked_overlap_metres_per_1000": 3424.6393834201613
+    },
+    {
+      "cluster_id": "NbhClusPly_18",
+      "cluster": "Cluster 14",
+      "neighborhood_names": "Cathedral Heights, McLean Gardens, Glover Park",
+      "residents_2020": 20942,
+      "combined_unique_length_m": 47281.009363555604,
+      "overlap_with_all_week_or_reserved_m": 4227.466210388462,
+      "selected_length_without_blocked_overlap_m": 43053.54315316714,
+      "category_lengths_m": {
+        "unknown": 15869.40162379975,
+        "prohibited": 27450.08989907748,
+        "event_restriction": 5400.743047664078,
+        "permitted_with_conditions": 23552.910821409416,
+        "scheduled_restriction": 7115.927014308931,
+        "reserved_special_use": 6731.399768535383
+      },
+      "blockface_groups": 618,
+      "combined_metres_per_1000": 2257.7122224981185,
+      "without_blocked_overlap_metres_per_1000": 2055.8467745758353
+    },
+    {
+      "cluster_id": "NbhClusPly_19",
+      "cluster": "Cluster 15",
+      "neighborhood_names": "Cleveland Park, Woodley Park, Massachusetts Avenue Heights, Woodland-Normanstone Terrace",
+      "residents_2020": 14611,
+      "combined_unique_length_m": 63133.981419720265,
+      "overlap_with_all_week_or_reserved_m": 7705.214049865344,
+      "selected_length_without_blocked_overlap_m": 55428.76736985492,
+      "category_lengths_m": {
+        "prohibited": 43748.61350642776,
+        "permitted_with_conditions": 34222.96306672984,
+        "scheduled_restriction": 6181.423407595855,
+        "event_restriction": 9231.434893067022,
+        "reserved_special_use": 5730.414644499983,
+        "unknown": 21133.309085162087
+      },
+      "blockface_groups": 639,
+      "combined_metres_per_1000": 4320.989762488554,
+      "without_blocked_overlap_metres_per_1000": 3793.632699326187
+    },
+    {
+      "cluster_id": "NbhClusPly_2",
+      "cluster": "Cluster 41",
+      "neighborhood_names": "Rock Creek Park",
+      "residents_2020": 656,
+      "combined_unique_length_m": 4258.619396851856,
+      "overlap_with_all_week_or_reserved_m": 793.6999968577788,
+      "selected_length_without_blocked_overlap_m": 3464.9193999940776,
+      "category_lengths_m": {
+        "event_restriction": 2528.6504424468703,
+        "scheduled_restriction": 288.42207412952877,
+        "prohibited": 2810.9836213602216,
+        "unknown": 1430.2170992500073,
+        "permitted_with_conditions": 301.58934865798176,
+        "reserved_special_use": 397.7071343998447
+      },
+      "blockface_groups": 23,
+      "combined_metres_per_1000": 6491.797861054659,
+      "without_blocked_overlap_metres_per_1000": 5281.889329259265
+    },
+    {
+      "cluster_id": "NbhClusPly_20",
+      "cluster": "Cluster 24",
+      "neighborhood_names": "Woodridge, Fort Lincoln, Gateway",
+      "residents_2020": 9878,
+      "combined_unique_length_m": 16840.542078862556,
+      "overlap_with_all_week_or_reserved_m": 5845.072107892129,
+      "selected_length_without_blocked_overlap_m": 10995.469970970427,
+      "category_lengths_m": {
+        "prohibited": 26008.06683446586,
+        "event_restriction": 8748.673673465224,
+        "permitted_with_conditions": 3998.2767981001252,
+        "reserved_special_use": 7279.393228374789,
+        "scheduled_restriction": 4608.324281291918,
+        "unknown": 3145.478763559162
+      },
+      "blockface_groups": 291,
+      "combined_metres_per_1000": 1704.853419605442,
+      "without_blocked_overlap_metres_per_1000": 1113.1271483063806
+    },
+    {
+      "cluster_id": "NbhClusPly_21",
+      "cluster": "Cluster 22",
+      "neighborhood_names": "Brookland, Brentwood, Langdon",
+      "residents_2020": 13551,
+      "combined_unique_length_m": 40441.12600686094,
+      "overlap_with_all_week_or_reserved_m": 7522.60231469286,
+      "selected_length_without_blocked_overlap_m": 32918.52369216808,
+      "category_lengths_m": {
+        "prohibited": 37565.648575404906,
+        "unknown": 9541.050954287513,
+        "scheduled_restriction": 6462.303142835285,
+        "event_restriction": 15110.447108688557,
+        "permitted_with_conditions": 16590.63001070913,
+        "reserved_special_use": 5911.264614265009
+      },
+      "blockface_groups": 728,
+      "combined_metres_per_1000": 2984.3646968386793,
+      "without_blocked_overlap_metres_per_1000": 2429.232063476354
+    },
+    {
+      "cluster_id": "NbhClusPly_22",
+      "cluster": "Cluster 2",
+      "neighborhood_names": "Columbia Heights, Mt. Pleasant, Pleasant Plains, Park View",
+      "residents_2020": 50965,
+      "combined_unique_length_m": 112766.29505105333,
+      "overlap_with_all_week_or_reserved_m": 16005.627331911632,
+      "selected_length_without_blocked_overlap_m": 96760.6677191417,
+      "category_lengths_m": {
+        "reserved_special_use": 33004.15453331395,
+        "prohibited": 51023.38863271775,
+        "event_restriction": 61893.78196538368,
+        "permitted_with_conditions": 33446.562715214954,
+        "scheduled_restriction": 7033.490655516957,
+        "unknown": 30608.20674588434
+      },
+      "blockface_groups": 1166,
+      "combined_metres_per_1000": 2212.6222908084633,
+      "without_blocked_overlap_metres_per_1000": 1898.5709353309467
+    },
+    {
+      "cluster_id": "NbhClusPly_23",
+      "cluster": "Cluster 45",
+      "neighborhood_names": "National Mall, Potomac River",
+      "residents_2020": 284,
+      "combined_unique_length_m": 66601.31132694421,
+      "overlap_with_all_week_or_reserved_m": 23837.285656738695,
+      "selected_length_without_blocked_overlap_m": 42764.02567020552,
+      "category_lengths_m": {
+        "prohibited": 68118.87505255351,
+        "scheduled_restriction": 19363.830717749366,
+        "unknown": 35669.3905004132,
+        "permitted_with_conditions": 18295.073292732173,
+        "reserved_special_use": 24845.066997264574,
+        "event_restriction": 20997.31941136487
+      },
+      "blockface_groups": 482,
+      "combined_metres_per_1000": 234511.65960191624,
+      "without_blocked_overlap_metres_per_1000": 150577.55517678
+    },
+    {
+      "cluster_id": "NbhClusPly_24",
+      "cluster": "Cluster 3",
+      "neighborhood_names": "Howard University, Le Droit Park, Cardozo/Shaw",
+      "residents_2020": 16233,
+      "combined_unique_length_m": 55097.81560918176,
+      "overlap_with_all_week_or_reserved_m": 10448.345123348738,
+      "selected_length_without_blocked_overlap_m": 44649.47048583302,
+      "category_lengths_m": {
+        "prohibited": 27743.70040090161,
+        "unknown": 26648.680738086525,
+        "reserved_special_use": 14856.076482255754,
+        "event_restriction": 30740.652071207704,
+        "permitted_with_conditions": 12138.43271255613,
+        "scheduled_restriction": 1059.0558515020193
+      },
+      "blockface_groups": 592,
+      "combined_metres_per_1000": 3394.185647088139,
+      "without_blocked_overlap_metres_per_1000": 2750.5372072834975
+    },
+    {
+      "cluster_id": "NbhClusPly_25",
+      "cluster": "Cluster 1",
+      "neighborhood_names": "Kalorama Heights, Adams Morgan, Lanier Heights",
+      "residents_2020": 20271,
+      "combined_unique_length_m": 36278.83924907681,
+      "overlap_with_all_week_or_reserved_m": 5644.933781454477,
+      "selected_length_without_blocked_overlap_m": 30633.90546762233,
+      "category_lengths_m": {
+        "permitted_with_conditions": 17232.880973446332,
+        "prohibited": 35034.241568816156,
+        "event_restriction": 8357.157929718314,
+        "unknown": 11333.029844793062,
+        "reserved_special_use": 19832.961959393793,
+        "scheduled_restriction": 3340.6019251726143
+      },
+      "blockface_groups": 528,
+      "combined_metres_per_1000": 1789.6916407220565,
+      "without_blocked_overlap_metres_per_1000": 1511.2182658784634
+    },
+    {
+      "cluster_id": "NbhClusPly_26",
+      "cluster": "Cluster 42",
+      "neighborhood_names": "Observatory Circle",
+      "residents_2020": 29,
+      "combined_unique_length_m": 239.65192104217647,
+      "overlap_with_all_week_or_reserved_m": 57.40253744159747,
+      "selected_length_without_blocked_overlap_m": 182.249383600579,
+      "category_lengths_m": {
+        "prohibited": 191.59098395532052,
+        "event_restriction": 183.2235499108096,
+        "scheduled_restriction": 236.64878644684472,
+        "unknown": 180.2204153154778
+      },
+      "blockface_groups": 5,
+      "combined_metres_per_1000": 8263.859346281946,
+      "without_blocked_overlap_metres_per_1000": 6284.461503468241
+    },
+    {
+      "cluster_id": "NbhClusPly_27",
+      "cluster": "Cluster 6",
+      "neighborhood_names": "Dupont Circle, Connecticut Avenue/K Street",
+      "residents_2020": 21729,
+      "combined_unique_length_m": 112496.26699842975,
+      "overlap_with_all_week_or_reserved_m": 18289.76604780962,
+      "selected_length_without_blocked_overlap_m": 94206.50095062013,
+      "category_lengths_m": {
+        "prohibited": 44205.36801721502,
+        "unknown": 47301.17444971922,
+        "event_restriction": 47562.41793073634,
+        "permitted_with_conditions": 32739.225030381735,
+        "scheduled_restriction": 23575.02381053645,
+        "reserved_special_use": 13146.633600352417
+      },
+      "blockface_groups": 975,
+      "combined_metres_per_1000": 5177.240876176067,
+      "without_blocked_overlap_metres_per_1000": 4335.5193957669535
+    },
+    {
+      "cluster_id": "NbhClusPly_28",
+      "cluster": "Cluster 46",
+      "neighborhood_names": "Arboretum, Anacostia River",
+      "residents_2020": 10,
+      "combined_unique_length_m": 4591.13070164451,
+      "overlap_with_all_week_or_reserved_m": 2125.616963807781,
+      "selected_length_without_blocked_overlap_m": 2465.513737836729,
+      "category_lengths_m": {
+        "prohibited": 3321.6402795586637,
+        "event_restriction": 4195.5284612666555,
+        "reserved_special_use": 591.779205454516,
+        "unknown": 0.010665347882015052,
+        "scheduled_restriction": 421.2764290860415
+      },
+      "blockface_groups": 27,
+      "combined_metres_per_1000": 459113.070164451,
+      "without_blocked_overlap_metres_per_1000": 246551.37378367287
+    },
+    {
+      "cluster_id": "NbhClusPly_29",
+      "cluster": "Cluster 4",
+      "neighborhood_names": "Georgetown, Burleith/Hillandale",
+      "residents_2020": 16165,
+      "combined_unique_length_m": 62901.38953172075,
+      "overlap_with_all_week_or_reserved_m": 7561.111372885272,
+      "selected_length_without_blocked_overlap_m": 55340.27815883548,
+      "category_lengths_m": {
+        "prohibited": 40475.882807247275,
+        "permitted_with_conditions": 38838.695345461434,
+        "unknown": 17894.7259591015,
+        "reserved_special_use": 6189.053874964627,
+        "event_restriction": 8116.555767955951,
+        "scheduled_restriction": 5792.554113789478
+      },
+      "blockface_groups": 702,
+      "combined_metres_per_1000": 3891.208755442051,
+      "without_blocked_overlap_metres_per_1000": 3423.4629235283314
+    },
+    {
+      "cluster_id": "NbhClusPly_3",
+      "cluster": "Cluster 10",
+      "neighborhood_names": "Hawthorne, Barnaby Woods, Chevy Chase",
+      "residents_2020": 15342,
+      "combined_unique_length_m": 40109.175563450546,
+      "overlap_with_all_week_or_reserved_m": 5769.480002613319,
+      "selected_length_without_blocked_overlap_m": 34339.69556083723,
+      "category_lengths_m": {
+        "prohibited": 22253.40008961388,
+        "event_restriction": 12530.36186820998,
+        "scheduled_restriction": 4510.59244529534,
+        "permitted_with_conditions": 17769.8219134188,
+        "unknown": 10760.422300623657,
+        "reserved_special_use": 6708.017045850136
+      },
+      "blockface_groups": 521,
+      "combined_metres_per_1000": 2614.338128239509,
+      "without_blocked_overlap_metres_per_1000": 2238.2802477406617
+    },
+    {
+      "cluster_id": "NbhClusPly_30",
+      "cluster": "Cluster 29",
+      "neighborhood_names": "Eastland Gardens, Kenilworth",
+      "residents_2020": 1900,
+      "combined_unique_length_m": 620.3084744185144,
+      "overlap_with_all_week_or_reserved_m": 133.7258983601157,
+      "selected_length_without_blocked_overlap_m": 486.5825760583987,
+      "category_lengths_m": {
+        "prohibited": 2447.2768828756343,
+        "reserved_special_use": 79.15558402604229,
+        "event_restriction": 189.550290340217,
+        "unknown": 361.91701915289207,
+        "permitted_with_conditions": 68.84116492540538
+      },
+      "blockface_groups": 42,
+      "combined_metres_per_1000": 326.47814443079704,
+      "without_blocked_overlap_metres_per_1000": 256.09609266231513
+    },
+    {
+      "cluster_id": "NbhClusPly_31",
+      "cluster": "Cluster 23",
+      "neighborhood_names": "Ivy City, Arboretum, Trinidad, Carver Langston",
+      "residents_2020": 18149,
+      "combined_unique_length_m": 74560.02293049516,
+      "overlap_with_all_week_or_reserved_m": 9989.618909812927,
+      "selected_length_without_blocked_overlap_m": 64570.40402068224,
+      "category_lengths_m": {
+        "unknown": 13275.425298368711,
+        "prohibited": 31084.159837151772,
+        "event_restriction": 48194.323522848994,
+        "permitted_with_conditions": 16386.777643944122,
+        "reserved_special_use": 5693.244558561409,
+        "scheduled_restriction": 4557.263116026425
+      },
+      "blockface_groups": 781,
+      "combined_metres_per_1000": 4108.216592126021,
+      "without_blocked_overlap_metres_per_1000": 3557.7940393786016
+    },
+    {
+      "cluster_id": "NbhClusPly_32",
+      "cluster": "Cluster 7",
+      "neighborhood_names": "Shaw, Logan Circle",
+      "residents_2020": 21090,
+      "combined_unique_length_m": 71037.78713366759,
+      "overlap_with_all_week_or_reserved_m": 8844.036178065051,
+      "selected_length_without_blocked_overlap_m": 62193.75095560254,
+      "category_lengths_m": {
+        "event_restriction": 40041.9005144701,
+        "unknown": 21074.79884194157,
+        "prohibited": 25817.364479987737,
+        "reserved_special_use": 12274.47427980445,
+        "permitted_with_conditions": 22404.42537903599,
+        "scheduled_restriction": 4150.226231214117
+      },
+      "blockface_groups": 663,
+      "combined_metres_per_1000": 3368.316127722503,
+      "without_blocked_overlap_metres_per_1000": 2948.968750858347
+    },
+    {
+      "cluster_id": "NbhClusPly_33",
+      "cluster": "Cluster 31",
+      "neighborhood_names": "Deanwood, Burrville, Grant Park, Lincoln Heights, Fairmont Heights",
+      "residents_2020": 14484,
+      "combined_unique_length_m": 30789.666328595053,
+      "overlap_with_all_week_or_reserved_m": 2611.8657456334486,
+      "selected_length_without_blocked_overlap_m": 28177.800582961605,
+      "category_lengths_m": {
+        "prohibited": 21927.969251542992,
+        "permitted_with_conditions": 9624.97185194536,
+        "reserved_special_use": 5837.07769704452,
+        "event_restriction": 18263.32328360346,
+        "scheduled_restriction": 188.9978405419769,
+        "unknown": 5105.916831817005
+      },
+      "blockface_groups": 568,
+      "combined_metres_per_1000": 2125.7709423222213,
+      "without_blocked_overlap_metres_per_1000": 1945.4432879702847
+    },
+    {
+      "cluster_id": "NbhClusPly_34",
+      "cluster": "Cluster 30",
+      "neighborhood_names": "Mayfair, Hillbrook, Mahaning Heights",
+      "residents_2020": 9068,
+      "combined_unique_length_m": 13361.47263834829,
+      "overlap_with_all_week_or_reserved_m": 1289.1608740211082,
+      "selected_length_without_blocked_overlap_m": 12072.311764327182,
+      "category_lengths_m": {
+        "prohibited": 12653.589339703472,
+        "reserved_special_use": 1867.5975540189725,
+        "unknown": 3768.218036102648,
+        "permitted_with_conditions": 5362.923335129559,
+        "event_restriction": 3861.060659685641,
+        "scheduled_restriction": 1434.0230664607836
+      },
+      "blockface_groups": 252,
+      "combined_metres_per_1000": 1473.4751475902394,
+      "without_blocked_overlap_metres_per_1000": 1331.3091932429622
+    },
+    {
+      "cluster_id": "NbhClusPly_35",
+      "cluster": "Cluster 5",
+      "neighborhood_names": "West End, Foggy Bottom, GWU",
+      "residents_2020": 18474,
+      "combined_unique_length_m": 48252.374439662715,
+      "overlap_with_all_week_or_reserved_m": 7166.758618712689,
+      "selected_length_without_blocked_overlap_m": 41085.61582095003,
+      "category_lengths_m": {
+        "unknown": 23247.612860473542,
+        "scheduled_restriction": 10162.756146917736,
+        "prohibited": 25038.180297332638,
+        "permitted_with_conditions": 17566.26620038291,
+        "reserved_special_use": 4553.943617510968,
+        "event_restriction": 12533.363109930007
+      },
+      "blockface_groups": 414,
+      "combined_metres_per_1000": 2611.9072447581852,
+      "without_blocked_overlap_metres_per_1000": 2223.9696774358576
+    },
+    {
+      "cluster_id": "NbhClusPly_36",
+      "cluster": "Cluster 25",
+      "neighborhood_names": "Union Station, Stanton Park, Kingman Park",
+      "residents_2020": 35945,
+      "combined_unique_length_m": 102613.84808104462,
+      "overlap_with_all_week_or_reserved_m": 10374.570049410868,
+      "selected_length_without_blocked_overlap_m": 92239.27803163376,
+      "category_lengths_m": {
+        "permitted_with_conditions": 51667.453878973385,
+        "event_restriction": 25928.172437964466,
+        "prohibited": 59191.66081774524,
+        "reserved_special_use": 14760.103996191607,
+        "unknown": 31899.558669571634,
+        "scheduled_restriction": 4287.9026369798985
+      },
+      "blockface_groups": 1535,
+      "combined_metres_per_1000": 2854.7460865501353,
+      "without_blocked_overlap_metres_per_1000": 2566.1226326786414
+    },
+    {
+      "cluster_id": "NbhClusPly_37",
+      "cluster": "Cluster 8",
+      "neighborhood_names": "Downtown, Chinatown, Penn Quarters, Mount Vernon Square, North Capitol Street",
+      "residents_2020": 22117,
+      "combined_unique_length_m": 118381.80831708656,
+      "overlap_with_all_week_or_reserved_m": 23100.573540430814,
+      "selected_length_without_blocked_overlap_m": 95281.23477665574,
+      "category_lengths_m": {
+        "prohibited": 55304.61354813803,
+        "unknown": 67841.1376238671,
+        "reserved_special_use": 21630.405208263535,
+        "event_restriction": 35383.84390721313,
+        "scheduled_restriction": 20063.347046584262,
+        "permitted_with_conditions": 39339.29410795647
+      },
+      "blockface_groups": 921,
+      "combined_metres_per_1000": 5352.525582903945,
+      "without_blocked_overlap_metres_per_1000": 4308.0542015940555
+    },
+    {
+      "cluster_id": "NbhClusPly_38",
+      "cluster": "Cluster 32",
+      "neighborhood_names": "River Terrace, Benning, Greenway, Dupont Park",
+      "residents_2020": 13283,
+      "combined_unique_length_m": 25901.37254631143,
+      "overlap_with_all_week_or_reserved_m": 3355.724258536663,
+      "selected_length_without_blocked_overlap_m": 22545.64828777477,
+      "category_lengths_m": {
+        "reserved_special_use": 7521.274021451814,
+        "prohibited": 18907.580156425218,
+        "scheduled_restriction": 4308.266175497625,
+        "permitted_with_conditions": 3840.2737846734735,
+        "event_restriction": 14286.541043742409,
+        "unknown": 6215.653774956549
+      },
+      "blockface_groups": 389,
+      "combined_metres_per_1000": 1949.964055282047,
+      "without_blocked_overlap_metres_per_1000": 1697.3310462828254
+    },
+    {
+      "cluster_id": "NbhClusPly_39",
+      "cluster": "Cluster 33",
+      "neighborhood_names": "Capitol View, Marshall Heights, Benning Heights",
+      "residents_2020": 18280,
+      "combined_unique_length_m": 40183.10895969669,
+      "overlap_with_all_week_or_reserved_m": 3325.572587022439,
+      "selected_length_without_blocked_overlap_m": 36857.53637267425,
+      "category_lengths_m": {
+        "unknown": 4501.308876922802,
+        "event_restriction": 23612.561997276796,
+        "prohibited": 22947.800706399616,
+        "permitted_with_conditions": 10691.549085368359,
+        "reserved_special_use": 7142.378794946116,
+        "scheduled_restriction": 4190.722229831046
+      },
+      "blockface_groups": 592,
+      "combined_metres_per_1000": 2198.2007089549616,
+      "without_blocked_overlap_metres_per_1000": 2016.2766068202543
+    },
+    {
+      "cluster_id": "NbhClusPly_4",
+      "cluster": "Cluster 17",
+      "neighborhood_names": "Takoma, Brightwood, Manor Park",
+      "residents_2020": 24032,
+      "combined_unique_length_m": 66874.69075613172,
+      "overlap_with_all_week_or_reserved_m": 6843.411390585847,
+      "selected_length_without_blocked_overlap_m": 60031.27936554587,
+      "category_lengths_m": {
+        "prohibited": 36608.637908738936,
+        "event_restriction": 20469.216714795682,
+        "scheduled_restriction": 4693.995093888565,
+        "permitted_with_conditions": 34979.972610903686,
+        "reserved_special_use": 5917.661909149962,
+        "unknown": 14787.580827164624
+      },
+      "blockface_groups": 1053,
+      "combined_metres_per_1000": 2782.735134659276,
+      "without_blocked_overlap_metres_per_1000": 2497.972676662195
+    },
+    {
+      "cluster_id": "NbhClusPly_40",
+      "cluster": "Cluster 26",
+      "neighborhood_names": "Capitol Hill, Lincoln Park",
+      "residents_2020": 29278,
+      "combined_unique_length_m": 111659.89836322925,
+      "overlap_with_all_week_or_reserved_m": 12413.063237445162,
+      "selected_length_without_blocked_overlap_m": 99246.83512578408,
+      "category_lengths_m": {
+        "scheduled_restriction": 5609.596341190554,
+        "unknown": 31488.218588453055,
+        "permitted_with_conditions": 58739.93252169344,
+        "prohibited": 61743.13572106531,
+        "event_restriction": 31801.232762548992,
+        "reserved_special_use": 18346.561219380204
+      },
+      "blockface_groups": 1495,
+      "combined_metres_per_1000": 3813.7816231719803,
+      "without_blocked_overlap_metres_per_1000": 3389.8092467307906
+    },
+    {
+      "cluster_id": "NbhClusPly_41",
+      "cluster": "Cluster 9",
+      "neighborhood_names": "Southwest Employment Area, Southwest/Waterfront, Fort McNair, Buzzard Point",
+      "residents_2020": 16354,
+      "combined_unique_length_m": 56166.30224907637,
+      "overlap_with_all_week_or_reserved_m": 11896.44754757721,
+      "selected_length_without_blocked_overlap_m": 44269.85470149916,
+      "category_lengths_m": {
+        "prohibited": 38648.96034738542,
+        "permitted_with_conditions": 14715.257676427978,
+        "reserved_special_use": 12669.255981627202,
+        "unknown": 35314.117218623884,
+        "event_restriction": 11008.86119239411,
+        "scheduled_restriction": 8747.298881192355
+      },
+      "blockface_groups": 478,
+      "combined_metres_per_1000": 3434.407621932027,
+      "without_blocked_overlap_metres_per_1000": 2706.9741165157857
+    },
+    {
+      "cluster_id": "NbhClusPly_42",
+      "cluster": "Cluster 34",
+      "neighborhood_names": "Twining, Fairlawn, Randle Highlands, Penn Branch, Fort Davis Park, Fort Dupont",
+      "residents_2020": 16914,
+      "combined_unique_length_m": 41037.71953417852,
+      "overlap_with_all_week_or_reserved_m": 8618.663689193812,
+      "selected_length_without_blocked_overlap_m": 32419.05584498471,
+      "category_lengths_m": {
+        "permitted_with_conditions": 11073.898451733223,
+        "prohibited": 32045.713534746777,
+        "event_restriction": 20962.59312588205,
+        "unknown": 8076.075057743394,
+        "scheduled_restriction": 7236.0429600855905,
+        "reserved_special_use": 8555.614464369959
+      },
+      "blockface_groups": 714,
+      "combined_metres_per_1000": 2426.2575105935034,
+      "without_blocked_overlap_metres_per_1000": 1916.6995296786515
+    },
+    {
+      "cluster_id": "NbhClusPly_43",
+      "cluster": "Cluster 27",
+      "neighborhood_names": "Near Southeast, Navy Yard",
+      "residents_2020": 11034,
+      "combined_unique_length_m": 29993.091681446032,
+      "overlap_with_all_week_or_reserved_m": 7857.250137684019,
+      "selected_length_without_blocked_overlap_m": 22135.841543762013,
+      "category_lengths_m": {
+        "unknown": 16892.555714916714,
+        "permitted_with_conditions": 10240.82092107597,
+        "prohibited": 22239.92222708985,
+        "event_restriction": 7932.359110457812,
+        "reserved_special_use": 2790.9812296606706,
+        "scheduled_restriction": 2839.85756113582
+      },
+      "blockface_groups": 294,
+      "combined_metres_per_1000": 2718.2428567560296,
+      "without_blocked_overlap_metres_per_1000": 2006.1484088963216
+    },
+    {
+      "cluster_id": "NbhClusPly_44",
+      "cluster": "Cluster 37",
+      "neighborhood_names": "Sheridan, Barry Farm, Buena Vista",
+      "residents_2020": 8257,
+      "combined_unique_length_m": 15645.331725480792,
+      "overlap_with_all_week_or_reserved_m": 3598.0273199387707,
+      "selected_length_without_blocked_overlap_m": 12047.304405542021,
+      "category_lengths_m": {
+        "scheduled_restriction": 1815.5741926428748,
+        "event_restriction": 6626.351704525156,
+        "prohibited": 13578.837839846767,
+        "reserved_special_use": 2333.9540597728264,
+        "permitted_with_conditions": 4364.766368921335,
+        "unknown": 3890.323655169581
+      },
+      "blockface_groups": 164,
+      "combined_metres_per_1000": 1894.7961396973224,
+      "without_blocked_overlap_metres_per_1000": 1459.0413474072934
+    },
+    {
+      "cluster_id": "NbhClusPly_45",
+      "cluster": "Cluster 28",
+      "neighborhood_names": "Historic Anacostia",
+      "residents_2020": 5282,
+      "combined_unique_length_m": 7604.29928995805,
+      "overlap_with_all_week_or_reserved_m": 900.8099744131716,
+      "selected_length_without_blocked_overlap_m": 6703.489315544879,
+      "category_lengths_m": {
+        "prohibited": 9529.380436205685,
+        "scheduled_restriction": 1426.1847710191757,
+        "permitted_with_conditions": 2181.893163059282,
+        "event_restriction": 3162.4340542992654,
+        "reserved_special_use": 2664.2602197907663,
+        "unknown": 1758.9897414175236
+      },
+      "blockface_groups": 176,
+      "combined_metres_per_1000": 1439.662872010233,
+      "without_blocked_overlap_metres_per_1000": 1269.1195220645359
+    },
+    {
+      "cluster_id": "NbhClusPly_46",
+      "cluster": "Cluster 44",
+      "neighborhood_names": "Joint Base Anacostia-Bolling",
+      "residents_2020": 4953,
+      "combined_unique_length_m": 6747.575440295125,
+      "overlap_with_all_week_or_reserved_m": 1167.07508756174,
+      "selected_length_without_blocked_overlap_m": 5580.500352733385,
+      "category_lengths_m": {
+        "prohibited": 6752.524737568651,
+        "event_restriction": 4822.782769032033,
+        "scheduled_restriction": 612.3684090444476,
+        "reserved_special_use": 2067.685063458075,
+        "permitted_with_conditions": 0.9771233308353233,
+        "unknown": 1567.1533038624752
+      },
+      "blockface_groups": 60,
+      "combined_metres_per_1000": 1362.320904561907,
+      "without_blocked_overlap_metres_per_1000": 1126.6909656235382
+    },
+    {
+      "cluster_id": "NbhClusPly_5",
+      "cluster": "Cluster 40",
+      "neighborhood_names": "Walter Reed",
+      "residents_2020": 144,
+      "combined_unique_length_m": 1593.112832213004,
+      "overlap_with_all_week_or_reserved_m": 452.25706983522144,
+      "selected_length_without_blocked_overlap_m": 1140.8557623777824,
+      "category_lengths_m": {
+        "event_restriction": 925.4629674410534,
+        "prohibited": 1772.4292905161774,
+        "unknown": 801.1263231597592,
+        "reserved_special_use": 512.7947180277051,
+        "permitted_with_conditions": 0.8036213185430996,
+        "scheduled_restriction": 714.3076976268361
+      },
+      "blockface_groups": 28,
+      "combined_metres_per_1000": 11063.283557034749,
+      "without_blocked_overlap_metres_per_1000": 7922.609460956823
+    },
+    {
+      "cluster_id": "NbhClusPly_6",
+      "cluster": "Cluster 19",
+      "neighborhood_names": "Lamont Riggs, Queens Chapel, Fort Totten, Pleasant Hill",
+      "residents_2020": 16174,
+      "combined_unique_length_m": 31347.433576517884,
+      "overlap_with_all_week_or_reserved_m": 4570.1678644958165,
+      "selected_length_without_blocked_overlap_m": 26777.26571202207,
+      "category_lengths_m": {
+        "prohibited": 30028.757184166647,
+        "scheduled_restriction": 3457.1832732416196,
+        "event_restriction": 9227.019677512959,
+        "permitted_with_conditions": 16337.607285975428,
+        "unknown": 5280.41286631381,
+        "reserved_special_use": 4867.690484819389
+      },
+      "blockface_groups": 596,
+      "combined_metres_per_1000": 1938.1373547989294,
+      "without_blocked_overlap_metres_per_1000": 1655.574731793129
+    },
+    {
+      "cluster_id": "NbhClusPly_7",
+      "cluster": "Cluster 11",
+      "neighborhood_names": "Friendship Heights, American University Park, Tenleytown",
+      "residents_2020": 12752,
+      "combined_unique_length_m": 91090.24406558934,
+      "overlap_with_all_week_or_reserved_m": 9756.91690770845,
+      "selected_length_without_blocked_overlap_m": 81333.32715788089,
+      "category_lengths_m": {
+        "unknown": 28255.36448588434,
+        "prohibited": 45891.08817903225,
+        "event_restriction": 16275.815587981051,
+        "permitted_with_conditions": 49763.640455059336,
+        "reserved_special_use": 4551.132946841352,
+        "scheduled_restriction": 7697.950427141813
+      },
+      "blockface_groups": 1188,
+      "combined_metres_per_1000": 7143.212363989126,
+      "without_blocked_overlap_metres_per_1000": 6378.083999206468
+    },
+    {
+      "cluster_id": "NbhClusPly_8",
+      "cluster": "Cluster 18",
+      "neighborhood_names": "Brightwood Park, Crestwood, Petworth",
+      "residents_2020": 40405,
+      "combined_unique_length_m": 141618.0019718654,
+      "overlap_with_all_week_or_reserved_m": 10465.064133049422,
+      "selected_length_without_blocked_overlap_m": 131152.93783881597,
+      "category_lengths_m": {
+        "reserved_special_use": 12101.31795139861,
+        "prohibited": 50435.325914434674,
+        "permitted_with_conditions": 42351.75636896036,
+        "event_restriction": 86344.61625731445,
+        "unknown": 22506.398435741405,
+        "scheduled_restriction": 4017.144055516504
+      },
+      "blockface_groups": 1866,
+      "combined_metres_per_1000": 3504.962305948902,
+      "without_blocked_overlap_metres_per_1000": 3245.9581200053453
+    },
+    {
+      "cluster_id": "NbhClusPly_9",
+      "cluster": "Cluster 12",
+      "neighborhood_names": "North Cleveland Park, Forest Hills, Van Ness",
+      "residents_2020": 12484,
+      "combined_unique_length_m": 30121.357380408223,
+      "overlap_with_all_week_or_reserved_m": 3291.4250598780727,
+      "selected_length_without_blocked_overlap_m": 26829.932320530148,
+      "category_lengths_m": {
+        "permitted_with_conditions": 14154.31777520456,
+        "prohibited": 18417.252923699634,
+        "unknown": 12260.190434545137,
+        "scheduled_restriction": 3681.6896642130564,
+        "event_restriction": 5040.763773141878,
+        "reserved_special_use": 3162.5403822517865
+      },
+      "blockface_groups": 341,
+      "combined_metres_per_1000": 2412.796970554968,
+      "without_blocked_overlap_metres_per_1000": 2149.145491872008
+    }
+  ]
+}

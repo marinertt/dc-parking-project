@@ -1,0 +1,1399 @@
+{
+  "version": "curb-parking-categories-v1",
+  "source_zone_records": 75329,
+  "categories": [
+    {
+      "id": "prohibited",
+      "label": "Parking prohibited",
+      "color": "#bd283b",
+      "zone_records": 45300
+    },
+    {
+      "id": "permitted_with_conditions",
+      "label": "Parking permitted with conditions",
+      "color": "#23816d",
+      "zone_records": 14256
+    },
+    {
+      "id": "reserved_special_use",
+      "label": "Reserved / special use",
+      "color": "#7053a1",
+      "zone_records": 6344
+    },
+    {
+      "id": "unknown",
+      "label": "Unknown",
+      "color": "#85858c",
+      "zone_records": 9429
+    }
+  ],
+  "timing_counts": {
+    "all_week_as_recorded": 43579,
+    "conditional_schedule": 9471,
+    "scheduled_hours": 22243,
+    "schedule_unresolved": 36
+  },
+  "code_category_counts": [
+    {
+      "code": "30MINPARKING",
+      "category": "permitted_with_conditions",
+      "zone_records": 4
+    },
+    {
+      "code": "30MINPARKING",
+      "category": "unknown",
+      "zone_records": 3
+    },
+    {
+      "code": "BUS-PUDO",
+      "category": "reserved_special_use",
+      "zone_records": 21
+    },
+    {
+      "code": "D-NS-039",
+      "category": "unknown",
+      "zone_records": 3
+    },
+    {
+      "code": "N-DC-NOPARKINGPEDICAB",
+      "category": "prohibited",
+      "zone_records": 7
+    },
+    {
+      "code": "NSNP -ALLEY",
+      "category": "prohibited",
+      "zone_records": 12
+    },
+    {
+      "code": "NV-1",
+      "category": "reserved_special_use",
+      "zone_records": 1
+    },
+    {
+      "code": "O-NS-024",
+      "category": "reserved_special_use",
+      "zone_records": 2
+    },
+    {
+      "code": "P2P_RPP",
+      "category": "unknown",
+      "zone_records": 132
+    },
+    {
+      "code": "PARKING-10MINS-PARKMOBILE",
+      "category": "permitted_with_conditions",
+      "zone_records": 19
+    },
+    {
+      "code": "PARKING-10MINS-PARKMOBILE",
+      "category": "unknown",
+      "zone_records": 1
+    },
+    {
+      "code": "PTP-10MINS",
+      "category": "permitted_with_conditions",
+      "zone_records": 2
+    },
+    {
+      "code": "PTP-MOTORCYCLE",
+      "category": "reserved_special_use",
+      "zone_records": 16
+    },
+    {
+      "code": "PUDO",
+      "category": "prohibited",
+      "zone_records": 17
+    },
+    {
+      "code": "PUDO_NOLOADING",
+      "category": "reserved_special_use",
+      "zone_records": 4
+    },
+    {
+      "code": "PUDO_NOLOADING",
+      "category": "unknown",
+      "zone_records": 1
+    },
+    {
+      "code": "PUDO_ZONE",
+      "category": "reserved_special_use",
+      "zone_records": 32
+    },
+    {
+      "code": "PUDO_ZONE",
+      "category": "unknown",
+      "zone_records": 1
+    },
+    {
+      "code": "R-DC-12HRMOTORCYCLEPARKING",
+      "category": "reserved_special_use",
+      "zone_records": 12
+    },
+    {
+      "code": "R-DC-15MINLIMIT-MONFRI",
+      "category": "permitted_with_conditions",
+      "zone_records": 5
+    },
+    {
+      "code": "R-DC-15MINLIMIT-MONFRI-SCHOOLDAYS",
+      "category": "permitted_with_conditions",
+      "zone_records": 12
+    },
+    {
+      "code": "R-DC-15_MIN_PARKING1",
+      "category": "permitted_with_conditions",
+      "zone_records": 103
+    },
+    {
+      "code": "R-DC-15_MIN_PARKING1",
+      "category": "unknown",
+      "zone_records": 24
+    },
+    {
+      "code": "R-DC-15_MIN_PARKING2",
+      "category": "permitted_with_conditions",
+      "zone_records": 85
+    },
+    {
+      "code": "R-DC-15_MIN_PARKING2",
+      "category": "unknown",
+      "zone_records": 14
+    },
+    {
+      "code": "R-DC-1HROLD",
+      "category": "permitted_with_conditions",
+      "zone_records": 35
+    },
+    {
+      "code": "R-DC-1HROLD",
+      "category": "unknown",
+      "zone_records": 15
+    },
+    {
+      "code": "R-DC-2HROLD2",
+      "category": "permitted_with_conditions",
+      "zone_records": 1230
+    },
+    {
+      "code": "R-DC-2HROLD2",
+      "category": "unknown",
+      "zone_records": 282
+    },
+    {
+      "code": "R-DC-3HRPARKINGOLDSTYLE",
+      "category": "permitted_with_conditions",
+      "zone_records": 52
+    },
+    {
+      "code": "R-DC-3HRPARKINGOLDSTYLE",
+      "category": "unknown",
+      "zone_records": 9
+    },
+    {
+      "code": "R-DC-4HOURPARKING",
+      "category": "permitted_with_conditions",
+      "zone_records": 132
+    },
+    {
+      "code": "R-DC-4HOURPARKING",
+      "category": "unknown",
+      "zone_records": 13
+    },
+    {
+      "code": "R-DC-ANGLEPARKINGSUNDAY",
+      "category": "unknown",
+      "zone_records": 9
+    },
+    {
+      "code": "R-DC-BICYCLESPARKINRACK",
+      "category": "reserved_special_use",
+      "zone_records": 2
+    },
+    {
+      "code": "R-DC-BUSLOADINGANDUNLOADING",
+      "category": "reserved_special_use",
+      "zone_records": 9
+    },
+    {
+      "code": "R-DC-BUSLOADINGANDUNLOADING",
+      "category": "unknown",
+      "zone_records": 2
+    },
+    {
+      "code": "R-DC-CFL",
+      "category": "reserved_special_use",
+      "zone_records": 4
+    },
+    {
+      "code": "R-DC-CHARTERBUSLOADING",
+      "category": "reserved_special_use",
+      "zone_records": 2
+    },
+    {
+      "code": "R-DC-CIRCULATORBUSZONE",
+      "category": "reserved_special_use",
+      "zone_records": 5
+    },
+    {
+      "code": "R-DC-COMMERCIAL_VEHICLES_LOADING",
+      "category": "unknown",
+      "zone_records": 10
+    },
+    {
+      "code": "R-DC-DELIVERYTRUCKUNLOADING",
+      "category": "reserved_special_use",
+      "zone_records": 2
+    },
+    {
+      "code": "R-DC-DIALYSISPATIENTSPUDO",
+      "category": "unknown",
+      "zone_records": 2
+    },
+    {
+      "code": "R-DC-DIPLOMAT",
+      "category": "reserved_special_use",
+      "zone_records": 15
+    },
+    {
+      "code": "R-DC-DIPLOMAT",
+      "category": "unknown",
+      "zone_records": 1
+    },
+    {
+      "code": "R-DC-DIPLOMAT_EQ_GUINEA",
+      "category": "reserved_special_use",
+      "zone_records": 2
+    },
+    {
+      "code": "R-DC-DIPLOMAT_EQ_GUINEA",
+      "category": "unknown",
+      "zone_records": 1
+    },
+    {
+      "code": "R-DC-DIPLOMAT_KAZAKHSTAN",
+      "category": "reserved_special_use",
+      "zone_records": 1
+    },
+    {
+      "code": "R-DC-DONOTBLOCKVEHICLEACCESS",
+      "category": "unknown",
+      "zone_records": 2
+    },
+    {
+      "code": "R-DC-DROPOFFPICKUP",
+      "category": "reserved_special_use",
+      "zone_records": 4
+    },
+    {
+      "code": "R-DC-DROPOFFPICKUP",
+      "category": "unknown",
+      "zone_records": 2
+    },
+    {
+      "code": "R-DC-DROPOFFPICKUPSHUTTLE",
+      "category": "reserved_special_use",
+      "zone_records": 12
+    },
+    {
+      "code": "R-DC-DROPOFFPICKUPSHUTTLE",
+      "category": "unknown",
+      "zone_records": 2
+    },
+    {
+      "code": "R-DC-EMBASSY",
+      "category": "reserved_special_use",
+      "zone_records": 143
+    },
+    {
+      "code": "R-DC-EMBASSY",
+      "category": "unknown",
+      "zone_records": 29
+    },
+    {
+      "code": "R-DC-EMBASSY _DIPLOMAT_MEXICO",
+      "category": "reserved_special_use",
+      "zone_records": 1
+    },
+    {
+      "code": "R-DC-EMBASSY _DIPLOMAT_MEXICO",
+      "category": "unknown",
+      "zone_records": 1
+    },
+    {
+      "code": "R-DC-EMERGENCYNOPARKING",
+      "category": "unknown",
+      "zone_records": 49
+    },
+    {
+      "code": "R-DC-FIRELANENOPARKING",
+      "category": "prohibited",
+      "zone_records": 94
+    },
+    {
+      "code": "R-DC-FIRELANENOPARKING",
+      "category": "unknown",
+      "zone_records": 3
+    },
+    {
+      "code": "R-DC-HOTEL",
+      "category": "reserved_special_use",
+      "zone_records": 63
+    },
+    {
+      "code": "R-DC-HOTEL",
+      "category": "unknown",
+      "zone_records": 6
+    },
+    {
+      "code": "R-DC-MBWPARKINGONLY",
+      "category": "unknown",
+      "zone_records": 1
+    },
+    {
+      "code": "R-DC-METROACCESS",
+      "category": "reserved_special_use",
+      "zone_records": 2
+    },
+    {
+      "code": "R-DC-METROBUS-SYMBOLS",
+      "category": "reserved_special_use",
+      "zone_records": 1134
+    },
+    {
+      "code": "R-DC-METROBUS-SYMBOLS",
+      "category": "unknown",
+      "zone_records": 68
+    },
+    {
+      "code": "R-DC-NOCOMMERCIALVEHICLESTANDING",
+      "category": "prohibited",
+      "zone_records": 12
+    },
+    {
+      "code": "R-DC-NOPARKINGAMBULANCE",
+      "category": "reserved_special_use",
+      "zone_records": 3
+    },
+    {
+      "code": "R-DC-NOPARKINGBUSSTAND",
+      "category": "reserved_special_use",
+      "zone_records": 13
+    },
+    {
+      "code": "R-DC-NOPARKINGBUSSTAND",
+      "category": "unknown",
+      "zone_records": 7
+    },
+    {
+      "code": "R-DC-NOPARKINGEXCEPTCARSHARE",
+      "category": "unknown",
+      "zone_records": 18
+    },
+    {
+      "code": "R-DC-NOPARKINGEXCEPTCARSHAREMULTI",
+      "category": "unknown",
+      "zone_records": 15
+    },
+    {
+      "code": "R-DC-NOPARKINGEXCEPTCHURCHBUS",
+      "category": "unknown",
+      "zone_records": 2
+    },
+    {
+      "code": "R-DC-NOPARKINGEXCEPTFARMVEHICLES",
+      "category": "unknown",
+      "zone_records": 5
+    },
+    {
+      "code": "R-DC-NOPARKINGGAMEDAY",
+      "category": "prohibited",
+      "zone_records": 15
+    },
+    {
+      "code": "R-DC-NOPARKINGGAMEDAY",
+      "category": "unknown",
+      "zone_records": 4
+    },
+    {
+      "code": "R-DC-NOPARKINGMPDVEHICLESONLY",
+      "category": "unknown",
+      "zone_records": 11
+    },
+    {
+      "code": "R-DC-NOPARKINGNIGHTRESTRICTION",
+      "category": "prohibited",
+      "zone_records": 5
+    },
+    {
+      "code": "R-DC-NOPARKINGNIGHTRESTRICTION",
+      "category": "unknown",
+      "zone_records": 8
+    },
+    {
+      "code": "R-DC-NOPARKINGORSTANDING",
+      "category": "prohibited",
+      "zone_records": 278
+    },
+    {
+      "code": "R-DC-NOPARKINGORSTANDING",
+      "category": "unknown",
+      "zone_records": 6
+    },
+    {
+      "code": "R-DC-NOPARKINGSATURDAYS",
+      "category": "unknown",
+      "zone_records": 3
+    },
+    {
+      "code": "R-DC-NOPARKINGSCHOOLDAYSEXCEPTION",
+      "category": "unknown",
+      "zone_records": 268
+    },
+    {
+      "code": "R-DC-NOPARKINGSTADIUMEVENTS",
+      "category": "prohibited",
+      "zone_records": 8
+    },
+    {
+      "code": "R-DC-NOPARKINGSTADIUMEVENTS",
+      "category": "unknown",
+      "zone_records": 2
+    },
+    {
+      "code": "R-DC-NOPARKINGSTANDINGENTRANCE",
+      "category": "prohibited",
+      "zone_records": 76
+    },
+    {
+      "code": "R-DC-NOPARKINGSTANDINGENTRANCE",
+      "category": "unknown",
+      "zone_records": 22
+    },
+    {
+      "code": "R-DC-NOPARKINGSYMBOLWITHTOWAWAY",
+      "category": "prohibited",
+      "zone_records": 115
+    },
+    {
+      "code": "R-DC-NOPARKINGSYMBOLWITHTOWAWAY",
+      "category": "unknown",
+      "zone_records": 9
+    },
+    {
+      "code": "R-DC-NOSTANDINGBUSUNLOADING",
+      "category": "reserved_special_use",
+      "zone_records": 7
+    },
+    {
+      "code": "R-DC-NOSTANDINGBUSUNLOADING",
+      "category": "unknown",
+      "zone_records": 2
+    },
+    {
+      "code": "R-DC-NOSTANDINGEXCEPTMETRORIDERS",
+      "category": "unknown",
+      "zone_records": 1
+    },
+    {
+      "code": "R-DC-NOSTOPPINGORSTANDINGNPSBUSSERVICE",
+      "category": "reserved_special_use",
+      "zone_records": 1
+    },
+    {
+      "code": "R-DC-NOSTOPPINGORSTANDINGNPSBUSSERVICE",
+      "category": "unknown",
+      "zone_records": 1
+    },
+    {
+      "code": "R-DC-NO_PARK_STADIUM_EVENT",
+      "category": "prohibited",
+      "zone_records": 255
+    },
+    {
+      "code": "R-DC-NO_PARK_STADIUM_EVENT",
+      "category": "unknown",
+      "zone_records": 36
+    },
+    {
+      "code": "R-DC-NP",
+      "category": "prohibited",
+      "zone_records": 363
+    },
+    {
+      "code": "R-DC-NP",
+      "category": "unknown",
+      "zone_records": 34
+    },
+    {
+      "code": "R-DC-NP-MONFRI-15MINDROPOFF",
+      "category": "reserved_special_use",
+      "zone_records": 10
+    },
+    {
+      "code": "R-DC-NP-MONFRI-7-430-DRIVERINVHCLE",
+      "category": "prohibited",
+      "zone_records": 6
+    },
+    {
+      "code": "R-DC-NP-MONFRI-7-630-DRIVERINVHCLE",
+      "category": "prohibited",
+      "zone_records": 25
+    },
+    {
+      "code": "R-DC-NP-SCHOOLDAYS",
+      "category": "prohibited",
+      "zone_records": 13
+    },
+    {
+      "code": "R-DC-NP-SCHOOLDAYS",
+      "category": "unknown",
+      "zone_records": 4
+    },
+    {
+      "code": "R-DC-NPSTADIUM",
+      "category": "prohibited",
+      "zone_records": 45
+    },
+    {
+      "code": "R-DC-NPSTADIUM",
+      "category": "unknown",
+      "zone_records": 1
+    },
+    {
+      "code": "R-DC-NSNP_EXCEPTION",
+      "category": "unknown",
+      "zone_records": 23
+    },
+    {
+      "code": "R-DC-NSPLAQUE",
+      "category": "prohibited",
+      "zone_records": 1
+    },
+    {
+      "code": "R-DC-NSPLAQUE",
+      "category": "unknown",
+      "zone_records": 3
+    },
+    {
+      "code": "R-DC-PARKING45DEGREEANGLE",
+      "category": "unknown",
+      "zone_records": 1
+    },
+    {
+      "code": "R-DC-PAYPARKING3HRLIMIT",
+      "category": "permitted_with_conditions",
+      "zone_records": 49
+    },
+    {
+      "code": "R-DC-PAYPARKING3HRLIMIT",
+      "category": "unknown",
+      "zone_records": 5
+    },
+    {
+      "code": "R-DC-PLUGINVEHICLESONLY",
+      "category": "reserved_special_use",
+      "zone_records": 1
+    },
+    {
+      "code": "R-DC-PMPBP-12_18",
+      "category": "unknown",
+      "zone_records": 1760
+    },
+    {
+      "code": "R-DC-PMPBP-KISOK",
+      "category": "unknown",
+      "zone_records": 40
+    },
+    {
+      "code": "R-DC-RESERVED",
+      "category": "reserved_special_use",
+      "zone_records": 1135
+    },
+    {
+      "code": "R-DC-RESERVED",
+      "category": "unknown",
+      "zone_records": 40
+    },
+    {
+      "code": "R-DC-RESERVED-RPP",
+      "category": "reserved_special_use",
+      "zone_records": 1
+    },
+    {
+      "code": "R-DC-RESERVEDDISABLEDHOUR",
+      "category": "unknown",
+      "zone_records": 50
+    },
+    {
+      "code": "R-DC-RESERVEDPARKINGAGENCY",
+      "category": "reserved_special_use",
+      "zone_records": 52
+    },
+    {
+      "code": "R-DC-RESERVEDPARKINGAGENCY",
+      "category": "unknown",
+      "zone_records": 3
+    },
+    {
+      "code": "R-DC-RESERVED_DCGOV",
+      "category": "reserved_special_use",
+      "zone_records": 7
+    },
+    {
+      "code": "R-DC-RESERVED_DCGOV",
+      "category": "unknown",
+      "zone_records": 1
+    },
+    {
+      "code": "R-DC-ROP_EXCEPTION_PLAQUE",
+      "category": "unknown",
+      "zone_records": 60
+    },
+    {
+      "code": "R-DC-RPP_EXCEPTION_PLAQUE",
+      "category": "unknown",
+      "zone_records": 72
+    },
+    {
+      "code": "R-DC-SCHOOLBUSLOADINGZONE",
+      "category": "reserved_special_use",
+      "zone_records": 8
+    },
+    {
+      "code": "R-DC-SCHOOL_LOADING_ZONES3",
+      "category": "unknown",
+      "zone_records": 1
+    },
+    {
+      "code": "R-DC-SCHOOL_PARKING_ZONE_15_MIN",
+      "category": "permitted_with_conditions",
+      "zone_records": 76
+    },
+    {
+      "code": "R-DC-SCHOOL_PARKING_ZONE_15_MIN",
+      "category": "unknown",
+      "zone_records": 4
+    },
+    {
+      "code": "R-DC-STADIUM-PTP",
+      "category": "permitted_with_conditions",
+      "zone_records": 8
+    },
+    {
+      "code": "R-DC-STREETCARZONEPARKWITHINLINE",
+      "category": "unknown",
+      "zone_records": 2
+    },
+    {
+      "code": "R-DC-STREETCLEANINGOLD",
+      "category": "prohibited",
+      "zone_records": 9
+    },
+    {
+      "code": "R-DC-STREETCLEANINGOLD",
+      "category": "unknown",
+      "zone_records": 6
+    },
+    {
+      "code": "R-DC-TAXI_2",
+      "category": "reserved_special_use",
+      "zone_records": 27
+    },
+    {
+      "code": "R-DC-TAXI_2",
+      "category": "unknown",
+      "zone_records": 1
+    },
+    {
+      "code": "R-DC-TAXI_3",
+      "category": "prohibited",
+      "zone_records": 2
+    },
+    {
+      "code": "R-DC-TOURBUSPARKING",
+      "category": "reserved_special_use",
+      "zone_records": 3
+    },
+    {
+      "code": "R-DC-TOURBUSPARKING",
+      "category": "unknown",
+      "zone_records": 1
+    },
+    {
+      "code": "R-DC-WHARFNSNP",
+      "category": "prohibited",
+      "zone_records": 4
+    },
+    {
+      "code": "R-DC-WHARFTAZ",
+      "category": "unknown",
+      "zone_records": 2
+    },
+    {
+      "code": "R-DC1 PUDO",
+      "category": "reserved_special_use",
+      "zone_records": 11
+    },
+    {
+      "code": "R-MOBILEROADWAYVENDING",
+      "category": "reserved_special_use",
+      "zone_records": 3
+    },
+    {
+      "code": "R-MOBILEROADWAYVENDING",
+      "category": "unknown",
+      "zone_records": 2
+    },
+    {
+      "code": "R-MOBILEROADWAYVENDING-BLACK",
+      "category": "reserved_special_use",
+      "zone_records": 2
+    },
+    {
+      "code": "R-MOBILEROADWAYVENDING-GREEN",
+      "category": "reserved_special_use",
+      "zone_records": 11
+    },
+    {
+      "code": "R-NP-SCHOOL-1TIMEBAND",
+      "category": "prohibited",
+      "zone_records": 34
+    },
+    {
+      "code": "R-NP-SCHOOL-2TIMEBAND",
+      "category": "prohibited",
+      "zone_records": 82
+    },
+    {
+      "code": "R-NP-SCHOOL-2TIMEBAND",
+      "category": "unknown",
+      "zone_records": 1
+    },
+    {
+      "code": "R-NS-005",
+      "category": "prohibited",
+      "zone_records": 2554
+    },
+    {
+      "code": "R-NS-005",
+      "category": "unknown",
+      "zone_records": 123
+    },
+    {
+      "code": "R-NS-011",
+      "category": "prohibited",
+      "zone_records": 17609
+    },
+    {
+      "code": "R-NS-011",
+      "category": "unknown",
+      "zone_records": 917
+    },
+    {
+      "code": "R-NS-013",
+      "category": "prohibited",
+      "zone_records": 50
+    },
+    {
+      "code": "R-NS-013",
+      "category": "unknown",
+      "zone_records": 3
+    },
+    {
+      "code": "R-NS-017",
+      "category": "prohibited",
+      "zone_records": 223
+    },
+    {
+      "code": "R-NS-017",
+      "category": "unknown",
+      "zone_records": 6
+    },
+    {
+      "code": "R-NS-022",
+      "category": "prohibited",
+      "zone_records": 5015
+    },
+    {
+      "code": "R-NS-022",
+      "category": "unknown",
+      "zone_records": 657
+    },
+    {
+      "code": "R-NS-052",
+      "category": "unknown",
+      "zone_records": 1
+    },
+    {
+      "code": "R-NS-053",
+      "category": "reserved_special_use",
+      "zone_records": 14
+    },
+    {
+      "code": "R-NS-053",
+      "category": "unknown",
+      "zone_records": 10
+    },
+    {
+      "code": "R-NS-057",
+      "category": "reserved_special_use",
+      "zone_records": 34
+    },
+    {
+      "code": "R-NS-057",
+      "category": "unknown",
+      "zone_records": 5
+    },
+    {
+      "code": "R-NS-058",
+      "category": "unknown",
+      "zone_records": 41
+    },
+    {
+      "code": "R-NS-064A",
+      "category": "reserved_special_use",
+      "zone_records": 10
+    },
+    {
+      "code": "R-NS-064A",
+      "category": "unknown",
+      "zone_records": 2
+    },
+    {
+      "code": "R-NS-075",
+      "category": "reserved_special_use",
+      "zone_records": 18
+    },
+    {
+      "code": "R-NS-075",
+      "category": "unknown",
+      "zone_records": 15
+    },
+    {
+      "code": "R-NS-080",
+      "category": "reserved_special_use",
+      "zone_records": 21
+    },
+    {
+      "code": "R-NS-080",
+      "category": "unknown",
+      "zone_records": 1
+    },
+    {
+      "code": "R-NS-105",
+      "category": "prohibited",
+      "zone_records": 10
+    },
+    {
+      "code": "R-NS-121",
+      "category": "prohibited",
+      "zone_records": 30
+    },
+    {
+      "code": "R-NS-122",
+      "category": "prohibited",
+      "zone_records": 25
+    },
+    {
+      "code": "R-NS-122",
+      "category": "unknown",
+      "zone_records": 1
+    },
+    {
+      "code": "R-NS-131",
+      "category": "reserved_special_use",
+      "zone_records": 1
+    },
+    {
+      "code": "R-NS-141",
+      "category": "reserved_special_use",
+      "zone_records": 16
+    },
+    {
+      "code": "R-NS-141",
+      "category": "unknown",
+      "zone_records": 2
+    },
+    {
+      "code": "R-NS-151",
+      "category": "reserved_special_use",
+      "zone_records": 58
+    },
+    {
+      "code": "R-NS-151",
+      "category": "unknown",
+      "zone_records": 5
+    },
+    {
+      "code": "R-NS-180",
+      "category": "reserved_special_use",
+      "zone_records": 30
+    },
+    {
+      "code": "R-NS-180",
+      "category": "unknown",
+      "zone_records": 115
+    },
+    {
+      "code": "R-NS-185",
+      "category": "unknown",
+      "zone_records": 230
+    },
+    {
+      "code": "R-NS-203",
+      "category": "prohibited",
+      "zone_records": 18
+    },
+    {
+      "code": "R-NS-203",
+      "category": "unknown",
+      "zone_records": 1
+    },
+    {
+      "code": "R-NS-210",
+      "category": "unknown",
+      "zone_records": 21
+    },
+    {
+      "code": "R-NS-214",
+      "category": "reserved_special_use",
+      "zone_records": 5
+    },
+    {
+      "code": "R-NS-221",
+      "category": "prohibited",
+      "zone_records": 10
+    },
+    {
+      "code": "R-NS-221",
+      "category": "unknown",
+      "zone_records": 1
+    },
+    {
+      "code": "R-NS-222",
+      "category": "prohibited",
+      "zone_records": 12
+    },
+    {
+      "code": "R-NS-222",
+      "category": "unknown",
+      "zone_records": 3
+    },
+    {
+      "code": "R-NS-223",
+      "category": "prohibited",
+      "zone_records": 8
+    },
+    {
+      "code": "R-NS-231",
+      "category": "unknown",
+      "zone_records": 63
+    },
+    {
+      "code": "R-NS-235",
+      "category": "reserved_special_use",
+      "zone_records": 3
+    },
+    {
+      "code": "R-NS-235",
+      "category": "unknown",
+      "zone_records": 3
+    },
+    {
+      "code": "R-NS-245",
+      "category": "prohibited",
+      "zone_records": 13
+    },
+    {
+      "code": "R-NS-245",
+      "category": "unknown",
+      "zone_records": 1
+    },
+    {
+      "code": "R-NS-247",
+      "category": "prohibited",
+      "zone_records": 681
+    },
+    {
+      "code": "R-NS-247",
+      "category": "unknown",
+      "zone_records": 84
+    },
+    {
+      "code": "R-NS-263",
+      "category": "unknown",
+      "zone_records": 72
+    },
+    {
+      "code": "R-NS-264",
+      "category": "unknown",
+      "zone_records": 14
+    },
+    {
+      "code": "R-NS-284",
+      "category": "unknown",
+      "zone_records": 1
+    },
+    {
+      "code": "R-NS-286",
+      "category": "reserved_special_use",
+      "zone_records": 53
+    },
+    {
+      "code": "R-NS-292",
+      "category": "unknown",
+      "zone_records": 6
+    },
+    {
+      "code": "R-NS-301",
+      "category": "unknown",
+      "zone_records": 3
+    },
+    {
+      "code": "R-NS-308",
+      "category": "prohibited",
+      "zone_records": 17
+    },
+    {
+      "code": "R-NS-317",
+      "category": "reserved_special_use",
+      "zone_records": 8
+    },
+    {
+      "code": "R-NS-317",
+      "category": "unknown",
+      "zone_records": 1
+    },
+    {
+      "code": "R-NS-327",
+      "category": "prohibited",
+      "zone_records": 11
+    },
+    {
+      "code": "R-NS-327",
+      "category": "unknown",
+      "zone_records": 1
+    },
+    {
+      "code": "R-NS-356",
+      "category": "reserved_special_use",
+      "zone_records": 990
+    },
+    {
+      "code": "R-NS-356",
+      "category": "unknown",
+      "zone_records": 72
+    },
+    {
+      "code": "R-NS-356G",
+      "category": "reserved_special_use",
+      "zone_records": 2
+    },
+    {
+      "code": "R-NS-358",
+      "category": "unknown",
+      "zone_records": 1
+    },
+    {
+      "code": "R-NS-366",
+      "category": "unknown",
+      "zone_records": 1
+    },
+    {
+      "code": "R-NS-369",
+      "category": "unknown",
+      "zone_records": 7
+    },
+    {
+      "code": "R-NS-373",
+      "category": "reserved_special_use",
+      "zone_records": 25
+    },
+    {
+      "code": "R-NS-373",
+      "category": "unknown",
+      "zone_records": 4
+    },
+    {
+      "code": "R-NS-374",
+      "category": "reserved_special_use",
+      "zone_records": 3
+    },
+    {
+      "code": "R-NS-374",
+      "category": "unknown",
+      "zone_records": 2
+    },
+    {
+      "code": "R-NS-375",
+      "category": "unknown",
+      "zone_records": 26
+    },
+    {
+      "code": "R-NS-377",
+      "category": "unknown",
+      "zone_records": 6
+    },
+    {
+      "code": "R-NS-379",
+      "category": "reserved_special_use",
+      "zone_records": 4
+    },
+    {
+      "code": "R-NS-8HRPARKING",
+      "category": "permitted_with_conditions",
+      "zone_records": 4
+    },
+    {
+      "code": "R-NS-PRSPARKINGPERMITTED",
+      "category": "reserved_special_use",
+      "zone_records": 2
+    },
+    {
+      "code": "R-NS-PULLOUTANGLEPARKING",
+      "category": "unknown",
+      "zone_records": 41
+    },
+    {
+      "code": "R-NS-RPP_OLD",
+      "category": "permitted_with_conditions",
+      "zone_records": 15
+    },
+    {
+      "code": "R-NS-RPP_OLD",
+      "category": "unknown",
+      "zone_records": 3
+    },
+    {
+      "code": "R-NSNPFEMSANDEMERVEHGREEN",
+      "category": "reserved_special_use",
+      "zone_records": 3
+    },
+    {
+      "code": "R-NS_ROP",
+      "category": "reserved_special_use",
+      "zone_records": 1529
+    },
+    {
+      "code": "R-NS_ROP",
+      "category": "unknown",
+      "zone_records": 266
+    },
+    {
+      "code": "R2-5CP",
+      "category": "unknown",
+      "zone_records": 1
+    },
+    {
+      "code": "R7-1",
+      "category": "prohibited",
+      "zone_records": 619
+    },
+    {
+      "code": "R7-1",
+      "category": "unknown",
+      "zone_records": 21
+    },
+    {
+      "code": "R7-108",
+      "category": "permitted_with_conditions",
+      "zone_records": 19
+    },
+    {
+      "code": "R7-108",
+      "category": "unknown",
+      "zone_records": 6
+    },
+    {
+      "code": "R7-13",
+      "category": "prohibited",
+      "zone_records": 13
+    },
+    {
+      "code": "R7-20(A)-P-DC",
+      "category": "permitted_with_conditions",
+      "zone_records": 1915
+    },
+    {
+      "code": "R7-20(A)-P-DC",
+      "category": "unknown",
+      "zone_records": 223
+    },
+    {
+      "code": "R7-200",
+      "category": "unknown",
+      "zone_records": 3
+    },
+    {
+      "code": "R7-200(3A)-P-DC",
+      "category": "prohibited",
+      "zone_records": 4403
+    },
+    {
+      "code": "R7-200(3A)-P-DC",
+      "category": "unknown",
+      "zone_records": 526
+    },
+    {
+      "code": "R7-2A",
+      "category": "prohibited",
+      "zone_records": 27
+    },
+    {
+      "code": "R7-2A",
+      "category": "unknown",
+      "zone_records": 6
+    },
+    {
+      "code": "R7-3",
+      "category": "unknown",
+      "zone_records": 9
+    },
+    {
+      "code": "R7-31",
+      "category": "prohibited",
+      "zone_records": 1
+    },
+    {
+      "code": "R7-6",
+      "category": "reserved_special_use",
+      "zone_records": 432
+    },
+    {
+      "code": "R7-6",
+      "category": "unknown",
+      "zone_records": 157
+    },
+    {
+      "code": "R7-6-30MIN",
+      "category": "reserved_special_use",
+      "zone_records": 25
+    },
+    {
+      "code": "R7-6-OLD",
+      "category": "reserved_special_use",
+      "zone_records": 11
+    },
+    {
+      "code": "R7-7",
+      "category": "reserved_special_use",
+      "zone_records": 2
+    },
+    {
+      "code": "R7-7",
+      "category": "unknown",
+      "zone_records": 1
+    },
+    {
+      "code": "R7-8",
+      "category": "reserved_special_use",
+      "zone_records": 246
+    },
+    {
+      "code": "R7-8",
+      "category": "unknown",
+      "zone_records": 13
+    },
+    {
+      "code": "R7-9",
+      "category": "prohibited",
+      "zone_records": 4
+    },
+    {
+      "code": "R7-9A",
+      "category": "prohibited",
+      "zone_records": 7
+    },
+    {
+      "code": "R8-1",
+      "category": "prohibited",
+      "zone_records": 8
+    },
+    {
+      "code": "R8-1",
+      "category": "unknown",
+      "zone_records": 5
+    },
+    {
+      "code": "R8-2",
+      "category": "unknown",
+      "zone_records": 3
+    },
+    {
+      "code": "R8-3",
+      "category": "prohibited",
+      "zone_records": 12377
+    },
+    {
+      "code": "R8-3",
+      "category": "unknown",
+      "zone_records": 733
+    },
+    {
+      "code": "R8-3-OURBUS",
+      "category": "reserved_special_use",
+      "zone_records": 1
+    },
+    {
+      "code": "R8-3A",
+      "category": "prohibited",
+      "zone_records": 76
+    },
+    {
+      "code": "R8-3A",
+      "category": "unknown",
+      "zone_records": 5
+    },
+    {
+      "code": "R8-3GP",
+      "category": "reserved_special_use",
+      "zone_records": 5
+    },
+    {
+      "code": "R8-3GP",
+      "category": "unknown",
+      "zone_records": 1
+    },
+    {
+      "code": "RPP-R7-20(A)-P-DC",
+      "category": "permitted_with_conditions",
+      "zone_records": 10491
+    },
+    {
+      "code": "RPP-R7-20(A)-P-DC",
+      "category": "unknown",
+      "zone_records": 1642
+    },
+    {
+      "code": "R_DC-ANGLEPARKINGSUNDAY",
+      "category": "unknown",
+      "zone_records": 8
+    },
+    {
+      "code": "TOUR BUS LOADING ZONE",
+      "category": "reserved_special_use",
+      "zone_records": 5
+    },
+    {
+      "code": "TOUR-BUS-METRO-ZONE",
+      "category": "reserved_special_use",
+      "zone_records": 4
+    },
+    {
+      "code": "TOUR-BUS-METRO-ZONE",
+      "category": "unknown",
+      "zone_records": 5
+    },
+    {
+      "code": "VAGOV-NP",
+      "category": "prohibited",
+      "zone_records": 1
+    }
+  ],
+  "scope": "Individual native parking-zone rules; overlapping rules have not been evaluated together.",
+  "unknown_native_segment_records": 14541,
+  "unknown_nozone_records": 18197,
+  "current_permission_evaluated": false,
+  "parking_ratios_changed": false,
+  "input_sha256": "96692d6705fd0d65d39e31f813c9d86a6248b2af2de97b12f7e54177158b641d"
+}

@@ -1,0 +1,269 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sign rules, schedules, categories and colors</title><style>body{font:16px/1.6 system-ui;background:#f5f1e8;color:#243343;margin:0}main{max-width:1100px;margin:auto;padding:28px}a{color:#246586}h1{line-height:1.2}pre,code{font:12px/1.5 ui-monospace,monospace}pre{white-space:pre-wrap;overflow:auto;background:#fff;padding:14px;border:1px solid #dedbd3;border-radius:5px}details{margin:18px 0}summary{cursor:pointer;font-weight:600}.output{overflow:auto;margin:16px 0}table{border-collapse:collapse;background:#fff;font-size:13px}th,td{padding:7px;text-align:left;border:1px solid #ddd;vertical-align:top}td a{overflow-wrap:anywhere}img{max-width:100%}nav{display:flex;gap:18px;flex-wrap:wrap}.notice{border-left:4px solid #b67e23;padding:12px;background:#fff6df}li{margin:5px 0}</style><main><nav><a href="index.html">All math notebooks</a><a href="../curb-rule-map.html">Return to map</a><a download href="01_rules_schedules_and_colors.ipynb">Download notebook</a></nav><h1>Sign rules, schedules, categories and colors</h1><ul><li>Original sign fields and source IDs are retained in the classified data. The code crosswalk remains auditable.</li><li>DC no-standing semantics are preserved; loading prohibited is not general parking prohibited.</li><li>Day/time codes are decoded through DDOT domains. Blank time codes are not interpreted as any time.</li><li>Scheduled restrictions, event conditions and all-week prohibitions are separate display categories.</li><li>Colors identify rule evidence, not current legal permission.</li></ul><details><summary>Calculation code (executed)</summary><pre>from pathlib import Path
+import json, gzip, hashlib
+import pandas as pd
+from IPython.display import display, HTML
+root = Path.cwd()
+while not (root / &#x27;parking/src&#x27;).is_dir() and root != root.parent:
+    root = root.parent
+if not (root / &#x27;parking/src&#x27;).is_dir():
+    raise FileNotFoundError(&#x27;Run this notebook inside the dc-parking-project checkout.&#x27;)
+report = root / &#x27;parking/reports/20261216-rule-explorer&#x27;
+manifest = json.loads((report / &#x27;curb-rule-explorer-manifest.json&#x27;).read_text())
+payload_bytes = (root / &#x27;parking/web&#x27; / manifest[&#x27;payload&#x27;]).read_bytes()
+assert hashlib.sha256(payload_bytes).hexdigest() == manifest[&#x27;sha256&#x27;]
+model = json.loads(gzip.decompress(payload_bytes))
+audit = model[&#x27;metadata&#x27;]
+provenance = json.loads((report / &#x27;input-provenance.json&#x27;).read_text())
+
+pd.set_option(&#x27;display.max_colwidth&#x27;, None)
+</pre></details><details><summary>Calculation code (executed)</summary><pre>display(pd.DataFrame(model[&#x27;categories&#x27;])[[&#x27;label&#x27;,&#x27;bit&#x27;,&#x27;definition&#x27;,&#x27;color&#x27;]])
+rows = &#x27;&#x27;.join(&#x27;&lt;tr&gt;&lt;td style=&quot;background:&#x27;+c[&#x27;color&#x27;]+&#x27;;width:70px&quot;&gt;&lt;/td&gt;&lt;td&gt;&#x27;+c[&#x27;label&#x27;]+&#x27;&lt;/td&gt;&lt;td&gt;&#x27;+c[&#x27;color&#x27;]+&#x27;&lt;/td&gt;&lt;/tr&gt;&#x27; for c in model[&#x27;categories&#x27;])
+display(HTML(&#x27;&lt;table&gt;&#x27;+rows+&#x27;&lt;tr&gt;&lt;td style=&quot;background:#b2188b&quot;&gt;&lt;/td&gt;&lt;td&gt;Multiple selected categories&lt;/td&gt;&lt;td&gt;#b2188b&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;background:#202735&quot;&gt;&lt;/td&gt;&lt;td&gt;Removed section (dashed)&lt;/td&gt;&lt;td&gt;#202735&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&#x27;))</pre></details><div class="output"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>label</th>
+      <th>bit</th>
+      <th>definition</th>
+      <th>color</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>Permitted with conditions</td>
+      <td>1</td>
+      <td>Payment, time limits or permit conditions apply.</td>
+      <td>#23816d</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>Scheduled / rush-hour restrictions</td>
+      <td>2</td>
+      <td>Parking is restricted on specified days or hours; this is not an all-week ban.</td>
+      <td>#d99300</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>Sweeping / snow / event restrictions</td>
+      <td>4</td>
+      <td>Restrictions depend on the posted schedule or event.</td>
+      <td>#dc6526</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>Unknown / unresolved</td>
+      <td>8</td>
+      <td>The data does not establish the parking rule. Unknown does not mean permitted.</td>
+      <td>#85858c</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>All-week prohibition</td>
+      <td>16</td>
+      <td>The native record says no parking all week; exceptions and source errors may remain.</td>
+      <td>#bd283b</td>
+    </tr>
+    <tr>
+      <th>5</th>
+      <td>Reserved / special use</td>
+      <td>32</td>
+      <td>Accessible, bus, loading, official, residents-only or other designated use.</td>
+      <td>#7053a1</td>
+    </tr>
+  </tbody>
+</table>
+</div></div><div class="output"><table><tr><td style="background:#23816d;width:70px"></td><td>Permitted with conditions</td><td>#23816d</td></tr><tr><td style="background:#d99300;width:70px"></td><td>Scheduled / rush-hour restrictions</td><td>#d99300</td></tr><tr><td style="background:#dc6526;width:70px"></td><td>Sweeping / snow / event restrictions</td><td>#dc6526</td></tr><tr><td style="background:#85858c;width:70px"></td><td>Unknown / unresolved</td><td>#85858c</td></tr><tr><td style="background:#bd283b;width:70px"></td><td>All-week prohibition</td><td>#bd283b</td></tr><tr><td style="background:#7053a1;width:70px"></td><td>Reserved / special use</td><td>#7053a1</td></tr><tr><td style="background:#b2188b"></td><td>Multiple selected categories</td><td>#b2188b</td></tr><tr><td style="background:#202735"></td><td>Removed section (dashed)</td><td>#202735</td></tr></table></div><h2>Source-label corrections</h2><ul><li>The source <code>ERROR</code> group mixes meaningful templates and ambiguous abbreviations. Normalize a meaningful description; keep unverified abbreviations unknown.</li><li>RPP exception plaques alone are not an independent permission.</li><li>A duration conflict between sign text and its template stays unresolved. No default two-hour duration is invented.</li><li>Multiple source rules are preserved on each shared section; their schedules remain inspectable in the map popup.</li></ul><details><summary>Calculation code (executed)</summary><pre>display(pd.DataFrame(provenance[&#x27;sign_audit&#x27;][&#x27;source_error_reclassified&#x27;].items(),columns=[&#x27;Normalized category for source ERROR&#x27;,&#x27;Sign records&#x27;]))
+print(&#x27;Sourced sign-code crosswalk:&#x27;, &#x27;parking/reports/20261215-sign-classification-v1/sign_code_crosswalk.csv&#x27;)</pre></details><div class="output"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Normalized category for source ERROR</th>
+      <th>Sign records</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>time_limited</td>
+      <td>31</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>unresolved</td>
+      <td>4492</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>loading</td>
+      <td>60</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>bus_zone</td>
+      <td>147</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>accessible</td>
+      <td>623</td>
+    </tr>
+    <tr>
+      <th>5</th>
+      <td>no_parking</td>
+      <td>218</td>
+    </tr>
+    <tr>
+      <th>6</th>
+      <td>parking_instructions</td>
+      <td>126</td>
+    </tr>
+    <tr>
+      <th>7</th>
+      <td>pickup_dropoff</td>
+      <td>18</td>
+    </tr>
+    <tr>
+      <th>8</th>
+      <td>reserved</td>
+      <td>138</td>
+    </tr>
+    <tr>
+      <th>9</th>
+      <td>vehicle_specific</td>
+      <td>35</td>
+    </tr>
+    <tr>
+      <th>10</th>
+      <td>paid_parking</td>
+      <td>200</td>
+    </tr>
+    <tr>
+      <th>11</th>
+      <td>special_event</td>
+      <td>79</td>
+    </tr>
+    <tr>
+      <th>12</th>
+      <td>no_stopping</td>
+      <td>16</td>
+    </tr>
+    <tr>
+      <th>13</th>
+      <td>government</td>
+      <td>34</td>
+    </tr>
+    <tr>
+      <th>14</th>
+      <td>no_standing</td>
+      <td>18</td>
+    </tr>
+    <tr>
+      <th>15</th>
+      <td>street_sweeping</td>
+      <td>13</td>
+    </tr>
+    <tr>
+      <th>16</th>
+      <td>no_loading</td>
+      <td>8</td>
+    </tr>
+  </tbody>
+</table>
+</div></div><pre>Sourced sign-code crosswalk: parking/reports/20261215-sign-classification-v1/sign_code_crosswalk.csv
+</pre><h2>Area shading</h2><ul><li>Rate = selected mapped metres × 1,000 / 2020 residents.</li><li>Red means less length per resident; muted blue means more.</li><li>Fixed breaks allow original/what-if comparisons. Colors interpolate between the breaks and cap above the final break.</li><li>Gray means no population denominator. A real zero numerator with positive population is a zero rate.</li><li>Light aqua water is context, not a data value.</li></ul><details><summary>Calculation code (executed)</summary><pre>display(pd.DataFrame({&#x27;Lower rate break (m / 1,000)&#x27;:model[&#x27;visualization&#x27;][&#x27;rate_bins&#x27;],&#x27;Color&#x27;:model[&#x27;visualization&#x27;][&#x27;rate_colors&#x27;]}))
+print(&#x27;No denominator: #dddddd; water: #d8eef4&#x27;)</pre></details><div class="output"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Lower rate break (m / 1,000)</th>
+      <th>Color</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>0</td>
+      <td>#b2182b</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>500</td>
+      <td>#d6604d</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>1500</td>
+      <td>#f4a582</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>3000</td>
+      <td>#fddbc7</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>5000</td>
+      <td>#d1cfe2</td>
+    </tr>
+    <tr>
+      <th>5</th>
+      <td>8000</td>
+      <td>#a3a4c5</td>
+    </tr>
+    <tr>
+      <th>6</th>
+      <td>12000</td>
+      <td>#767fa7</td>
+    </tr>
+    <tr>
+      <th>7</th>
+      <td>20000</td>
+      <td>#58648e</td>
+    </tr>
+  </tbody>
+</table>
+</div></div><pre>No denominator: #dddddd; water: #d8eef4
+</pre></main></html>

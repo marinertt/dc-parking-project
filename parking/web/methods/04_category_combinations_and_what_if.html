@@ -1,0 +1,147 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Category combinations, removals and comparisons</title><style>body{font:16px/1.6 system-ui;background:#f5f1e8;color:#243343;margin:0}main{max-width:1100px;margin:auto;padding:28px}a{color:#246586}h1{line-height:1.2}pre,code{font:12px/1.5 ui-monospace,monospace}pre{white-space:pre-wrap;overflow:auto;background:#fff;padding:14px;border:1px solid #dedbd3;border-radius:5px}details{margin:18px 0}summary{cursor:pointer;font-weight:600}.output{overflow:auto;margin:16px 0}table{border-collapse:collapse;background:#fff;font-size:13px}th,td{padding:7px;text-align:left;border:1px solid #ddd;vertical-align:top}td a{overflow-wrap:anywhere}img{max-width:100%}nav{display:flex;gap:18px;flex-wrap:wrap}.notice{border-left:4px solid #b67e23;padding:12px;background:#fff6df}li{margin:5px 0}</style><main><nav><a href="index.html">All math notebooks</a><a href="../curb-rule-map.html">Return to map</a><a download href="04_category_combinations_and_what_if.ipynb">Download notebook</a></nav><h1>Category combinations, removals and comparisons</h1><ul><li>Every section has a category mask. Include it once when any selected category covers it.</li><li>The default selection is permitted + scheduled + sweeping/snow/events + unknown. No category is implicitly permanent parking.</li><li>The optional advanced exclusion removes sections with any all-week or reserved evidence, even when a selected category also covers them.</li><li>Removing a section subtracts its precomputed allocated length from every affected area. It removes a physical modeled section, not just one overlapping sign rule.</li><li>Use a set of removed IDs to prevent double subtraction. Undo and reset restore the baseline; changing geography never resets the removal set.</li><li>Category choices and advanced exclusions recalculate both totals and area shading. Map-only controls do not change totals.</li></ul><details><summary>Calculation code (executed)</summary><pre>from pathlib import Path
+import json, gzip, hashlib
+import pandas as pd
+from IPython.display import display, HTML
+root = Path.cwd()
+while not (root / &#x27;parking/src&#x27;).is_dir() and root != root.parent:
+    root = root.parent
+if not (root / &#x27;parking/src&#x27;).is_dir():
+    raise FileNotFoundError(&#x27;Run this notebook inside the dc-parking-project checkout.&#x27;)
+report = root / &#x27;parking/reports/20261216-rule-explorer&#x27;
+manifest = json.loads((report / &#x27;curb-rule-explorer-manifest.json&#x27;).read_text())
+payload_bytes = (root / &#x27;parking/web&#x27; / manifest[&#x27;payload&#x27;]).read_bytes()
+assert hashlib.sha256(payload_bytes).hexdigest() == manifest[&#x27;sha256&#x27;]
+model = json.loads(gzip.decompress(payload_bytes))
+audit = model[&#x27;metadata&#x27;]
+provenance = json.loads((report / &#x27;input-provenance.json&#x27;).read_text())
+
+pd.set_option(&#x27;display.max_colwidth&#x27;, None)
+</pre></details><details><summary>Calculation code (executed)</summary><pre>def selected_length(mask, exclude_blocked=False, removed=()):
+    removed=set(removed)
+    return sum(s[1] for s in model[&#x27;sections&#x27;] if s[0] not in removed and s[2]&amp;mask and not (exclude_blocked and s[2]&amp;48))
+combinations=[(&#x27;Permitted only&#x27;,1),(&#x27;Scheduled only&#x27;,2),(&#x27;Unknown only&#x27;,8),(&#x27;Permitted + scheduled&#x27;,3),(&#x27;Default four&#x27;,15),(&#x27;All six&#x27;,63),(&#x27;None&#x27;,0)]
+display(pd.DataFrame([{&#x27;Combination&#x27;:name,&#x27;Metres&#x27;:selected_length(mask),&#x27;Metres excluding all-week/reserved&#x27;:selected_length(mask,True)} for name,mask in combinations]))
+assert abs(selected_length(15)-audit[&#x27;default_selected_length_m&#x27;])&lt;.01
+assert selected_length(0)==0</pre></details><div class="output"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Combination</th>
+      <th>Metres</th>
+      <th>Metres excluding all-week/reserved</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>Permitted only</td>
+      <td>7.264428e+05</td>
+      <td>549019.992741</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>Scheduled only</td>
+      <td>2.010972e+05</td>
+      <td>88021.699512</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>Unknown only</td>
+      <td>5.613686e+05</td>
+      <td>302152.669207</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>Permitted + scheduled</td>
+      <td>8.853367e+05</td>
+      <td>614522.360283</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>Default four</td>
+      <td>1.646819e+06</td>
+      <td>996970.501256</td>
+    </tr>
+    <tr>
+      <th>5</th>
+      <td>All six</td>
+      <td>2.422953e+06</td>
+      <td>996970.501256</td>
+    </tr>
+    <tr>
+      <th>6</th>
+      <td>None</td>
+      <td>0.000000e+00</td>
+      <td>0.000000</td>
+    </tr>
+  </tbody>
+</table>
+</div></div><details><summary>Calculation code (executed)</summary><pre>kind=&#x27;smd&#x27;
+index=next(i for i,f in enumerate(model[&#x27;geographies&#x27;][kind]) if f[&#x27;properties&#x27;][&#x27;cluster_id&#x27;]==&#x27;smd:6D01&#x27;)
+population=model[&#x27;geographies&#x27;][kind][index][&#x27;properties&#x27;][&#x27;residents_2020&#x27;]
+def area_length(removed=()):
+    ids=set(removed)
+    return sum(m for s in model[&#x27;sections&#x27;] if s[0] not in ids and s[2]&amp;15 for i,m in s[4][kind] if i==index)
+sample=next(s for s in model[&#x27;sections&#x27;] if s[2]&amp;15 and any(i==index for i,m in s[4][kind]))
+allocated=sum(m for i,m in sample[4][kind] if i==index)
+before=area_length();after=area_length([sample[0]])
+assert abs(before-after-allocated)&lt;1e-7
+assert area_length([sample[0],sample[0]])==after
+display(pd.DataFrame([{&#x27;Scenario&#x27;:&#x27;Original&#x27;,&#x27;Metres&#x27;:before,&#x27;Residents&#x27;:population,&#x27;Metres per 1,000&#x27;:before*1000/population},{&#x27;Scenario&#x27;:&#x27;One section removed&#x27;,&#x27;Metres&#x27;:after,&#x27;Residents&#x27;:population,&#x27;Metres per 1,000&#x27;:after*1000/population}]))
+print(&#x27;Removed section&#x27;,sample[0],&#x27;total length&#x27;,sample[1],&#x27;m; length in SMD 6D01:&#x27;,allocated,&#x27;m&#x27;)</pre></details><div class="output"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Scenario</th>
+      <th>Metres</th>
+      <th>Residents</th>
+      <th>Metres per 1,000</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>Original</td>
+      <td>13148.632640</td>
+      <td>1898</td>
+      <td>6927.625205</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>One section removed</td>
+      <td>13133.001036</td>
+      <td>1898</td>
+      <td>6919.389376</td>
+    </tr>
+  </tbody>
+</table>
+</div></div><pre>Removed section 3539 total length 15.631604007198218 m; length in SMD 6D01: 15.631604007198218 m
+</pre><h2>What the comparison means</h2><ul><li>The same fixed color scale is used before and after edits. Removing length can only lower the selected length-per-resident rate.</li><li>It does not predict occupancy, prices, redistribution of parked vehicles, event conditions or travel demand.</li><li>The magenta overlap view identifies shared selected categories. The restricted-overlap view identifies selected evidence also carrying all-week/reserved rules. Click a section for the exact native rule schedules and geographic allocations.</li><li>Code ownership: <code>rule_sections.py</code> builds sections; <code>build_rule_explorer.py</code> allocates lengths; <code>rule-explorer-math.js</code> computes live combinations/removals. The Python and browser regression tests cover the same hand-checkable examples.</li></ul></main></html>

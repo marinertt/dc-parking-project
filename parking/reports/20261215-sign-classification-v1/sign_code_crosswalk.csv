@@ -1,0 +1,227 @@
+code,description,source_group,count,category,category_reason,cds_activity,local_rule_type,user_classes,conditions,role,max_stay_minutes,template_flags
+30MinParking,30 Minute Parking,ERROR,9,time_limited,sign_template,parking,time_limited,[],[],rule,30.0,[]
+Bus-PUDO,No Parking M-F School Days 7-6:30 Bus Drop Off,ERROR,45,bus_zone,sign_template,no parking,bus_zone,[],"[""bus_or_shuttle_specific"",""school days""]",rule,,[]
+NSNP -ALLEY,NO STANDING NO PARKING IN ALLEY,ERROR,16,no_standing,sign_template,,no_standing,[],"[""dc_no_standing""]",rule,,"[""local_no_standing_semantics_preserved""]"
+NV-1,No Vendor Parking,ERROR,2,vehicle_specific,sign_template,,vehicle_specific,[],"[""vehicle_or_use_specific""]",rule,,"[""vehicle_specific_conditions_require_review""]"
+P2P_RPP,P2P_RPP,ERROR,277,unresolved,sign_template,,unresolved,[],[],rule,,"[""ambiguous_template_abbreviation""]"
+PUDO,No Parking 7 AM to 5 PM Mon-Fri School Days,ERROR,21,no_parking,sign_template,no parking,no_parking,[],"[""school days""]",rule,,[]
+PUDO_NoLoading,Pick-Up / Drop-Off No Loading,PUDO,7,pickup_dropoff,sign_template,stopping,pickup_dropoff,[],"[""passenger_loading""]",rule,,[]
+PUDO_ZONE,Pick-Up / Drop-Off Zone,PUDO,60,pickup_dropoff,sign_template,stopping,pickup_dropoff,[],"[""passenger_loading""]",rule,,[]
+R-DC-12hrMotorcycleParking,Motorcycle Parking / Motorcycles Only (Indicate Hr Limit),Timed,13,vehicle_specific,sign_template,parking,vehicle_specific,[],"[""vehicle_or_use_specific""]",rule,,"[""vehicle_specific_conditions_require_review""]"
+R-DC-15_Min_Parking1,15 Minute Parking (style 1),Timed,59,time_limited,sign_template,parking,time_limited,[],[],rule,15.0,[]
+R-DC-15_Min_Parking2,15 Minute Parking (style 2),Timed,13,time_limited,sign_template,parking,time_limited,[],[],rule,15.0,[]
+R-DC-1HROLD,"1 Hour Parking, w/Times",Timed,71,time_limited,sign_template,parking,time_limited,[],[],rule,60.0,[]
+R-DC-2HROLD2,2 Hour Parking (1 time band),Timed,1578,time_limited,sign_template,parking,time_limited,[],[],rule,120.0,[]
+R-DC-3hrParkingOldStyle,3 Hour Parking w/Days and Times,Timed,115,time_limited,sign_template,parking,time_limited,[],[],rule,180.0,[]
+R-DC-CFL,Reserved Parking for DC CFL Only,Reserved,7,reserved,sign_template,parking,reserved,"[""dc_special_permit""]",[],rule,,[]
+R-DC-CharterBusLoading,Charter Bus Loading,PUDO,5,bus_zone,sign_template,stopping,bus_zone,[],"[""bus_or_shuttle_specific""]",rule,,[]
+R-DC-Diplomat,Diplomat Parking,Reserved,8,diplomatic,sign_template,parking,diplomatic,"[""dc_diplomatic_vehicle""]",[],rule,,[]
+R-DC-Diplomat_Eq_Guinea,Diplomat Parking Equatorial Guinea,Reserved,4,diplomatic,sign_template,parking,diplomatic,"[""dc_diplomatic_vehicle""]",[],rule,,[]
+R-DC-Diplomat_Kazakhstan,Diplomat Parking Kazakhstan,Reserved,1,diplomatic,sign_template,parking,diplomatic,"[""dc_diplomatic_vehicle""]",[],rule,,[]
+R-DC-DoNotBlockVehicleAccess,Do Not Block: Vehicle Access Needed At All Times,NS,2,parking_instructions,sign_template,,parking_instructions,[],[],instruction,,"[""instruction_does_not_establish_permission""]"
+R-DC-EmergencyNoParking,Emergency No Parking - Except by Special Placard,Emergency,83,emergency_restriction,sign_template,no parking,emergency_restriction,[],"[""special_placard_exception""]",rule,,"[""exception_details_require_review""]"
+R-DC-FireLaneNoParking,Fire Lane No Parking Towing Enforced,NP,182,no_parking,sign_template,no parking,no_parking,[],[],rule,,[]
+R-DC-NSNP_EXCEPTION,No Standing or Parking w/Green Exception,NS,1,no_standing,sign_template,,no_standing,[],"[""dc_no_standing""]",rule,,"[""local_no_standing_semantics_preserved"",""exception_details_require_review""]"
+R-DC-NoParkingExceptCarshare,No Parking Except Carshare Vehicles,Reserved,22,vehicle_specific,sign_template,,vehicle_specific,[],"[""vehicle_or_use_specific""]",rule,,"[""vehicle_specific_conditions_require_review"",""exception_details_require_review""]"
+R-DC-NoParkingExceptCarshareMulti,"No Parking Except Carshare Vehicles, Multi-panel, Zipcar",Reserved,22,vehicle_specific,sign_template,,vehicle_specific,[],"[""vehicle_or_use_specific""]",rule,,"[""vehicle_specific_conditions_require_review"",""exception_details_require_review""]"
+R-DC-NoParkingExceptFarmVehicles,No Parking Except Farm Vehicles,Reserved,5,vehicle_specific,sign_template,,vehicle_specific,[],"[""vehicle_or_use_specific""]",rule,,"[""vehicle_specific_conditions_require_review"",""exception_details_require_review""]"
+R-DC-NoParkingOrStanding,No Parking or Standing w/Arrow,NS,340,no_standing,sign_template,,no_standing,[],"[""dc_no_standing""]",rule,,"[""local_no_standing_semantics_preserved""]"
+R-DC-NoParkingStandingEntrance,No Parking or Standing Entrance,NS,132,no_standing,sign_template,,no_standing,[],"[""dc_no_standing""]",rule,,"[""local_no_standing_semantics_preserved""]"
+R-DC-NoParkingSymbolWithTowAway,Tow Away No Parking Symbol with Arrow,NP,161,no_parking,sign_template,no parking,no_parking,[],[],rule,,[]
+R-DC-NoStandingExceptMetroRiders,No Standing Except Metro Riders Pick Up and Discharging,PUDO,1,no_standing,sign_template,,no_standing,[],"[""dc_no_standing""]",rule,,"[""local_no_standing_semantics_preserved"",""exception_details_require_review""]"
+R-DC-No_Park_Stadium_Event,No Parking Stadium Event,NP,88,special_event,sign_template,no parking,special_event,[],"[""game days""]",rule,,[]
+R-DC-ROP_Exception_Plaque,Resident Parking Only Exception,ROP,35,residents_only,sign_template,,residents_only,"[""dc_resident_permit""]",[],modifier,,"[""modifier_requires_parent_sign""]"
+R-DC-RPP_Exception_Plaque,Resident Parking Permitted Exception,RPP,54,residential_permit,sign_template,,residential_permit,[],"[""resident_permit_duration_exception""]",modifier,,"[""modifier_requires_parent_sign""]"
+R-DC-Reserved-RPP,Reserved Parking Special Permit (RPP),ERROR,5,reserved,sign_template,parking,reserved,"[""dc_special_permit""]",[],rule,,[]
+R-DC-Reserved_DCGov,Reserved Parking for DC Gov Vehicles,Reserved,5,government,sign_template,parking,government,"[""dc_official_vehicle""]",[],rule,,[]
+R-DC-School_Parking_Zone_15_Min,School Parking Zone 15 min,Timed,32,time_limited,sign_template,parking,time_limited,[],"[""school days""]",rule,15.0,[]
+R-DC-StreetcarZoneParkWithinLine,Streetcar Zone Park Within Line,ERROR,2,parking_instructions,sign_template,,parking_instructions,[],[],instruction,,"[""instruction_does_not_establish_permission""]"
+R-DC-Taxi_2,No Parking Taxicab Stand (style 2),NP,13,pickup_dropoff,sign_template,stopping,pickup_dropoff,[],"[""passenger_loading""]",rule,,[]
+R-DC1 PUDO,DROP OFF,PUDO,18,pickup_dropoff,sign_template,stopping,pickup_dropoff,[],"[""passenger_loading""]",rule,,[]
+R-NS-005,SNOW EMERGENCY ROUTE NO PARKING DURING EMERGENCY,Snow,2897,snow_emergency,sign_template,no parking,snow_emergency,[],"[""snow emergency""]",rule,,[]
+R-NS-011,TOW AWAY NO STANDING OR PARKING ANYTIME WITH ARROW,NS,11291,no_standing,sign_template,,no_standing,[],"[""dc_no_standing""]",rule,,"[""local_no_standing_semantics_preserved""]"
+R-NS-013,NO STOPPING W/TIMES - DAYS,NS,42,no_stopping,sign_template,no stopping,no_stopping,[],[],rule,,[]
+R-NS-017,NO STOPPING OR STANDING,NS,377,no_stopping,sign_template,no stopping,no_stopping,[],[],rule,,[]
+R-NS-022,STREET SWEEPING NO PARKING DAY AND TIME  w/Graphic,Sweeping,9409,street_sweeping,sign_template,no parking,street_sweeping,[],"[""street sweeping""]",rule,,[]
+R-NS-053,NO PARKING TIME DIPLOMAT CARS ONLY DAYS AND ARROW,Reserved,2,diplomatic,sign_template,parking,diplomatic,"[""dc_diplomatic_vehicle""]",[],rule,,[]
+R-NS-057,TAXI STAND,PUDO,35,pickup_dropoff,sign_template,stopping,pickup_dropoff,[],"[""passenger_loading""]",rule,,[]
+R-NS-058,Tow Away No Parking Except Disabled/Handicapped,Reserved,5,accessible,sign_template,parking,accessible,"[""disabled_parking_permit""]",[],rule,,"[""exception_details_require_review""]"
+R-NS-080,SPECIAL PERMIT HOLDERS ONLY,Reserved,17,reserved,sign_template,parking,reserved,"[""dc_special_permit""]",[],rule,,[]
+R-NS-121,NO STOPPING ANYTIME TOW AWAY,NS,43,no_stopping,sign_template,no stopping,no_stopping,[],[],rule,,[]
+R-NS-122,NO STOPPING TIMES AND DAYS,NS,17,no_stopping,sign_template,no stopping,no_stopping,[],[],rule,,[]
+R-NS-141,SHUTTLE BUS STOP W/ARROW,PUDO,2,bus_zone,sign_template,stopping,bus_zone,[],"[""bus_or_shuttle_specific""]",rule,,[]
+R-NS-151,Permit Parking Only,Reserved,9,reserved,sign_template,parking,reserved,"[""dc_special_permit""]",[],rule,,[]
+R-NS-180,VALET STAGING ZONE TIME AND DAYS,PUDO,25,pickup_dropoff,sign_template,stopping,pickup_dropoff,[],"[""passenger_loading""]",rule,,[]
+R-NS-185,NO PARKING ANYTIME EXCEPT (DAY),NP,117,no_parking,sign_template,no parking,no_parking,[],[],rule,,"[""exception_details_require_review""]"
+R-NS-210,NO PARKING ANY TIME / NO STOPPING W/ TIMES AND DAY,NP,4,mixed_rules,sign_template,,mixed_rules,[],[],rule,,"[""compound_sign_requires_policy_split""]"
+R-NS-214,SCHOOL LOADING ZONE NO PARKING,PUDO,1,loading,sign_template,loading,loading,[],"[""school days""]",rule,,[]
+R-NS-8HrParking,8 Hour Parking,ERROR,6,time_limited,sign_template,parking,time_limited,[],[],rule,480.0,[]
+R-NS-PRSParkingPermitted,Reserved for PRS Permits at All Times,Reserved,2,reserved,sign_template,parking,reserved,"[""dc_special_permit""]",[],rule,,[]
+R-NS_ROP,Resident Only Parking w/ Zone (Red ROP),ROP,1813,residents_only,sign_template,parking,residents_only,"[""dc_resident_permit""]",[],rule,,[]
+R7-1,No Parking Any Time,NP,486,no_parking,sign_template,no parking,no_parking,[],[],rule,,[]
+R7-108,Limited Time Parking,Timed,5,time_limited,sign_template,parking,time_limited,[],[],rule,,[]
+R7-20(a)-P-DC,Pay to park simple,Paid,3757,paid_parking,sign_template,parking,paid_parking,[],[],rule,,[]
+R7-200,No Parking / Restricted Parking (combined sign),NP,3,mixed_rules,sign_template,,mixed_rules,[],[],rule,,"[""compound_sign_requires_policy_split""]"
+R7-200(3a)-P-DC,No Standing No/Or Parking,NS,6603,no_standing,sign_template,,no_standing,[],"[""dc_no_standing""]",rule,,"[""local_no_standing_semantics_preserved""]"
+R7-2a,No Parking 8-30AM to 5-30PM(Symbol),NP,59,no_parking,sign_template,no parking,no_parking,[],[],rule,,[]
+R7-3,No Parking Except Sundays and Holidays,NP,1,no_parking,sign_template,no parking,no_parking,[],[],rule,,"[""exception_details_require_review""]"
+R7-6,Commercial Loading Zone Permit or Pay To Load,LZ,1066,loading,sign_template,loading,loading,"[""dc_commercial_vehicle""]","[""permit_or_payment""]",rule,,[]
+R7-6-30min,30 Minute commercial loading zone,ERROR,46,loading,sign_template,loading,loading,"[""dc_commercial_vehicle""]",[],rule,30.0,[]
+R7-7,No Parking Bus Stop,NP,1,bus_zone,sign_template,no parking,bus_zone,[],"[""bus_or_shuttle_specific""]",rule,,[]
+R7-8,Reserved Parking w/Disabled Symbol,ERROR,447,accessible,sign_template,parking,accessible,"[""disabled_parking_permit""]",[],rule,,[]
+R7-9a,No Parking. Bike Lane (Symbol),NP,3,bike_lane,sign_template,no parking,bike_lane,[],[],rule,,[]
+R8-1,No Parking on Pavement,NP,2,no_parking,sign_template,no parking,no_parking,[],[],rule,,[]
+R8-3,International P (No Parking),NP,10262,no_parking,sign_template,no parking,no_parking,[],[],rule,,[]
+R8-3a,No Parking (Symbol),NP,44,no_parking,sign_template,no parking,no_parking,[],[],rule,,[]
+RPP-R7-20(a)-P-DC,Resident Parking Permitted - Zone Permit Holders Excepted,RPP,25846,residential_permit,sign_template,parking,residential_permit,[],"[""resident_permit_duration_exception""]",rule,,[]
+Tour Bus Loading Zone,Tour Bus Loading Zone,ERROR,9,bus_zone,sign_template,stopping,bus_zone,[],"[""bus_or_shuttle_specific""]",rule,,[]
+Tour-Bus-Metro-Zone,Tour Bus Metro Zone,ERROR,18,bus_zone,sign_template,,bus_zone,[],"[""bus_or_shuttle_specific""]",rule,,"[""bus_use_details_required""]"
+VAGOV-NP,US Dept of Veterans - No Parking,ERROR,3,no_parking,sign_template,no parking,no_parking,[],[],rule,,[]
+d-ns-039,WASHINGTON HOSPITAL CENTER,ERROR,4,unresolved,sign_template,,unresolved,[],[],rule,,"[""unmapped_template""]"
+n-dc-noparkingpedicab,No Parking Pedicab Stand,ERROR,13,no_parking,sign_template,no parking,no_parking,[],[],rule,,[]
+o-ns-024,LIMOUSINE DROP-OFF - PICK UP,PUDO,2,pickup_dropoff,sign_template,stopping,pickup_dropoff,[],"[""passenger_loading""]",rule,,[]
+parking-10mins-ParkMobile,Parking (10 Mins) Parkmobile,ERROR,48,paid_parking,sign_template,parking,paid_parking,[],[],rule,10.0,[]
+ptp-10mins,Pay to Park (10 mins),ERROR,2,paid_parking,sign_template,parking,paid_parking,[],[],rule,10.0,[]
+ptp-motorcycle,Pay To Park (Motorcycle and Moped Only),ERROR,28,vehicle_specific,sign_template,,vehicle_specific,[],"[""vehicle_or_use_specific""]",rule,,"[""vehicle_specific_conditions_require_review""]"
+r-MobileRoadwayVending,No Standing or Parking Mobile Roadway Vending (MRV),Reserved,9,vehicle_specific,sign_template,,vehicle_specific,[],"[""vehicle_or_use_specific""]",rule,,"[""vehicle_specific_conditions_require_review""]"
+r-MobileRoadwayVending-Black,No Standing or Parking Mobile Roadway Vending (MRV - Black Stripe),Reserved,2,vehicle_specific,sign_template,,vehicle_specific,[],"[""vehicle_or_use_specific""]",rule,,"[""vehicle_specific_conditions_require_review""]"
+r-MobileRoadwayVending-Green,No Standing or Parking Mobile Roadway Vending (MRV - Green Stripe),Reserved,26,vehicle_specific,sign_template,,vehicle_specific,[],"[""vehicle_or_use_specific""]",rule,,"[""vehicle_specific_conditions_require_review""]"
+r-NSNPFEMSandEmerVehGreen,No Standing or Parking FEMS and Emergency Vehicles Only,ERROR,5,government,sign_template,parking,government,"[""dc_official_vehicle""]",[],rule,,[]
+r-dc-15_min_parking1,15 Minute Parking (style 1),Timed,99,time_limited,sign_template,parking,time_limited,[],[],rule,15.0,[]
+r-dc-15_min_parking2,15 Minute Parking (style 2),Timed,108,time_limited,sign_template,parking,time_limited,[],[],rule,15.0,[]
+r-dc-15minLimit-MonFri,15 MINUTE TIME LIMITED ZONE,ERROR,6,time_limited,sign_template,parking,time_limited,[],[],rule,15.0,[]
+r-dc-15minLimit-MonFri-SchoolDays,15 MINUTE TIME LIMITED ZONE SCHOOLDAYS,ERROR,10,time_limited,sign_template,parking,time_limited,[],"[""school days""]",rule,15.0,[]
+r-dc-4HourParking,4 Hour Parking,Timed,246,time_limited,sign_template,parking,time_limited,[],[],rule,240.0,[]
+r-dc-AngleParkingSunday,Angle Parking Sunday Only w/ Times,ERROR,14,parking_instructions,sign_template,,parking_instructions,[],[],instruction,,"[""instruction_does_not_establish_permission""]"
+r-dc-BicyclesParkInRack,Bicycles Parking In Rack,ERROR,3,vehicle_specific,sign_template,parking,vehicle_specific,[],"[""vehicle_or_use_specific""]",rule,,"[""vehicle_specific_conditions_require_review""]"
+r-dc-BusLoadingandUnloading,Bus Loading and Unloading,ERROR,26,bus_zone,sign_template,stopping,bus_zone,[],"[""bus_or_shuttle_specific""]",rule,,[]
+r-dc-CirculatorBusZone,No Standing or Parking Circulator Bus Zone,ERROR,5,bus_zone,sign_template,,bus_zone,[],"[""bus_or_shuttle_specific""]",rule,,"[""bus_use_details_required""]"
+r-dc-DeliveryTruckUnloading,Delivery Truck Unloading,LZ,2,loading,sign_template,unloading,loading,[],[],rule,,[]
+r-dc-DialysisPatientsPUDO,Dialysis Patients Pickup and Dropoff Only,PUDO,4,pickup_dropoff,sign_template,stopping,pickup_dropoff,[],"[""passenger_loading""]",rule,,[]
+r-dc-DropOffPickUp,Drop-off Pick-up w/Days and Times,ERROR,8,pickup_dropoff,sign_template,stopping,pickup_dropoff,[],"[""passenger_loading""]",rule,,[]
+r-dc-MBWParkingOnly,MBW Parking Only,ERROR,3,unresolved,sign_template,,unresolved,[],[],rule,,"[""ambiguous_template_abbreviation""]"
+r-dc-MetroAccess,WMATA Metro Access Parking,ERROR,3,bus_zone,sign_template,,bus_zone,[],"[""bus_or_shuttle_specific""]",rule,,"[""bus_use_details_required""]"
+r-dc-NoCommercialVehicleStanding,No Commercial Vehicle Standing or Parking - This Includes,NS,25,no_standing,sign_template,,no_standing,[],"[""dc_no_standing""]",rule,,"[""local_no_standing_semantics_preserved""]"
+r-dc-NoParkingAmbulance,No Parking Ambulance & Short Term Patient,PUDO,4,pickup_dropoff,sign_template,stopping,pickup_dropoff,[],"[""passenger_loading""]",rule,,[]
+r-dc-NoParkingBusStand,No Parking Bus Stand,NP,32,bus_zone,sign_template,no parking,bus_zone,[],"[""bus_or_shuttle_specific""]",rule,,[]
+r-dc-NoParkingExceptChurchBus,No Parking Except Church Bus,ERROR,3,bus_zone,sign_template,no parking,bus_zone,[],"[""bus_or_shuttle_specific""]",rule,,"[""exception_details_require_review""]"
+r-dc-NoParkingGameDay,Emergency No Parking on Game Day,ERROR,32,special_event,sign_template,no parking,special_event,[],"[""game days""]",rule,,[]
+r-dc-NoParkingMPDVehiclesOnly,No Parking Except MPD Vehicles (w/Group),ERROR,29,government,sign_template,parking,government,"[""dc_official_vehicle""]",[],rule,,"[""exception_details_require_review""]"
+r-dc-NoParkingNightRestriction,No Parking w/Night Restriction,ERROR,21,no_parking,sign_template,no parking,no_parking,[],[],rule,,[]
+r-dc-NoParkingSaturdays,No Parking Saturdays (Farmers Market),ERROR,5,no_parking,sign_template,no parking,no_parking,[],[],rule,,[]
+r-dc-NoParkingSchoolDaysException,No Parking School Days w/Am/Pm Exception in Green,NP,446,no_parking,sign_template,no parking,no_parking,[],"[""school days""]",rule,,"[""exception_details_require_review""]"
+r-dc-NoParkingStadiumEvents,No Parking During Stadium Events (plaque),ERROR,13,special_event,sign_template,no parking,special_event,[],"[""game days""]",rule,,[]
+r-dc-NoStandingBusUnloading,No Standing Bus Loading and Unloading Zone,ERROR,12,bus_zone,sign_template,stopping,bus_zone,[],"[""bus_or_shuttle_specific""]",rule,,[]
+r-dc-NoStoppingOrStandingNPSBusService,No Stopping or Standing NPS-Authorized Bus Service Only,ERROR,2,bus_zone,sign_template,stopping,bus_zone,[],"[""bus_or_shuttle_specific""]",rule,,[]
+r-dc-Parking45DegreeAngle,Parking 45 Degree Angle Only,ERROR,2,unresolved,sign_template,,unresolved,[],[],rule,,"[""unmapped_template""]"
+r-dc-PayParking3HrLimit,Pay Parking 3 Hour Limit,ERROR,150,paid_parking,sign_template,parking,paid_parking,[],[],rule,180.0,[]
+r-dc-PluginVehiclesOnly,Plug-in Vehicles Only,ERROR,2,vehicle_specific,sign_template,,vehicle_specific,[],"[""vehicle_or_use_specific""]",rule,,"[""vehicle_specific_conditions_require_review""]"
+r-dc-ReservedDisabledHour,PM ADA ,ERROR,91,unresolved,sign_template,,unresolved,[],[],rule,,"[""ambiguous_template_abbreviation""]"
+r-dc-ReservedParkingAgency,Reserved Parking (add agency or group to sign text),ERROR,111,reserved,sign_template,parking,reserved,"[""dc_special_permit""]",[],rule,,[]
+r-dc-SchoolBusLoadingZone,School Bus Loading Zone No Parking,PUDO,10,bus_zone,sign_template,no parking,bus_zone,[],"[""bus_or_shuttle_specific"",""school days""]",rule,,[]
+r-dc-StreetCleaningOld,No Parking Street Cleaning w/Days/Times (Old Style),ERROR,13,street_sweeping,sign_template,no parking,street_sweeping,[],"[""street sweeping""]",rule,,[]
+r-dc-TourBusParking,Tour Bus Parking Hourlimit w/ Arrow,Reserved,11,bus_zone,sign_template,,bus_zone,[],"[""bus_or_shuttle_specific""]",rule,,"[""bus_use_details_required""]"
+r-dc-WharfNSNP,No Stopping No Parking (The Wharf Variant),ERROR,16,no_stopping,sign_template,no stopping,no_stopping,[],[],rule,,[]
+r-dc-WharfTAZ,Tow Away Zone (The Wharf Variant),ERROR,6,unresolved,sign_template,,unresolved,[],[],rule,,"[""unmapped_template""]"
+r-dc-commercial_vehicles_loading,Commercial Vehicles Loading Prohibited,LZ,13,no_loading,sign_template,no loading,no_loading,"[""dc_commercial_vehicle""]",[],rule,,[]
+r-dc-diplomat,Diplomat Parking,Reserved,16,diplomatic,sign_template,parking,diplomatic,"[""dc_diplomatic_vehicle""]",[],rule,,[]
+r-dc-diplomat_eq_guinea,Diplomat Parking Equatorial Guinea,Reserved,2,diplomatic,sign_template,parking,diplomatic,"[""dc_diplomatic_vehicle""]",[],rule,,[]
+r-dc-dropoffpickupshuttle,Drop off Pick up Shuttle Bus Only,ERROR,22,bus_zone,sign_template,stopping,bus_zone,[],"[""bus_or_shuttle_specific""]",rule,,[]
+r-dc-embassy,Embassy Parking,Reserved,306,diplomatic,sign_template,parking,diplomatic,"[""dc_diplomatic_vehicle""]",[],rule,,[]
+r-dc-embassy _diplomat_mexico,Diplomat Parking Mexico,Reserved,4,diplomatic,sign_template,parking,diplomatic,"[""dc_diplomatic_vehicle""]",[],rule,,[]
+r-dc-hotel,Hotel Loading Zone,PUDO,106,pickup_dropoff,sign_template,stopping,pickup_dropoff,[],"[""passenger_loading""]",rule,,[]
+r-dc-metrobus-symbols,No Parking Metro Bus Symbols and Arrow,NP,2042,bus_zone,sign_template,no parking,bus_zone,[],"[""bus_or_shuttle_specific""]",rule,,[]
+r-dc-no_park_stadium_event,No Parking Stadium Event,NP,314,special_event,sign_template,no parking,special_event,[],"[""game days""]",rule,,[]
+r-dc-np,No Parking Anytime or w/Days Times,NP,484,no_parking,sign_template,no parking,no_parking,[],[],rule,,[]
+r-dc-np-MonFri-15minDropOff,NO PARKING MONDAY-FRIDAY SCHOOL DAYS 15 MIN DROPOFF,ERROR,10,pickup_dropoff,sign_template,stopping,pickup_dropoff,[],"[""passenger_loading"",""school days""]",rule,15.0,[]
+r-dc-np-MonFri-7-430-DriverInVhcle,NO PARKING MONDAY-FRIDAY SCHOOL DAYS 7-:4:30 DRIVER IN VEHICLE,ERROR,2,no_parking,sign_template,no parking,no_parking,[],"[""school days""]",rule,,[]
+r-dc-np-MonFri-7-630-DriverInVhcle,NO PARKING MONDAY-FRIDAY SCHOOL DAYS 7-:6:30 DRIVER IN VEHICLE,ERROR,23,no_parking,sign_template,no parking,no_parking,[],"[""school days""]",rule,,[]
+r-dc-np-SchoolDays,NO PARKING MONDAY-FRIDAY SCHOOL DAYS,ERROR,34,no_parking,sign_template,no parking,no_parking,[],"[""school days""]",rule,,[]
+r-dc-npstadium,No Parking During Stadium Event Days,NP,68,special_event,sign_template,no parking,special_event,[],"[""game days""]",rule,,[]
+r-dc-nsnp_exception,No Standing or Parking w/Green Exception,NS,50,no_standing,sign_template,,no_standing,[],"[""dc_no_standing""]",rule,,"[""local_no_standing_semantics_preserved"",""exception_details_require_review""]"
+r-dc-nsplaque,No Standing Anytime Plaque,ERROR,2,no_standing,sign_template,,no_standing,[],"[""dc_no_standing""]",rule,,"[""local_no_standing_semantics_preserved""]"
+r-dc-pmpbp-12_18,PM WTP 12x18,ERROR,4049,unresolved,sign_template,,unresolved,[],[],rule,,"[""ambiguous_template_abbreviation""]"
+r-dc-pmpbp-kisok,PM WTP Across Street,ERROR,58,unresolved,sign_template,,unresolved,[],[],rule,,"[""ambiguous_template_abbreviation""]"
+r-dc-reserved,Reserved Parking Special Permit w/ Disabled Symbol,Reserved,2595,accessible,sign_template,parking,accessible,"[""disabled_parking_permit""]",[],rule,,[]
+r-dc-reserved_dcgov,Reserved Parking for DC Gov Vehicles,Reserved,10,government,sign_template,parking,government,"[""dc_official_vehicle""]",[],rule,,[]
+r-dc-rop_exception_plaque,Resident Parking Only Exception,ROP,97,residents_only,sign_template,,residents_only,"[""dc_resident_permit""]",[],modifier,,"[""modifier_requires_parent_sign""]"
+r-dc-rpp_exception_plaque,Resident Parking Permitted Exception,RPP,70,residential_permit,sign_template,,residential_permit,[],"[""resident_permit_duration_exception""]",modifier,,"[""modifier_requires_parent_sign""]"
+r-dc-school_loading_zones3,School Loading Zone (style 3),PUDO,3,loading,sign_template,loading,loading,[],"[""school days""]",rule,,[]
+r-dc-school_parking_zone_15_min,School Parking Zone 15 min,Timed,80,time_limited,sign_template,parking,time_limited,[],"[""school days""]",rule,15.0,[]
+r-dc-stadium-ptp,ESA Event Only Pay to Park,ERROR,32,special_event,sign_template,parking,special_event,[],"[""special events""]",rule,,[]
+r-dc-taxi_2,No Parking Taxicab Stand (style 2),NP,32,pickup_dropoff,sign_template,stopping,pickup_dropoff,[],"[""passenger_loading""]",rule,,[]
+r-dc-taxi_3,No Parking Taxi Stand During Nationals Park Events,ERROR,2,special_event,sign_template,no parking,special_event,[],"[""game days""]",rule,,[]
+r-np-school-1timeband,No Parking School Days 1 Timeband,ERROR,39,no_parking,sign_template,no parking,no_parking,[],"[""school days""]",rule,,[]
+r-np-school-2timeband,No Parking School Days 2 Timeband,ERROR,57,no_parking,sign_template,no parking,no_parking,[],"[""school days""]",rule,,[]
+r-ns-005,SNOW EMERGENCY ROUTE NO PARKING DURING EMERGENCY,Snow,552,snow_emergency,sign_template,no parking,snow_emergency,[],"[""snow emergency""]",rule,,[]
+r-ns-011,TOW AWAY NO STANDING OR PARKING ANYTIME WITH ARROW,NS,13034,no_standing,sign_template,,no_standing,[],"[""dc_no_standing""]",rule,,"[""local_no_standing_semantics_preserved""]"
+r-ns-013,NO STOPPING W/TIMES - DAYS,NS,42,no_stopping,sign_template,no stopping,no_stopping,[],[],rule,,[]
+r-ns-017,NO STOPPING OR STANDING,NS,128,no_stopping,sign_template,no stopping,no_stopping,[],[],rule,,[]
+r-ns-022,STREET SWEEPING NO PARKING DAY AND TIME  w/Graphic,Sweeping,2780,street_sweeping,sign_template,no parking,street_sweeping,[],"[""street sweeping""]",rule,,[]
+r-ns-046,HC,ERROR,1,unresolved,sign_template,,unresolved,[],[],rule,,"[""ambiguous_template_abbreviation""]"
+r-ns-053,NO PARKING TIME DIPLOMAT CARS ONLY DAYS AND ARROW,Reserved,28,diplomatic,sign_template,parking,diplomatic,"[""dc_diplomatic_vehicle""]",[],rule,,[]
+r-ns-057,TAXI STAND,PUDO,27,pickup_dropoff,sign_template,stopping,pickup_dropoff,[],"[""passenger_loading""]",rule,,[]
+r-ns-058,Tow Away No Parking Except Disabled/Handicapped,Reserved,66,accessible,sign_template,parking,accessible,"[""disabled_parking_permit""]",[],rule,,"[""exception_details_require_review""]"
+r-ns-064a,SPZ PERMIT ONLY SCHOOL DAYS TIME,ERROR,22,reserved,sign_template,parking,reserved,"[""dc_special_permit""]","[""school days""]",rule,,[]
+r-ns-075,VENDOR STAND W/ TIMES - DAYS,Reserved,31,vehicle_specific,sign_template,,vehicle_specific,[],"[""vehicle_or_use_specific""]",rule,,"[""vehicle_specific_conditions_require_review""]"
+r-ns-080,SPECIAL PERMIT HOLDERS ONLY,Reserved,50,reserved,sign_template,parking,reserved,"[""dc_special_permit""]",[],rule,,[]
+r-ns-105,Ex No Parking,NP,15,no_parking,sign_template,no parking,no_parking,[],[],rule,,[]
+r-ns-121,NO STOPPING ANYTIME TOW AWAY,NS,23,no_stopping,sign_template,no stopping,no_stopping,[],[],rule,,[]
+r-ns-122,NO STOPPING TIMES AND DAYS,NS,17,no_stopping,sign_template,no stopping,no_stopping,[],[],rule,,[]
+r-ns-131,COUNCIL PARKING ONLY,Reserved,7,government,sign_template,parking,government,"[""dc_official_vehicle""]",[],rule,,[]
+r-ns-141,SHUTTLE BUS STOP W/ARROW,PUDO,24,bus_zone,sign_template,stopping,bus_zone,[],"[""bus_or_shuttle_specific""]",rule,,[]
+r-ns-151,Permit Parking Only,Reserved,106,reserved,sign_template,parking,reserved,"[""dc_special_permit""]",[],rule,,[]
+r-ns-180,VALET STAGING ZONE TIME AND DAYS,PUDO,91,pickup_dropoff,sign_template,stopping,pickup_dropoff,[],"[""passenger_loading""]",rule,,[]
+r-ns-185,NO PARKING ANYTIME EXCEPT (DAY),NP,244,no_parking,sign_template,no parking,no_parking,[],[],rule,,"[""exception_details_require_review""]"
+r-ns-203,"No Parking TOW-AWAY ZONE, w/Graphic",NP,33,no_parking,sign_template,no parking,no_parking,[],[],rule,,[]
+r-ns-210,NO PARKING ANY TIME / NO STOPPING W/ TIMES AND DAY,NP,26,mixed_rules,sign_template,,mixed_rules,[],[],rule,,"[""compound_sign_requires_policy_split""]"
+r-ns-214,SCHOOL LOADING ZONE NO PARKING,PUDO,5,loading,sign_template,loading,loading,[],"[""school days""]",rule,,[]
+r-ns-221,NO PARKING FIRE STATION,NP,14,no_parking,sign_template,no parking,no_parking,[],[],rule,,[]
+r-ns-222,NO PARKING STOPPING STANDING ANYTIME,NS,16,no_standing,sign_template,,no_standing,[],"[""dc_no_standing""]",rule,,"[""local_no_standing_semantics_preserved""]"
+r-ns-223,TOW AWAY NO PARKING EITHER SIDE OF ROADWAY,NP,18,no_parking,sign_template,no parking,no_parking,[],[],rule,,[]
+r-ns-231,NO PARKING EXCEPT OFFICIAL GOVERNMENT VEHICLES W/T,Reserved,101,government,sign_template,parking,government,"[""dc_official_vehicle""]",[],rule,,"[""exception_details_require_review""]"
+r-ns-235,"NO PARKING LIMOUSINE STAND W/ TIMES, DAYS, AND ARR",PUDO,9,pickup_dropoff,sign_template,stopping,pickup_dropoff,[],"[""passenger_loading""]",rule,,[]
+r-ns-245,NO PARKING BETWEEN SIGNS,NP,19,no_parking,sign_template,no parking,no_parking,[],[],rule,,[]
+r-ns-247,NO STANDING OR PARKING TIMES AND ARROWS / NO PARKING,NS,743,no_standing,sign_template,,no_standing,[],"[""dc_no_standing""]",rule,,"[""local_no_standing_semantics_preserved""]"
+r-ns-263,"NO STOPPING W/TIMES DAYS - ARROWS, 1 HOUR PARKING",NS,116,mixed_rules,sign_template,,mixed_rules,[],[],rule,60.0,"[""compound_sign_requires_policy_split""]"
+r-ns-264,"NO STOPPING W/TIMES - DAYS, NO PARKING ANYTIME, NO",NP,13,mixed_rules,sign_template,,mixed_rules,[],[],rule,,"[""compound_sign_requires_policy_split""]"
+r-ns-284,NO STOPPING TIME AND DAYS / NO PARKING ALL OTHER T,NP,3,mixed_rules,sign_template,,mixed_rules,[],[],rule,,"[""compound_sign_requires_policy_split""]"
+r-ns-286,SAA AUTHORIZED PERMIT PARKING ONLY,Reserved,157,government,sign_template,parking,government,"[""dc_official_vehicle""]",[],rule,,[]
+r-ns-292,COMMERCIAL VEHICLES LOADING PROHIBITED W/TIMES - D,ERROR,8,no_loading,sign_template,no loading,no_loading,"[""dc_commercial_vehicle""]",[],rule,,[]
+r-ns-301,NO STANDING OR PARKING ANYTIME / LIMITED TIME PARK,NP,5,mixed_rules,sign_template,,mixed_rules,[],[],rule,,"[""compound_sign_requires_policy_split""]"
+r-ns-308,NO PARKING ON EITHER SIDE OF ROADWAY,NP,29,no_parking,sign_template,no parking,no_parking,[],[],rule,,[]
+r-ns-317,NO PARKING TAXI CAB STANDS 2 VEHICLES AT A TIME W/,NP,11,pickup_dropoff,sign_template,stopping,pickup_dropoff,[],"[""passenger_loading""]",rule,,[]
+r-ns-327,NO PARKING DURING RFK STADIUM EVENTS,NP,12,special_event,sign_template,no parking,special_event,[],"[""game days""]",rule,,[]
+r-ns-356,NO STANDING OR PARKING METRO BUS ZONE (Red),NS,1503,bus_zone,sign_template,,bus_zone,[],"[""bus_or_shuttle_specific""]",rule,,"[""bus_use_details_required""]"
+r-ns-356g,NO STANDING OR PARKING METRO BUS ZONE (Green),NS,2,bus_zone,sign_template,,bus_zone,[],"[""bus_or_shuttle_specific""]",rule,,"[""bus_use_details_required""]"
+r-ns-358,NO STANDING OR PARKING EXCEPT ZONE (insert number) SPECIAL PERMI,Reserved,1,no_standing,sign_template,,no_standing,[],"[""dc_no_standing""]",rule,,"[""local_no_standing_semantics_preserved"",""exception_details_require_review""]"
+r-ns-366,TOW AWAY SATELLITE TRUCK PARKING ALLOWED DURING NA,LZ,5,unresolved,sign_template,,unresolved,[],[],rule,,"[""unmapped_template""]"
+r-ns-369,NO PARKING EXCEPT WMATA EMERGENCY VEHICLES,Reserved,10,no_parking,sign_template,no parking,no_parking,[],[],rule,,"[""exception_details_require_review""]"
+r-ns-373,NO PARKING DIPLOMATIC CARS ONLY,Reserved,47,diplomatic,sign_template,parking,diplomatic,"[""dc_diplomatic_vehicle""]",[],rule,,[]
+r-ns-374,GOVERNMENT VEHICLE PARKING ONLY,Reserved,6,government,sign_template,parking,government,"[""dc_official_vehicle""]",[],rule,,[]
+r-ns-375,NO PARKING EXCEPT POLICE DEPARTMENT VEHICLES,Reserved,56,government,sign_template,parking,government,"[""dc_official_vehicle""]",[],rule,,"[""exception_details_require_review""]"
+r-ns-377,NO PARKING EXCEPT TOUR BUSES,Reserved,13,bus_zone,sign_template,no parking,bus_zone,[],"[""bus_or_shuttle_specific""]",rule,,"[""exception_details_require_review""]"
+r-ns-379,OFFICIAL PARKING AREA SAA AUTHORIZED PERMITS ONLY,Reserved,4,government,sign_template,parking,government,"[""dc_official_vehicle""]",[],rule,,[]
+r-ns-PullOutAngleParking,Back-in Pull Out Angle Parking w/Arrow,ERROR,93,parking_instructions,sign_template,,parking_instructions,[],[],instruction,,"[""instruction_does_not_establish_permission""]"
+r-ns-rpp_old,1 Hour Parking Zone Permit Holders Excepted (old),RPP,21,residential_permit,sign_template,parking,residential_permit,[],"[""resident_permit_duration_exception""]",rule,60.0,[]
+r-ns_rop,Resident Only Parking w/ Zone (Red ROP),ROP,1895,residents_only,sign_template,parking,residents_only,"[""dc_resident_permit""]",[],rule,,[]
+r2-5cp,Residential,ERROR,1,unresolved,sign_template,,unresolved,[],[],rule,,"[""ambiguous_template_abbreviation""]"
+r7-1,No Parking Any Time,NP,410,no_parking,sign_template,no parking,no_parking,[],[],rule,,[]
+r7-108,Limited Time Parking,Timed,12,time_limited,sign_template,parking,time_limited,[],[],rule,,[]
+r7-13,No Parking 7-30 AM to 4-00 PM Mon-Fri School Days,NP,18,no_parking,sign_template,no parking,no_parking,[],"[""school days""]",rule,,[]
+r7-2a,No Parking 8-30AM to 5-30PM(Symbol),NP,28,no_parking,sign_template,no parking,no_parking,[],[],rule,,[]
+r7-3,No Parking Except Sundays and Holidays,NP,9,no_parking,sign_template,no parking,no_parking,[],[],rule,,"[""exception_details_require_review""]"
+r7-31,No Parking Within 15 Feet of Pavement,NP,1,no_parking,sign_template,no parking,no_parking,[],[],rule,,[]
+r7-6,Commercial Loading Zone Permit or Pay To Load,LZ,20,loading,sign_template,loading,loading,"[""dc_commercial_vehicle""]","[""permit_or_payment""]",rule,,[]
+r7-6-old,No Parking Loading Zone,ERROR,14,loading,sign_template,loading,loading,[],[],rule,,[]
+r7-7,No Parking Bus Stop,NP,10,bus_zone,sign_template,no parking,bus_zone,[],"[""bus_or_shuttle_specific""]",rule,,[]
+r7-8,Reserved Parking w/Disabled Symbol,ERROR,176,accessible,sign_template,parking,accessible,"[""disabled_parking_permit""]",[],rule,,[]
+r7-9,No Parking. Bike Lane,NP,7,bike_lane,sign_template,no parking,bike_lane,[],[],rule,,[]
+r7-9a,No Parking. Bike Lane (Symbol),NP,8,bike_lane,sign_template,no parking,bike_lane,[],[],rule,,[]
+r8-1,No Parking on Pavement,NP,14,no_parking,sign_template,no parking,no_parking,[],[],rule,,[]
+r8-2,No Parking Except on Shoulder,NP,5,no_parking,sign_template,no parking,no_parking,[],[],rule,,"[""exception_details_require_review""]"
+r8-3,International P (No Parking),NP,7516,no_parking,sign_template,no parking,no_parking,[],[],rule,,[]
+r8-3-OurBus,OurBus Loading Zone,ERROR,2,bus_zone,sign_template,stopping,bus_zone,[],"[""bus_or_shuttle_specific""]",rule,,[]
+r8-3a,No Parking (Symbol),NP,73,no_parking,sign_template,no parking,no_parking,[],[],rule,,[]
+r8-3gp,Loading Zone (Arrows) (Plaque),LZ,10,loading,sign_template,loading,loading,[],[],rule,,[]
+r_dc-AngleParkingSunday,Angle Parking Sunday Only w/ Times,ERROR,17,parking_instructions,sign_template,,parking_instructions,[],[],instruction,,"[""instruction_does_not_establish_permission""]"

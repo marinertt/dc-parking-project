@@ -1,0 +1,51 @@
+{
+  "neighborhood_allocation": {
+    "assigned_combined_length_m": 2145653.8946682066,
+    "unassigned_combined_length_m": 3157.409606855057,
+    "combined_length_residual_m": 1.3969838619232178e-08,
+    "population_2020": 689545,
+    "boundary_allocation": "Deduplicate geometry per face/route/side before clipping to clusters. Shared boundary pieces assigned once in stable cluster order. Unassigned geometry retained separately.",
+    "population_source": "Same frozen 2020 Census planning-cluster population as the existing Parking map."
+  },
+  "combined_lengths": {
+    "selected_categories": [
+      "event_restriction",
+      "permitted_with_conditions",
+      "scheduled_restriction",
+      "unknown"
+    ],
+    "combined_unique_length_m": 2148811.3042750475,
+    "category_lengths_m": {
+      "prohibited": 1287697.0160432772,
+      "unknown": 661890.9538428538,
+      "reserved_special_use": 361091.11583178496,
+      "event_restriction": 814752.8491519021,
+      "scheduled_restriction": 232298.76114566103,
+      "permitted_with_conditions": 813392.094846165
+    },
+    "overlap_with_all_week_or_reserved_m": 322143.82285112195,
+    "selected_length_without_blocked_overlap_m": 1826667.4814239256,
+    "blockface_groups": 24685,
+    "projection": "EPSG:26985",
+    "precision_metres": 0.01,
+    "method": "Union clipped zone geometries within blockface key, route ID, and street side; union selected categories together before summing. Opposite faces stay separate.",
+    "interpretation": "Mapped rule-zone reference length, including unknown rules; not verified physical parking supply or present legal permission. Category subtotals overlap and must not be added."
+  },
+  "source_zones": 75329,
+  "displayed_zones": 74934,
+  "fully_excluded": 395,
+  "mask_intersections": 1657,
+  "display_counts": {
+    "prohibited": 33462,
+    "event_restriction": 8039,
+    "scheduled_restriction": 3539,
+    "unknown": 9374,
+    "permitted_with_conditions": 14208,
+    "reserved_special_use": 6312
+  },
+  "display_only_alignment_buffer_metres": 8,
+  "source_sha256": "4493b47ddaf105cfbef98a012a39fe1ec239cd464e3826bbb002959ca550ac7f",
+  "baseline_snapshot": "20261214-bridge-exclusions",
+  "scope": "Posted-rule evidence, not current parking permission; known exclusion masks applied conservatively. Ratios unchanged.",
+  "payload_sha256": "7221f4054a53c9af617a8e0ac01451ad4b54dc7fccf35952b718432e393a0a75"
+}

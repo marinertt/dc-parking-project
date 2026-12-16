@@ -1,0 +1,42 @@
+{
+  "downloaded_at": "2026-12-16T18:02:48.568206+00:00",
+  "files": {
+    "wards.geojson": {
+      "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Administrative_Other_Boundaries/MapServer/53",
+      "query": {
+        "where": "1=1",
+        "outFields": "WARD,NAME,WARD_ID,OBJECTID",
+        "outSR": 4326,
+        "f": "geojson"
+      },
+      "count": 8,
+      "sha256": "f4b5cf7b398cd122772b5161ac7a78932be19fa3c84775e4886bd10af584efc2",
+      "boundary_vintage": "2022"
+    },
+    "ancs.geojson": {
+      "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Administrative_Other_Boundaries/MapServer/54",
+      "query": {
+        "where": "1=1",
+        "outFields": "ANC_ID,NAME,GIS_ID,OBJECTID",
+        "outSR": 4326,
+        "f": "geojson"
+      },
+      "count": 46,
+      "sha256": "70e3aa459837ce37c73f202ed46bb33b77ff5b088d6872f97e4173b2c8b7e0d4",
+      "boundary_vintage": "2023"
+    },
+    "smds.geojson": {
+      "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Administrative_Other_Boundaries/MapServer/55/query?where=1%3D1&outFields=*&outSR=4326&f=geojson",
+      "count": 345,
+      "sha256": "54c5c3699686f3dda40292f3e03566615234164bf4e351cb8e6b5703f4cb239d",
+      "source_download_sha256": "45afa484100d2bafb98310892306adc0345c3076fcb235542a15a3c40e7aa8af",
+      "boundary_vintage": "2023",
+      "preparation": "Retain geometry and SMD_ID, ANC_ID, NAME, OBJECTID; no commissioner personal/contact fields."
+    },
+    "smd-population.xlsx": {
+      "url": "https://planning.dc.gov/sites/default/files/dc/sites/op/page_content/attachments/2023%20Single-Member%20Districts%20by%202020%20Census%20Population.xlsx",
+      "sha256": "80535c5783ec2f9b9943a5ae34042eb27e2da7d0b521e1aac064cd7bab951634",
+      "description": "Office of Planning, 2023 SMDs by 2020 Census Population, Sheet1"
+    }
+  }
+}

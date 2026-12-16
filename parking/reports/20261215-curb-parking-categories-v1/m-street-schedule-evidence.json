@@ -1,0 +1,519 @@
+{
+  "source": "Uploaded dc_active_parking_signs.csv; SIGNSTATUS=1",
+  "location": "M Street SW near 3rd\u20134th Streets; spatial sample, not a whole-block parking determination",
+  "records": [
+    {
+      "object_id": "1212073",
+      "sign_id": "FD6CCE9B-00D0-4712-ADBE-FF970BF385D4",
+      "blockface_key": "f3ad128f50d9ab687822983af5166db4",
+      "coordinates": [
+        -77.0166869639177,
+        38.87658213335665
+      ],
+      "code": "R7-200(3a)-P-DC",
+      "description": "No Standing No/Or Parking",
+      "schedule": {
+        "time_zone": "America/New_York",
+        "bands": [
+          {
+            "raw": [
+              "1",
+              "5",
+              "13",
+              "23"
+            ],
+            "day_start": "Monday",
+            "day_end": "Friday",
+            "time_start_label": "0700A",
+            "time_end_label": "0930A",
+            "days_of_week": [
+              "mon",
+              "tue",
+              "wed",
+              "thu",
+              "fri"
+            ],
+            "time_of_day_start": "07:00",
+            "time_of_day_end": "09:30",
+            "overnight": false,
+            "status": "decoded",
+            "flags": []
+          },
+          {
+            "raw": [
+              "1",
+              "5",
+              "49",
+              "59"
+            ],
+            "day_start": "Monday",
+            "day_end": "Friday",
+            "time_start_label": "0400P",
+            "time_end_label": "0630P",
+            "days_of_week": [
+              "mon",
+              "tue",
+              "wed",
+              "thu",
+              "fri"
+            ],
+            "time_of_day_start": "16:00",
+            "time_of_day_end": "18:30",
+            "overnight": false,
+            "status": "decoded",
+            "flags": []
+          }
+        ],
+        "status": "conditional"
+      }
+    },
+    {
+      "object_id": "1238522",
+      "sign_id": "1B035AC1-05A4-4904-BDF8-04CF689A0C69",
+      "blockface_key": "f3ad128f50d9ab687822983af5166db4",
+      "coordinates": [
+        -77.01712141607197,
+        38.876583201918436
+      ],
+      "code": "R7-200(3a)-P-DC",
+      "description": "No Standing No/Or Parking",
+      "schedule": {
+        "time_zone": "America/New_York",
+        "bands": [
+          {
+            "raw": [
+              "1",
+              "5",
+              "13",
+              "23"
+            ],
+            "day_start": "Monday",
+            "day_end": "Friday",
+            "time_start_label": "0700A",
+            "time_end_label": "0930A",
+            "days_of_week": [
+              "mon",
+              "tue",
+              "wed",
+              "thu",
+              "fri"
+            ],
+            "time_of_day_start": "07:00",
+            "time_of_day_end": "09:30",
+            "overnight": false,
+            "status": "decoded",
+            "flags": []
+          },
+          {
+            "raw": [
+              "1",
+              "5",
+              "49",
+              "59"
+            ],
+            "day_start": "Monday",
+            "day_end": "Friday",
+            "time_start_label": "0400P",
+            "time_end_label": "0630P",
+            "days_of_week": [
+              "mon",
+              "tue",
+              "wed",
+              "thu",
+              "fri"
+            ],
+            "time_of_day_start": "16:00",
+            "time_of_day_end": "18:30",
+            "overnight": false,
+            "status": "decoded",
+            "flags": []
+          }
+        ],
+        "status": "conditional"
+      }
+    },
+    {
+      "object_id": "1270384",
+      "sign_id": "3EFED9E7-88A4-4AA5-B237-A9D8B1DB78C1",
+      "blockface_key": "f3ad128f50d9ab687822983af5166db4",
+      "coordinates": [
+        -77.01644858517638,
+        38.876583286922404
+      ],
+      "code": "R7-200(3a)-P-DC",
+      "description": "No Standing No/Or Parking",
+      "schedule": {
+        "time_zone": "America/New_York",
+        "bands": [
+          {
+            "raw": [
+              "1",
+              "5",
+              "13",
+              "23"
+            ],
+            "day_start": "Monday",
+            "day_end": "Friday",
+            "time_start_label": "0700A",
+            "time_end_label": "0930A",
+            "days_of_week": [
+              "mon",
+              "tue",
+              "wed",
+              "thu",
+              "fri"
+            ],
+            "time_of_day_start": "07:00",
+            "time_of_day_end": "09:30",
+            "overnight": false,
+            "status": "decoded",
+            "flags": []
+          },
+          {
+            "raw": [
+              "1",
+              "5",
+              "49",
+              "59"
+            ],
+            "day_start": "Monday",
+            "day_end": "Friday",
+            "time_start_label": "0400P",
+            "time_end_label": "0630P",
+            "days_of_week": [
+              "mon",
+              "tue",
+              "wed",
+              "thu",
+              "fri"
+            ],
+            "time_of_day_start": "16:00",
+            "time_of_day_end": "18:30",
+            "overnight": false,
+            "status": "decoded",
+            "flags": []
+          }
+        ],
+        "status": "conditional"
+      }
+    },
+    {
+      "object_id": "1273210",
+      "sign_id": "423D5FC2-60E7-4998-A2FB-5C1252139B8C",
+      "blockface_key": "f3ad128f50d9ab687822983af5166db4",
+      "coordinates": [
+        -77.0169023868404,
+        38.87658443104398
+      ],
+      "code": "R7-200(3a)-P-DC",
+      "description": "No Standing No/Or Parking",
+      "schedule": {
+        "time_zone": "America/New_York",
+        "bands": [
+          {
+            "raw": [
+              "1",
+              "5",
+              "13",
+              "23"
+            ],
+            "day_start": "Monday",
+            "day_end": "Friday",
+            "time_start_label": "0700A",
+            "time_end_label": "0930A",
+            "days_of_week": [
+              "mon",
+              "tue",
+              "wed",
+              "thu",
+              "fri"
+            ],
+            "time_of_day_start": "07:00",
+            "time_of_day_end": "09:30",
+            "overnight": false,
+            "status": "decoded",
+            "flags": []
+          },
+          {
+            "raw": [
+              "1",
+              "5",
+              "49",
+              "59"
+            ],
+            "day_start": "Monday",
+            "day_end": "Friday",
+            "time_start_label": "0400P",
+            "time_end_label": "0630P",
+            "days_of_week": [
+              "mon",
+              "tue",
+              "wed",
+              "thu",
+              "fri"
+            ],
+            "time_of_day_start": "16:00",
+            "time_of_day_end": "18:30",
+            "overnight": false,
+            "status": "decoded",
+            "flags": []
+          }
+        ],
+        "status": "conditional"
+      }
+    },
+    {
+      "object_id": "1368530",
+      "sign_id": "AE195ACD-D9D4-4DA0-8649-F0CE5FD72191",
+      "blockface_key": "dc8589a25cabeeea2690d043a9b54932",
+      "coordinates": [
+        -77.01628494433028,
+        38.87634617730316
+      ],
+      "code": "R7-200(3a)-P-DC",
+      "description": "No Standing No/Or Parking",
+      "schedule": {
+        "time_zone": "America/New_York",
+        "bands": [
+          {
+            "raw": [
+              "1",
+              "5",
+              "49",
+              "59"
+            ],
+            "day_start": "Monday",
+            "day_end": "Friday",
+            "time_start_label": "0400P",
+            "time_end_label": "0630P",
+            "days_of_week": [
+              "mon",
+              "tue",
+              "wed",
+              "thu",
+              "fri"
+            ],
+            "time_of_day_start": "16:00",
+            "time_of_day_end": "18:30",
+            "overnight": false,
+            "status": "decoded",
+            "flags": []
+          }
+        ],
+        "status": "conditional"
+      }
+    },
+    {
+      "object_id": "1376336",
+      "sign_id": "B6C7B931-8BDE-4A5D-9D48-EFE9745A15B0",
+      "blockface_key": "dc8589a25cabeeea2690d043a9b54932",
+      "coordinates": [
+        -77.01703219457882,
+        38.87634394021347
+      ],
+      "code": "R7-200(3a)-P-DC",
+      "description": "No Standing No/Or Parking",
+      "schedule": {
+        "time_zone": "America/New_York",
+        "bands": [
+          {
+            "raw": [
+              "1",
+              "5",
+              "49",
+              "59"
+            ],
+            "day_start": "Monday",
+            "day_end": "Friday",
+            "time_start_label": "0400P",
+            "time_end_label": "0630P",
+            "days_of_week": [
+              "mon",
+              "tue",
+              "wed",
+              "thu",
+              "fri"
+            ],
+            "time_of_day_start": "16:00",
+            "time_of_day_end": "18:30",
+            "overnight": false,
+            "status": "decoded",
+            "flags": []
+          }
+        ],
+        "status": "conditional"
+      }
+    },
+    {
+      "object_id": "1384049",
+      "sign_id": "BF7D0D5C-F694-4414-BB28-9C0E8D0561CA",
+      "blockface_key": "f3ad128f50d9ab687822983af5166db4",
+      "coordinates": [
+        -77.01706134211845,
+        38.87658530516366
+      ],
+      "code": "R7-200(3a)-P-DC",
+      "description": "No Standing No/Or Parking",
+      "schedule": {
+        "time_zone": "America/New_York",
+        "bands": [
+          {
+            "raw": [
+              "1",
+              "5",
+              "13",
+              "23"
+            ],
+            "day_start": "Monday",
+            "day_end": "Friday",
+            "time_start_label": "0700A",
+            "time_end_label": "0930A",
+            "days_of_week": [
+              "mon",
+              "tue",
+              "wed",
+              "thu",
+              "fri"
+            ],
+            "time_of_day_start": "07:00",
+            "time_of_day_end": "09:30",
+            "overnight": false,
+            "status": "decoded",
+            "flags": []
+          },
+          {
+            "raw": [
+              "1",
+              "5",
+              "49",
+              "59"
+            ],
+            "day_start": "Monday",
+            "day_end": "Friday",
+            "time_start_label": "0400P",
+            "time_end_label": "0630P",
+            "days_of_week": [
+              "mon",
+              "tue",
+              "wed",
+              "thu",
+              "fri"
+            ],
+            "time_of_day_start": "16:00",
+            "time_of_day_end": "18:30",
+            "overnight": false,
+            "status": "decoded",
+            "flags": []
+          }
+        ],
+        "status": "conditional"
+      }
+    },
+    {
+      "object_id": "1385755",
+      "sign_id": "C17B09E7-413F-4E31-BD32-B9E3EAFE34AC",
+      "blockface_key": "f3ad128f50d9ab687822983af5166db4",
+      "coordinates": [
+        -77.0173352816243,
+        38.876583690149346
+      ],
+      "code": "R7-200(3a)-P-DC",
+      "description": "No Standing No/Or Parking",
+      "schedule": {
+        "time_zone": "America/New_York",
+        "bands": [
+          {
+            "raw": [
+              "1",
+              "5",
+              "13",
+              "23"
+            ],
+            "day_start": "Monday",
+            "day_end": "Friday",
+            "time_start_label": "0700A",
+            "time_end_label": "0930A",
+            "days_of_week": [
+              "mon",
+              "tue",
+              "wed",
+              "thu",
+              "fri"
+            ],
+            "time_of_day_start": "07:00",
+            "time_of_day_end": "09:30",
+            "overnight": false,
+            "status": "decoded",
+            "flags": []
+          },
+          {
+            "raw": [
+              "1",
+              "5",
+              "49",
+              "59"
+            ],
+            "day_start": "Monday",
+            "day_end": "Friday",
+            "time_start_label": "0400P",
+            "time_end_label": "0630P",
+            "days_of_week": [
+              "mon",
+              "tue",
+              "wed",
+              "thu",
+              "fri"
+            ],
+            "time_of_day_start": "16:00",
+            "time_of_day_end": "18:30",
+            "overnight": false,
+            "status": "decoded",
+            "flags": []
+          }
+        ],
+        "status": "conditional"
+      }
+    },
+    {
+      "object_id": "1412505",
+      "sign_id": "DFB61987-8D47-4649-8723-4DB893DA9074",
+      "blockface_key": "dc8589a25cabeeea2690d043a9b54932",
+      "coordinates": [
+        -77.01673111102129,
+        38.87634361439725
+      ],
+      "code": "R7-200(3a)-P-DC",
+      "description": "No Standing No/Or Parking",
+      "schedule": {
+        "time_zone": "America/New_York",
+        "bands": [
+          {
+            "raw": [
+              "8",
+              "8",
+              "100",
+              "100"
+            ],
+            "day_start": "ANYTIME",
+            "day_end": "ANYTIME",
+            "time_start_label": "ANYTIME",
+            "time_end_label": "ANYTIME",
+            "days_of_week": [
+              "mon",
+              "tue",
+              "wed",
+              "thu",
+              "fri",
+              "sat",
+              "sun"
+            ],
+            "all_day": true,
+            "status": "decoded",
+            "flags": []
+          }
+        ],
+        "status": "conditional"
+      }
+    }
+  ]
+}

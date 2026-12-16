@@ -1,0 +1,29 @@
+{
+  "downloaded_at": "2026-12-16T18:02:48.568206+00:00",
+  "files": {
+    "wards.geojson": {
+      "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Administrative_Other_Boundaries/MapServer/53",
+      "query": {
+        "where": "1=1",
+        "outFields": "WARD,NAME,WARD_ID,OBJECTID",
+        "outSR": 4326,
+        "f": "geojson"
+      },
+      "count": 8,
+      "sha256": "f4b5cf7b398cd122772b5161ac7a78932be19fa3c84775e4886bd10af584efc2",
+      "boundary_vintage": "2022"
+    },
+    "ancs.geojson": {
+      "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Administrative_Other_Boundaries/MapServer/54",
+      "query": {
+        "where": "1=1",
+        "outFields": "ANC_ID,NAME,GIS_ID,OBJECTID",
+        "outSR": 4326,
+        "f": "geojson"
+      },
+      "count": 46,
+      "sha256": "70e3aa459837ce37c73f202ed46bb33b77ff5b088d6872f97e4173b2c8b7e0d4",
+      "boundary_vintage": "2023"
+    }
+  }
+}

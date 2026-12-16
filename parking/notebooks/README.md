@@ -1,4 +1,10 @@
-# Parking notebooks
+# Parking calculation notebooks
+
+- **[Current rule-map mathematics](current/README.md)**: sources, statistics, missing data, colors, section model, geographic ratios, category combinations and scenarios.
+- [Rendered current notebooks](../web/methods/index.html).
+- Earlier notebooks below are retained as historical calculation/audit stages. Their geometry-only combination totals are superseded by the shared-interval model.
+
+## Historical notebook stages
 
 - **Current map: [03 · Curb length](03_curb_length.ipynb).**
 - 00–02: preserved source/count audit; not the current map measure.
@@ -26,3 +32,13 @@
 - [09 · Current Southwest frontages](09_southwest_frontages.ipynb): all Maine Avenue sides, Arena Stage frontage, temporary curb, and revised scenarios.
 
 - [10 · Bridge and South Capitol exclusions](10_bridge_exclusions.ipynb): current totals, partial road clips, grade uncertainty, and what-if geometry verification.
+
+- [11 — Sign classifications and curb joins](11_sign_classification.ipynb): CDS-aligned categories, frozen counts, unresolved native references.
+
+- [12 — Combined curb-rule lengths](12_combined_curb_rule_lengths.ipynb): same-side overlap removal, requested category union, and prohibited/reserved overlap.
+
+- [13 — Neighborhood lengths per resident](13_neighborhood_rule_lengths.ipynb): boundary clipping, Census denominators, and reconciliation.
+
+- [14 — Ward and ANC rule lengths](14_ward_anc_rule_lengths.ipynb): independent geographic allocation, Census-block populations, and per-1,000 rates.
+
+- [15 — SMD rule lengths](15_smd_rule_lengths.ipynb): published SMD populations, parent-ANC selection, and rate reconciliation.

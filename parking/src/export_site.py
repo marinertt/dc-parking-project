@@ -31,7 +31,9 @@ def export(snapshot,site_root):
     if scenario['access_files']!=manifest.get('access_files') or scenario['source_manifest_sha256']!=hashlib.sha256((snapshot/'manifest.json').read_bytes()).hexdigest():raise ValueError('Scenario input manifest mismatch')
     if scenario['snapshot_id']!=sid or hashlib.sha256((results/scenario['payload']).read_bytes()).hexdigest()!=scenario['sha256']:raise ValueError('Scenario section source/hash mismatch')
     for name in ['scenario-sections-v1.json','scenario-sections-v1.json.gz']:shutil.copy2(results/name,target/name)
-    for p in (project/'parking/web').iterdir():shutil.copy2(p,destination/p.name)
+    for p in (project/'parking/web').iterdir():
+        if p.is_dir():shutil.copytree(p,destination/p.name,dirs_exist_ok=True)
+        else:shutil.copy2(p,destination/p.name)
     shutil.copy2(project/'transit/transit_connectivity/assets/leaflet.js',destination/'leaflet.js')
     for name in ['parking.json.gz','cluster_kpis.csv','assignments.csv','large_curb_counts.csv','field_audit_sample.csv','boundary_sensitivity.csv','verification.json','cluster_lengths.csv','curb_lengths.csv','cluster_access.csv','curb_access.csv']:shutil.copy2(results/name,target/name)
     shutil.copy2(snapshot/'manifest.json',target/'manifest.json')

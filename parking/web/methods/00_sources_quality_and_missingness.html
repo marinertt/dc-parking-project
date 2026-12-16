@@ -1,0 +1,942 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sources, APIs, basic statistics and missing data</title><style>body{font:16px/1.6 system-ui;background:#f5f1e8;color:#243343;margin:0}main{max-width:1100px;margin:auto;padding:28px}a{color:#246586}h1{line-height:1.2}pre,code{font:12px/1.5 ui-monospace,monospace}pre{white-space:pre-wrap;overflow:auto;background:#fff;padding:14px;border:1px solid #dedbd3;border-radius:5px}details{margin:18px 0}summary{cursor:pointer;font-weight:600}.output{overflow:auto;margin:16px 0}table{border-collapse:collapse;background:#fff;font-size:13px}th,td{padding:7px;text-align:left;border:1px solid #ddd;vertical-align:top}td a{overflow-wrap:anywhere}img{max-width:100%}nav{display:flex;gap:18px;flex-wrap:wrap}.notice{border-left:4px solid #b67e23;padding:12px;background:#fff6df}li{margin:5px 0}</style><main><nav><a href="index.html">All math notebooks</a><a href="../curb-rule-map.html">Return to map</a><a download href="00_sources_quality_and_missingness.ipynb">Download notebook</a></nav><h1>Sources, APIs, basic statistics and missing data</h1><ul><li>Frozen inputs: uploaded signs, DDOT Signworks, Census blocks, administrative boundaries, published SMD population, and previously reviewed exclusion evidence.</li><li>The API table lists the endpoints, filters, retrieved counts and role of each source. ZIP uploads are not a live API feed.</li><li>Metres are the numerator. Space counts, occupancy and available vacancies are not inferred.</li><li>Review flags are broader than missing data; some preserve local semantics such as no standing.</li></ul><details><summary>Calculation code (executed)</summary><pre>from pathlib import Path
+import json, gzip, hashlib
+import pandas as pd
+from IPython.display import display, HTML
+root = Path.cwd()
+while not (root / &#x27;parking/src&#x27;).is_dir() and root != root.parent:
+    root = root.parent
+if not (root / &#x27;parking/src&#x27;).is_dir():
+    raise FileNotFoundError(&#x27;Run this notebook inside the dc-parking-project checkout.&#x27;)
+report = root / &#x27;parking/reports/20261216-rule-explorer&#x27;
+manifest = json.loads((report / &#x27;curb-rule-explorer-manifest.json&#x27;).read_text())
+payload_bytes = (root / &#x27;parking/web&#x27; / manifest[&#x27;payload&#x27;]).read_bytes()
+assert hashlib.sha256(payload_bytes).hexdigest() == manifest[&#x27;sha256&#x27;]
+model = json.loads(gzip.decompress(payload_bytes))
+audit = model[&#x27;metadata&#x27;]
+provenance = json.loads((report / &#x27;input-provenance.json&#x27;).read_text())
+
+pd.set_option(&#x27;display.max_colwidth&#x27;, None)
+</pre></details><details><summary>Calculation code (executed)</summary><pre>display(HTML(pd.DataFrame(provenance[&#x27;sources&#x27;]).to_html(index=False,render_links=True)))
+assert all(r[&#x27;sha256_matches&#x27;] for r in provenance[&#x27;hash_checks&#x27;])
+print(&#x27;Verified frozen input hashes:&#x27;, len(provenance[&#x27;hash_checks&#x27;]))
+print(&#x27;Source dates (UTC as recorded):&#x27;, provenance[&#x27;source_dates&#x27;])</pre></details><div class="output"><table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>dataset</th>
+      <th>api</th>
+      <th>filter</th>
+      <th>retrieved</th>
+      <th>role</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>clusters</td>
+      <td><a href="https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Administrative_Other_Boundaries_WebMercator/MapServer/17" target="_blank">https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Administrative_Other_Boundaries_WebMercator/MapServer/17</a></td>
+      <td>1=1</td>
+      <td>46.0</td>
+      <td>Census / reporting / prior inventory and exclusions</td>
+    </tr>
+    <tr>
+      <td>licenses</td>
+      <td><a href="https://maps2.dcgis.dc.gov/dcgis/rest/services/FEEDS/DCRA/MapServer/0" target="_blank">https://maps2.dcgis.dc.gov/dcgis/rest/services/FEEDS/DCRA/MapServer/0</a></td>
+      <td>BUSINESSACTIVITY = 'Parking Facility' AND LICENSESTATUS = 'Active'</td>
+      <td>300.0</td>
+      <td>Census / reporting / prior inventory and exclusions</td>
+    </tr>
+    <tr>
+      <td>curbs</td>
+      <td><a href="https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Transportation_Parking_WebMercator/MapServer/0" target="_blank">https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Transportation_Parking_WebMercator/MapServer/0</a></td>
+      <td>1=1</td>
+      <td>20959.0</td>
+      <td>Census / reporting / prior inventory and exclusions</td>
+    </tr>
+    <tr>
+      <td>meters</td>
+      <td><a href="https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Transportation_Parking_WebMercator/MapServer/76" target="_blank">https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Transportation_Parking_WebMercator/MapServer/76</a></td>
+      <td>1=1</td>
+      <td>4472.0</td>
+      <td>Census / reporting / prior inventory and exclusions</td>
+    </tr>
+    <tr>
+      <td>blocks</td>
+      <td><a href="https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Demographic_WebMercator/MapServer/0" target="_blank">https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Demographic_WebMercator/MapServer/0</a></td>
+      <td>1=1</td>
+      <td>6012.0</td>
+      <td>Census / reporting / prior inventory and exclusions</td>
+    </tr>
+    <tr>
+      <td>rpp</td>
+      <td><a href="https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Transportation_Parking_WebMercator/MapServer/79" target="_blank">https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Transportation_Parking_WebMercator/MapServer/79</a></td>
+      <td>1=1</td>
+      <td>5827.0</td>
+      <td>Census / reporting / prior inventory and exclusions</td>
+    </tr>
+    <tr>
+      <td>Signworks layer 3</td>
+      <td><a href="https://maps2.dcgis.dc.gov/dcgis/rest/services/DDOT/Signworks/FeatureServer/3" target="_blank">https://maps2.dcgis.dc.gov/dcgis/rest/services/DDOT/Signworks/FeatureServer/3</a></td>
+      <td>1=1</td>
+      <td>75329.0</td>
+      <td>Sign schedule / zone extent / unresolved-reference audit</td>
+    </tr>
+    <tr>
+      <td>Signworks layer 4</td>
+      <td><a href="https://maps2.dcgis.dc.gov/dcgis/rest/services/DDOT/Signworks/FeatureServer/4" target="_blank">https://maps2.dcgis.dc.gov/dcgis/rest/services/DDOT/Signworks/FeatureServer/4</a></td>
+      <td>1=1</td>
+      <td>14541.0</td>
+      <td>Sign schedule / zone extent / unresolved-reference audit</td>
+    </tr>
+    <tr>
+      <td>Signworks layer 5</td>
+      <td><a href="https://maps2.dcgis.dc.gov/dcgis/rest/services/DDOT/Signworks/FeatureServer/5" target="_blank">https://maps2.dcgis.dc.gov/dcgis/rest/services/DDOT/Signworks/FeatureServer/5</a></td>
+      <td>1=1</td>
+      <td>58585.0</td>
+      <td>Sign schedule / zone extent / unresolved-reference audit</td>
+    </tr>
+    <tr>
+      <td>Signworks layer 10</td>
+      <td><a href="https://maps2.dcgis.dc.gov/dcgis/rest/services/DDOT/Signworks/FeatureServer/10" target="_blank">https://maps2.dcgis.dc.gov/dcgis/rest/services/DDOT/Signworks/FeatureServer/10</a></td>
+      <td>1=1</td>
+      <td>18197.0</td>
+      <td>Sign schedule / zone extent / unresolved-reference audit</td>
+    </tr>
+    <tr>
+      <td>Signworks layer 2</td>
+      <td><a href="https://maps2.dcgis.dc.gov/dcgis/rest/services/DDOT/Signworks/FeatureServer/2" target="_blank">https://maps2.dcgis.dc.gov/dcgis/rest/services/DDOT/Signworks/FeatureServer/2</a></td>
+      <td>SIGNSTATUS=1</td>
+      <td>206340.0</td>
+      <td>Sign schedule / zone extent / unresolved-reference audit</td>
+    </tr>
+    <tr>
+      <td>wards.geojson</td>
+      <td><a href="https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Administrative_Other_Boundaries/MapServer/53" target="_blank">https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Administrative_Other_Boundaries/MapServer/53</a></td>
+      <td>1=1</td>
+      <td>8.0</td>
+      <td>Political boundaries / published SMD population</td>
+    </tr>
+    <tr>
+      <td>ancs.geojson</td>
+      <td><a href="https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Administrative_Other_Boundaries/MapServer/54" target="_blank">https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Administrative_Other_Boundaries/MapServer/54</a></td>
+      <td>1=1</td>
+      <td>46.0</td>
+      <td>Political boundaries / published SMD population</td>
+    </tr>
+    <tr>
+      <td>smds.geojson</td>
+      <td><a href="https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Administrative_Other_Boundaries/MapServer/55/query?where=1%3D1&outFields=*&outSR=4326&f=geojson" target="_blank">https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Administrative_Other_Boundaries/MapServer/55/query?where=1%3D1&amp;outFields=*&amp;outSR=4326&amp;f=geojson</a></td>
+      <td>Published table / official boundary layer</td>
+      <td>345.0</td>
+      <td>Political boundaries / published SMD population</td>
+    </tr>
+    <tr>
+      <td>smd-population.xlsx</td>
+      <td><a href="https://planning.dc.gov/sites/default/files/dc/sites/op/page_content/attachments/2023%20Single-Member%20Districts%20by%202020%20Census%20Population.xlsx" target="_blank">https://planning.dc.gov/sites/default/files/dc/sites/op/page_content/attachments/2023%20Single-Member%20Districts%20by%202020%20Census%20Population.xlsx</a></td>
+      <td>Published table / official boundary layer</td>
+      <td>NaN</td>
+      <td>Political boundaries / published SMD population</td>
+    </tr>
+    <tr>
+      <td>Uploaded active parking signs</td>
+      <td><a href="https://maps2.dcgis.dc.gov/dcgis/rest/services/DDOT/Signworks/FeatureServer/1" target="_blank">https://maps2.dcgis.dc.gov/dcgis/rest/services/DDOT/Signworks/FeatureServer/1</a></td>
+      <td>PARKINGZONETYPE=1 and SIGNSTATUS=1 (uploaded export)</td>
+      <td>121256.0</td>
+      <td>Original sign codes, groups, schedules, source joins</td>
+    </tr>
+  </tbody>
+</table></div><pre>Verified frozen input hashes: 16
+Source dates (UTC as recorded): {&#x27;baseline&#x27;: &#x27;2026-12-10T16:41:59.894581+00:00&#x27;, &#x27;native_signworks&#x27;: &#x27;2026-12-16T03:53:19.212844+00:00&#x27;, &#x27;geographies&#x27;: &#x27;2026-12-16T18:02:48.568206+00:00&#x27;}
+</pre><h2>Collection and verification</h2><ul><li>The native Signworks collector fetches object IDs, queries batches of 1,000, verifies returned IDs and transfer limits, and freezes hashed JSON.</li><li>Boundary collectors verify complete known area counts and unique IDs. SMD population keys must exactly match all 345 polygons.</li><li>Uploaded sign CSVs retain their original fields; source classification checks exact preservation and the ANC subset.</li><li>These are dated exports. Recollection can change upstream results; an immutable payload and hashes tie this analysis to its inputs.</li></ul><details><summary>Calculation code (executed)</summary><pre>signs = provenance[&#x27;sign_audit&#x27;]
+summary = {&#x27;Uploaded active signs&#x27;: signs[&#x27;sign_records&#x27;], &#x27;Sign codes&#x27;: signs[&#x27;sign_codes&#x27;], &#x27;Native parking zones&#x27;: signs[&#x27;native_zone_records&#x27;], &#x27;Fully joined zones&#x27;: signs[&#x27;native_zone_join_counts&#x27;][&#x27;fully_matched&#x27;], &#x27;Incomplete zone joins&#x27;: signs[&#x27;native_zone_join_counts&#x27;][&#x27;partial_or_unmatched&#x27;], &#x27;Unmatched native segmented records&#x27;: signs[&#x27;native_segment_records&#x27;], &#x27;Native NoZone records&#x27;: signs[&#x27;native_unresolved_sections&#x27;], &#x27;Invalid sign coordinates&#x27;: signs[&#x27;invalid_coordinates&#x27;], &#x27;Editable sections&#x27;: len(model[&#x27;sections&#x27;]), &#x27;Zero-length / invalid-measure zones excluded&#x27;: audit[&#x27;stats&#x27;][&#x27;invalid_zones&#x27;]}
+display(pd.DataFrame(summary.items(), columns=[&#x27;Record type&#x27;, &#x27;Count&#x27;]))
+assert sum(signs[&#x27;category_counts&#x27;].values()) == signs[&#x27;sign_records&#x27;]
+print(&#x27;Excluded invalid-zone reference length:&#x27;, sum(r[&#x27;reference_length_m&#x27;] for r in audit[&#x27;invalid_zones&#x27;]), &#x27;metres&#x27;)</pre></details><div class="output"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Record type</th>
+      <th>Count</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>Uploaded active signs</td>
+      <td>121256</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>Sign codes</td>
+      <td>226</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>Native parking zones</td>
+      <td>75329</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>Fully joined zones</td>
+      <td>70454</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>Incomplete zone joins</td>
+      <td>4875</td>
+    </tr>
+    <tr>
+      <th>5</th>
+      <td>Unmatched native segmented records</td>
+      <td>14541</td>
+    </tr>
+    <tr>
+      <th>6</th>
+      <td>Native NoZone records</td>
+      <td>18197</td>
+    </tr>
+    <tr>
+      <th>7</th>
+      <td>Invalid sign coordinates</td>
+      <td>3</td>
+    </tr>
+    <tr>
+      <th>8</th>
+      <td>Editable sections</td>
+      <td>128086</td>
+    </tr>
+    <tr>
+      <th>9</th>
+      <td>Zero-length / invalid-measure zones excluded</td>
+      <td>39</td>
+    </tr>
+  </tbody>
+</table>
+</div></div><pre>Excluded invalid-zone reference length: 0.0 metres
+</pre><h2>What is missing</h2><ul><li>Unmatched segmented-zone IDs stay unresolved; they are not attached by proximity.</li><li>NoZone records do not mean unrestricted parking and are not invented into the length model.</li><li>Unknown is a known zone with unresolved rule classification; it is not a substitute for complete curb coverage.</li><li>Missing schedules do not mean all-day permission.</li><li>No current-time permission evaluation, event calendar, occupancy, driveway audit or complete physical-curb survey.</li><li>The legacy inventory has many missing space counts, which is why this model measures reference-line length.</li></ul><details><summary>Calculation code (executed)</summary><pre>display(pd.DataFrame(provenance[&#x27;baseline_inventory_totals&#x27;].items(),columns=[&#x27;Prior inventory measure&#x27;,&#x27;Value&#x27;]))
+display(pd.DataFrame(sorted(signs[&#x27;review_flag_counts&#x27;].items(),key=lambda r:-r[1]),columns=[&#x27;Sign review flag&#x27;,&#x27;Records&#x27;]))</pre></details><div class="output"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Prior inventory measure</th>
+      <th>Value</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>blocks</td>
+      <td>6012</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>residents</td>
+      <td>689545</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>licenses</td>
+      <td>300</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>curbs</td>
+      <td>20959</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>curbs_positive</td>
+      <td>1726</td>
+    </tr>
+    <tr>
+      <th>5</th>
+      <td>curbs_reported</td>
+      <td>16984</td>
+    </tr>
+    <tr>
+      <th>6</th>
+      <td>curbs_missing</td>
+      <td>19233</td>
+    </tr>
+    <tr>
+      <th>7</th>
+      <td>meters</td>
+      <td>4472</td>
+    </tr>
+    <tr>
+      <th>8</th>
+      <td>meters_positive</td>
+      <td>4322</td>
+    </tr>
+    <tr>
+      <th>9</th>
+      <td>meters_reported</td>
+      <td>14489</td>
+    </tr>
+    <tr>
+      <th>10</th>
+      <td>meters_zero</td>
+      <td>76</td>
+    </tr>
+    <tr>
+      <th>11</th>
+      <td>meters_missing</td>
+      <td>74</td>
+    </tr>
+    <tr>
+      <th>12</th>
+      <td>rpp</td>
+      <td>5827</td>
+    </tr>
+  </tbody>
+</table>
+</div></div><div class="output"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Sign review flag</th>
+      <th>Records</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>schedule_not_supplied</td>
+      <td>38705</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>local_no_standing_semantics_preserved</td>
+      <td>32255</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>duration_not_resolved</td>
+      <td>26072</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>arrow_missing_or_unknown</td>
+      <td>8828</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>ambiguous_template_abbreviation</td>
+      <td>4480</td>
+    </tr>
+    <tr>
+      <th>5</th>
+      <td>blockface_key_missing</td>
+      <td>3106</td>
+    </tr>
+    <tr>
+      <th>6</th>
+      <td>bus_use_details_required</td>
+      <td>1542</td>
+    </tr>
+    <tr>
+      <th>7</th>
+      <td>exception_details_require_review</td>
+      <td>1290</td>
+    </tr>
+    <tr>
+      <th>8</th>
+      <td>missing_or_unknown_day</td>
+      <td>739</td>
+    </tr>
+    <tr>
+      <th>9</th>
+      <td>external_calendar_required</td>
+      <td>545</td>
+    </tr>
+    <tr>
+      <th>10</th>
+      <td>modifier_requires_parent_sign</td>
+      <td>256</td>
+    </tr>
+    <tr>
+      <th>11</th>
+      <td>permit_zone_missing</td>
+      <td>180</td>
+    </tr>
+    <tr>
+      <th>12</th>
+      <td>compound_sign_requires_policy_split</td>
+      <td>170</td>
+    </tr>
+    <tr>
+      <th>13</th>
+      <td>vehicle_specific_conditions_require_review</td>
+      <td>165</td>
+    </tr>
+    <tr>
+      <th>14</th>
+      <td>instruction_does_not_establish_permission</td>
+      <td>128</td>
+    </tr>
+    <tr>
+      <th>15</th>
+      <td>missing_or_unknown_time</td>
+      <td>97</td>
+    </tr>
+    <tr>
+      <th>16</th>
+      <td>text_template_duration_conflict</td>
+      <td>89</td>
+    </tr>
+    <tr>
+      <th>17</th>
+      <td>unmapped_template</td>
+      <td>17</td>
+    </tr>
+    <tr>
+      <th>18</th>
+      <td>equal_time_bounds_ambiguous</td>
+      <td>7</td>
+    </tr>
+    <tr>
+      <th>19</th>
+      <td>coordinates_outside_dc_or_missing</td>
+      <td>3</td>
+    </tr>
+  </tbody>
+</table>
+</div></div><h2>Basic length statistics</h2><ul><li>Statistics below describe modeled editable sections, not spaces or unique sign records.</li><li>Tiny positive fragments are retained in totals even if too small to edit individually at normal zoom. Coordinates are rounded for display only; projected lengths retain calculation precision.</li></ul><details><summary>Calculation code (executed)</summary><pre>lengths = pd.Series([s[1] for s in model[&#x27;sections&#x27;]], name=&#x27;Section length (metres)&#x27;)
+display(lengths.describe(percentiles=[.25,.5,.75,.9,.95,.99]).to_frame())
+print(&#x27;Sections shorter than 1 cm:&#x27;, int((lengths &lt; .01).sum()), &#x27;combined length:&#x27;, float(lengths[lengths &lt; .01].sum()), &#x27;m&#x27;)
+print(&#x27;Unique native face/route/side groups:&#x27;, audit[&#x27;stats&#x27;][&#x27;face_groups&#x27;])</pre></details><div class="output"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Section length (metres)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>count</th>
+      <td>128086.000000</td>
+    </tr>
+    <tr>
+      <th>mean</th>
+      <td>18.916610</td>
+    </tr>
+    <tr>
+      <th>std</th>
+      <td>5.464239</td>
+    </tr>
+    <tr>
+      <th>min</th>
+      <td>0.000170</td>
+    </tr>
+    <tr>
+      <th>25%</th>
+      <td>16.335623</td>
+    </tr>
+    <tr>
+      <th>50%</th>
+      <td>20.524983</td>
+    </tr>
+    <tr>
+      <th>75%</th>
+      <td>23.172581</td>
+    </tr>
+    <tr>
+      <th>90%</th>
+      <td>24.365994</td>
+    </tr>
+    <tr>
+      <th>95%</th>
+      <td>24.686766</td>
+    </tr>
+    <tr>
+      <th>99%</th>
+      <td>24.949566</td>
+    </tr>
+    <tr>
+      <th>max</th>
+      <td>24.999978</td>
+    </tr>
+  </tbody>
+</table>
+</div></div><pre>Sections shorter than 1 cm: 19 combined length: 0.057124413883616706 m
+Unique native face/route/side groups: 24827
+</pre><h2>Unsupported source extents</h2><ul><li>Some zero-geometry records carry nonzero route-measure spans. Those spans are not measured physical curb length.</li><li>The section model omits these unsupported records rather than inventing geometry. An omitted restriction does not mean the remaining selected evidence grants parking permission.</li><li>This is a coverage limitation, alongside unmatched segmented zones and NoZone records.</li></ul><details><summary>Calculation code (executed)</summary><pre>unsupported = pd.DataFrame(provenance[&#x27;unsupported_zone_route_spans&#x27;])
+display(unsupported)
+print(&#x27;Records with nonzero route span and unsupported geometry:&#x27;, int((unsupported[&#x27;raw_route_span&#x27;] &gt; 0).sum()))
+print(&#x27;Sum of raw route spans (NOT measured curb length):&#x27;, unsupported[&#x27;raw_route_span&#x27;].sum())</pre></details><div class="output"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>zone_id</th>
+      <th>source_code</th>
+      <th>reference_geometry_length_m</th>
+      <th>measure_from</th>
+      <th>measure_to</th>
+      <th>raw_route_span</th>
+      <th>reason</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>20275e7f5f2586b23c34fa27a6e9a46f-right-1</td>
+      <td>R-DC-RESERVED</td>
+      <td>0.0</td>
+      <td>151.809998</td>
+      <td>151.809998</td>
+      <td>0.000000</td>
+      <td>missing/equal route measures or empty geometry</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>1cae46ef30eed52764c1a089b3284e71-right-0</td>
+      <td>R-DC-RESERVED</td>
+      <td>0.0</td>
+      <td>2527.020020</td>
+      <td>2527.020020</td>
+      <td>0.000000</td>
+      <td>missing/equal route measures or empty geometry</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>17ed2ad2edcc6069d83e015e6893982b-left-0</td>
+      <td>R-DC-RESERVED</td>
+      <td>0.0</td>
+      <td>812.570007</td>
+      <td>812.570007</td>
+      <td>0.000000</td>
+      <td>missing/equal route measures or empty geometry</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>2171b0417a283fd7b4c9a7bfe90ac29f-right-4</td>
+      <td>R8-3</td>
+      <td>0.0</td>
+      <td>9436.919922</td>
+      <td>9460.990234</td>
+      <td>24.070312</td>
+      <td>missing/equal route measures or empty geometry</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>29e2ade3f620564d6f55e4c25f1369e6-right-2</td>
+      <td>R8-3</td>
+      <td>0.0</td>
+      <td>920.729980</td>
+      <td>920.729980</td>
+      <td>0.000000</td>
+      <td>missing/equal route measures or empty geometry</td>
+    </tr>
+    <tr>
+      <th>5</th>
+      <td>26127bd12067c1251e966eac821a1807-right-0</td>
+      <td>R-NS-011</td>
+      <td>0.0</td>
+      <td>645.830017</td>
+      <td>645.830017</td>
+      <td>0.000000</td>
+      <td>missing/equal route measures or empty geometry</td>
+    </tr>
+    <tr>
+      <th>6</th>
+      <td>2adf030c8138b4315b59acee173e2237-left-0</td>
+      <td>R7-1</td>
+      <td>0.0</td>
+      <td>7.970000</td>
+      <td>7.966000</td>
+      <td>0.004000</td>
+      <td>missing/equal route measures or empty geometry</td>
+    </tr>
+    <tr>
+      <th>7</th>
+      <td>28071ca7554b28461a5066a0ff36399e-right-2</td>
+      <td>R-DC-RESERVED</td>
+      <td>0.0</td>
+      <td>61.279999</td>
+      <td>61.279999</td>
+      <td>0.000000</td>
+      <td>missing/equal route measures or empty geometry</td>
+    </tr>
+    <tr>
+      <th>8</th>
+      <td>3ada426ccc918d2e5bb9488e5f7ce4b8-right-0</td>
+      <td>R-NS-080</td>
+      <td>0.0</td>
+      <td>13.080000</td>
+      <td>13.080000</td>
+      <td>0.000000</td>
+      <td>missing/equal route measures or empty geometry</td>
+    </tr>
+    <tr>
+      <th>9</th>
+      <td>3b5be3a16fd33a08c7b060d77f4de6a0-left-0</td>
+      <td>R-DC-NOPARKINGSYMBOLWITHTOWAWAY</td>
+      <td>0.0</td>
+      <td>0.000000</td>
+      <td>0.000000</td>
+      <td>0.000000</td>
+      <td>missing/equal route measures or empty geometry</td>
+    </tr>
+    <tr>
+      <th>10</th>
+      <td>40700cbf3d39e0da172f90a57b468602-left-1</td>
+      <td>R-DC-RESERVED</td>
+      <td>0.0</td>
+      <td>836.169983</td>
+      <td>836.169983</td>
+      <td>0.000000</td>
+      <td>missing/equal route measures or empty geometry</td>
+    </tr>
+    <tr>
+      <th>11</th>
+      <td>433715c051f52e95a9cecf928c9f96f9-right-1</td>
+      <td>R7-200(3A)-P-DC</td>
+      <td>0.0</td>
+      <td>57.000000</td>
+      <td>57.000000</td>
+      <td>0.000000</td>
+      <td>missing/equal route measures or empty geometry</td>
+    </tr>
+    <tr>
+      <th>12</th>
+      <td>3a1cda794c2adea70fb309fb31f20512-right-0</td>
+      <td>R-DC-RESERVED</td>
+      <td>0.0</td>
+      <td>2244.399902</td>
+      <td>2244.399902</td>
+      <td>0.000000</td>
+      <td>missing/equal route measures or empty geometry</td>
+    </tr>
+    <tr>
+      <th>13</th>
+      <td>54cae48214aafd614acbfa005ee6f459-left-6</td>
+      <td>R7-200(3A)-P-DC</td>
+      <td>0.0</td>
+      <td>1913.439941</td>
+      <td>1913.439941</td>
+      <td>0.000000</td>
+      <td>missing/equal route measures or empty geometry</td>
+    </tr>
+    <tr>
+      <th>14</th>
+      <td>553dcbfabad3477c410b9328cb328ced-right-1</td>
+      <td>R-NS-011</td>
+      <td>0.0</td>
+      <td>467.339996</td>
+      <td>467.339996</td>
+      <td>0.000000</td>
+      <td>missing/equal route measures or empty geometry</td>
+    </tr>
+    <tr>
+      <th>15</th>
+      <td>551f2a0bded66394c812e56a307939e0-right-3</td>
+      <td>RPP-R7-20(A)-P-DC</td>
+      <td>0.0</td>
+      <td>77.959999</td>
+      <td>77.958000</td>
+      <td>0.001999</td>
+      <td>missing/equal route measures or empty geometry</td>
+    </tr>
+    <tr>
+      <th>16</th>
+      <td>54cae48214aafd614acbfa005ee6f459-left-9</td>
+      <td>R7-200(3A)-P-DC</td>
+      <td>0.0</td>
+      <td>1913.439941</td>
+      <td>1913.439941</td>
+      <td>0.000000</td>
+      <td>missing/equal route measures or empty geometry</td>
+    </tr>
+    <tr>
+      <th>17</th>
+      <td>52355a32d484fc0bfa72b6bbdad40591-right-1</td>
+      <td>R-NS-245</td>
+      <td>0.0</td>
+      <td>245.080002</td>
+      <td>245.076004</td>
+      <td>0.003998</td>
+      <td>missing/equal route measures or empty geometry</td>
+    </tr>
+    <tr>
+      <th>18</th>
+      <td>5ab3400e5fd1511e449896fbd954ebdc-left-2</td>
+      <td>R8-3</td>
+      <td>0.0</td>
+      <td>2291.090088</td>
+      <td>46.251499</td>
+      <td>2244.838589</td>
+      <td>missing/equal route measures or empty geometry</td>
+    </tr>
+    <tr>
+      <th>19</th>
+      <td>7106d0c058de7640ee7bb82aba7a9ead-left-1</td>
+      <td>R-NS-011</td>
+      <td>0.0</td>
+      <td>329.269989</td>
+      <td>329.269989</td>
+      <td>0.000000</td>
+      <td>missing/equal route measures or empty geometry</td>
+    </tr>
+    <tr>
+      <th>20</th>
+      <td>6ffd468ff0b4a82fc9dc145063aa8d59-right-1</td>
+      <td>R-NS-356</td>
+      <td>0.0</td>
+      <td>895.760010</td>
+      <td>895.760010</td>
+      <td>0.000000</td>
+      <td>missing/equal route measures or empty geometry</td>
+    </tr>
+    <tr>
+      <th>21</th>
+      <td>76068d6038ffe23b1b806b74c4db0dbb-right-2</td>
+      <td>R8-3</td>
+      <td>0.0</td>
+      <td>37.549999</td>
+      <td>37.549000</td>
+      <td>0.000999</td>
+      <td>missing/equal route measures or empty geometry</td>
+    </tr>
+    <tr>
+      <th>22</th>
+      <td>76068d6038ffe23b1b806b74c4db0dbb-right-5</td>
+      <td>RPP-R7-20(A)-P-DC</td>
+      <td>0.0</td>
+      <td>37.549999</td>
+      <td>37.549000</td>
+      <td>0.000999</td>
+      <td>missing/equal route measures or empty geometry</td>
+    </tr>
+    <tr>
+      <th>23</th>
+      <td>875c17c38cf62c796af2157fbe7fe811-left-0</td>
+      <td>R-DC-RESERVED</td>
+      <td>0.0</td>
+      <td>39.419998</td>
+      <td>39.419998</td>
+      <td>0.000000</td>
+      <td>missing/equal route measures or empty geometry</td>
+    </tr>
+    <tr>
+      <th>24</th>
+      <td>878674d40754ae179ced57e5642c89ff-left-1</td>
+      <td>R8-3</td>
+      <td>0.0</td>
+      <td>37.549999</td>
+      <td>37.549000</td>
+      <td>0.000999</td>
+      <td>missing/equal route measures or empty geometry</td>
+    </tr>
+    <tr>
+      <th>25</th>
+      <td>9319f8e2701754a44cea39afe699a515-right-2</td>
+      <td>R-DC-RESERVED</td>
+      <td>0.0</td>
+      <td>1617.969971</td>
+      <td>1617.969971</td>
+      <td>0.000000</td>
+      <td>missing/equal route measures or empty geometry</td>
+    </tr>
+    <tr>
+      <th>26</th>
+      <td>907882cff85f3b6ad14175cdf4b95788-right-5</td>
+      <td>R-DC-EMBASSY</td>
+      <td>0.0</td>
+      <td>2393.909912</td>
+      <td>2393.909912</td>
+      <td>0.000000</td>
+      <td>missing/equal route measures or empty geometry</td>
+    </tr>
+    <tr>
+      <th>27</th>
+      <td>8df38fd6f4be9de38dabae0ed990fa69-left-1</td>
+      <td>R-NS-011</td>
+      <td>0.0</td>
+      <td>762.669983</td>
+      <td>762.668030</td>
+      <td>0.001953</td>
+      <td>missing/equal route measures or empty geometry</td>
+    </tr>
+    <tr>
+      <th>28</th>
+      <td>9c73cfabee551308d0b502d0d660deb9-right-0</td>
+      <td>R8-3</td>
+      <td>0.0</td>
+      <td>45.080002</td>
+      <td>45.080002</td>
+      <td>0.000000</td>
+      <td>missing/equal route measures or empty geometry</td>
+    </tr>
+    <tr>
+      <th>29</th>
+      <td>a52533b7f310967c8ce53970d275d7b9-left-0</td>
+      <td>R-NS-011</td>
+      <td>0.0</td>
+      <td>0.000000</td>
+      <td>0.000000</td>
+      <td>0.000000</td>
+      <td>missing/equal route measures or empty geometry</td>
+    </tr>
+    <tr>
+      <th>30</th>
+      <td>ba16457ae8fed42c9496c1a7767e6cdb-left-1</td>
+      <td>RPP-R7-20(A)-P-DC</td>
+      <td>0.0</td>
+      <td>66.029999</td>
+      <td>66.029099</td>
+      <td>0.000900</td>
+      <td>missing/equal route measures or empty geometry</td>
+    </tr>
+    <tr>
+      <th>31</th>
+      <td>af826ba67b409ea50f404f9b75f891d6-left-0</td>
+      <td>R-NS-011</td>
+      <td>0.0</td>
+      <td>2438.269287</td>
+      <td>2438.270020</td>
+      <td>0.000732</td>
+      <td>missing/equal route measures or empty geometry</td>
+    </tr>
+    <tr>
+      <th>32</th>
+      <td>b06927c289851b09ec207e2d8ce52371-right-0</td>
+      <td>R-DC-EMBASSY</td>
+      <td>0.0</td>
+      <td>0.000000</td>
+      <td>0.000000</td>
+      <td>0.000000</td>
+      <td>missing/equal route measures or empty geometry</td>
+    </tr>
+    <tr>
+      <th>33</th>
+      <td>c113b94e29209c985a8da131152d0c7e-right-3</td>
+      <td>R8-3</td>
+      <td>0.0</td>
+      <td>27.539801</td>
+      <td>27.540001</td>
+      <td>0.000200</td>
+      <td>missing/equal route measures or empty geometry</td>
+    </tr>
+    <tr>
+      <th>34</th>
+      <td>d0513b8bd2e013ddbff280a2a7dd1a75-right-1</td>
+      <td>R-DC-EMBASSY _DIPLOMAT_MEXICO</td>
+      <td>0.0</td>
+      <td>16.160000</td>
+      <td>16.160000</td>
+      <td>0.000000</td>
+      <td>missing/equal route measures or empty geometry</td>
+    </tr>
+    <tr>
+      <th>35</th>
+      <td>e196ab7821c9367ed5ad3c44d1e25374-left-0</td>
+      <td>R-NS-011</td>
+      <td>0.0</td>
+      <td>150.389999</td>
+      <td>150.389999</td>
+      <td>0.000000</td>
+      <td>missing/equal route measures or empty geometry</td>
+    </tr>
+    <tr>
+      <th>36</th>
+      <td>ea256a8eb67375ef7c055474dc5d8fa6-right-0</td>
+      <td>R-DC-EMBASSY</td>
+      <td>0.0</td>
+      <td>2420.310059</td>
+      <td>2420.310059</td>
+      <td>0.000000</td>
+      <td>missing/equal route measures or empty geometry</td>
+    </tr>
+    <tr>
+      <th>37</th>
+      <td>f6f3f5579fd4332919ca48dd96fb2c0d-left-0</td>
+      <td>R-DC-2HROLD2</td>
+      <td>0.0</td>
+      <td>0.000000</td>
+      <td>0.000000</td>
+      <td>0.000000</td>
+      <td>missing/equal route measures or empty geometry</td>
+    </tr>
+    <tr>
+      <th>38</th>
+      <td>f6f3f5579fd4332919ca48dd96fb2c0d-left-3</td>
+      <td>R-NS-011</td>
+      <td>0.0</td>
+      <td>0.000000</td>
+      <td>0.000000</td>
+      <td>0.000000</td>
+      <td>missing/equal route measures or empty geometry</td>
+    </tr>
+  </tbody>
+</table>
+</div></div><pre>Records with nonzero route span and unsupported geometry: 12
+Sum of raw route spans (NOT measured curb length): 2268.925682060001
+</pre></main></html>

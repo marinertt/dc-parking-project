@@ -1,0 +1,368 @@
+{
+  "version": "rule-explorer-v1",
+  "stats": {
+    "route_intervals": 62054,
+    "masked_intervals": 919,
+    "section_count": 128086,
+    "face_groups": 24827,
+    "invalid_zones": 39
+  },
+  "default_selected_length_m": 1646818.6074576655,
+  "default_without_blocked_m": 996970.5012559852,
+  "previous_geometry_union_length_m": 2148811.3042750475,
+  "change_from_previous_m": -501992.696817382,
+  "all_category_length_m": 2422952.9697787743,
+  "category_mask_lengths_m": {
+    "5": 108005.0150033483,
+    "4": 189997.32212417066,
+    "16": 632595.056406065,
+    "32": 102009.67020486027,
+    "1": 350171.0932462398,
+    "20": 163626.7043131619,
+    "9": 45827.79596220454,
+    "25": 26826.888376396866,
+    "48": 41529.635710219576,
+    "8": 148966.71970756605,
+    "18": 18148.006620321412,
+    "34": 2939.876759873315,
+    "52": 17131.751759176976,
+    "36": 45575.63688457522,
+    "24": 75213.98809983624,
+    "33": 11319.025840283719,
+    "44": 11221.826073131102,
+    "12": 43484.099141332415,
+    "28": 33751.344709664176,
+    "41": 6554.060498723376,
+    "57": 4965.231787110096,
+    "55": 176.62175756762483,
+    "54": 4978.45545847432,
+    "13": 22496.75655906887,
+    "17": 56170.40166520713,
+    "21": 20100.657721159805,
+    "2": 17657.133470655062,
+    "37": 6291.906144392746,
+    "29": 13238.050348653538,
+    "15": 11337.297204205392,
+    "22": 25869.839112118923,
+    "11": 6329.775867681037,
+    "38": 6199.243491598843,
+    "49": 3229.9190980266767,
+    "56": 11788.483584891563,
+    "31": 5996.529086653774,
+    "47": 2821.163353864793,
+    "30": 11119.013239692902,
+    "27": 3403.576125164731,
+    "26": 10631.710365126186,
+    "10": 10277.415140897614,
+    "6": 24135.009306322576,
+    "14": 13432.809623608176,
+    "60": 5894.398591620144,
+    "45": 4559.618247855326,
+    "40": 14829.644421147334,
+    "43": 871.5732764034357,
+    "61": 1789.3652547553952,
+    "19": 800.5246421646158,
+    "3": 2217.910837323624,
+    "50": 3017.2134808625747,
+    "62": 2860.3716245543455,
+    "7": 2634.348061380274,
+    "23": 1198.7927578780343,
+    "53": 2693.6654558058576,
+    "46": 4513.368697193207,
+    "58": 1449.988100746031,
+    "42": 1664.4107527067733,
+    "63": 2653.4552807343684,
+    "51": 695.2303677587178,
+    "59": 597.9097050549474,
+    "35": 124.31621366973323,
+    "39": 344.34705586638404
+  },
+  "section_length_quantiles_m": [
+    0.00017030600799447412,
+    16.335623191439886,
+    20.52498312922213,
+    23.172580800528785,
+    24.68676639502444,
+    24.999978303965484
+  ],
+  "reference_geometry_to_route_measure_ratio_quantiles": [
+    0.02018752195135275,
+    0.930445167090174,
+    0.9999979082094959,
+    1.0685582054889744,
+    1.667958327912187
+  ],
+  "allocations": {
+    "neighborhood": {
+      "assigned_m": 1645760.392410906,
+      "unassigned_m": 1058.2150467211184,
+      "residual_m": -3.841705620288849e-08,
+      "population_2020": 689545
+    },
+    "ward": {
+      "assigned_m": 1646752.5110030305,
+      "unassigned_m": 66.09645459728195,
+      "residual_m": -3.771856427192688e-08,
+      "population_2020": 689545
+    },
+    "anc": {
+      "assigned_m": 1646752.3819271629,
+      "unassigned_m": 66.22553046452306,
+      "residual_m": -3.818422555923462e-08,
+      "population_2020": 689545
+    },
+    "smd": {
+      "assigned_m": 1646752.3777765376,
+      "unassigned_m": 66.22968109007444,
+      "residual_m": -3.795139491558075e-08,
+      "population_2020": 689545
+    }
+  },
+  "invalid_zones": [
+    {
+      "zone_index": 6443,
+      "zone_id": "20275e7f5f2586b23c34fa27a6e9a46f-right-1",
+      "reference_length_m": 0.0,
+      "reason": "missing/equal route measures or empty geometry"
+    },
+    {
+      "zone_index": 6775,
+      "zone_id": "1cae46ef30eed52764c1a089b3284e71-right-0",
+      "reference_length_m": 0.0,
+      "reason": "missing/equal route measures or empty geometry"
+    },
+    {
+      "zone_index": 7340,
+      "zone_id": "17ed2ad2edcc6069d83e015e6893982b-left-0",
+      "reference_length_m": 0.0,
+      "reason": "missing/equal route measures or empty geometry"
+    },
+    {
+      "zone_index": 8633,
+      "zone_id": "2171b0417a283fd7b4c9a7bfe90ac29f-right-4",
+      "reference_length_m": 0.0,
+      "reason": "missing/equal route measures or empty geometry"
+    },
+    {
+      "zone_index": 10950,
+      "zone_id": "29e2ade3f620564d6f55e4c25f1369e6-right-2",
+      "reference_length_m": 0.0,
+      "reason": "missing/equal route measures or empty geometry"
+    },
+    {
+      "zone_index": 12123,
+      "zone_id": "26127bd12067c1251e966eac821a1807-right-0",
+      "reference_length_m": 0.0,
+      "reason": "missing/equal route measures or empty geometry"
+    },
+    {
+      "zone_index": 12828,
+      "zone_id": "2adf030c8138b4315b59acee173e2237-left-0",
+      "reference_length_m": 0.0,
+      "reason": "missing/equal route measures or empty geometry"
+    },
+    {
+      "zone_index": 13490,
+      "zone_id": "28071ca7554b28461a5066a0ff36399e-right-2",
+      "reference_length_m": 0.0,
+      "reason": "missing/equal route measures or empty geometry"
+    },
+    {
+      "zone_index": 15608,
+      "zone_id": "3ada426ccc918d2e5bb9488e5f7ce4b8-right-0",
+      "reference_length_m": 0.0,
+      "reason": "missing/equal route measures or empty geometry"
+    },
+    {
+      "zone_index": 15651,
+      "zone_id": "3b5be3a16fd33a08c7b060d77f4de6a0-left-0",
+      "reference_length_m": 0.0,
+      "reason": "missing/equal route measures or empty geometry"
+    },
+    {
+      "zone_index": 16068,
+      "zone_id": "40700cbf3d39e0da172f90a57b468602-left-1",
+      "reference_length_m": 0.0,
+      "reason": "missing/equal route measures or empty geometry"
+    },
+    {
+      "zone_index": 16074,
+      "zone_id": "433715c051f52e95a9cecf928c9f96f9-right-1",
+      "reference_length_m": 0.0,
+      "reason": "missing/equal route measures or empty geometry"
+    },
+    {
+      "zone_index": 18641,
+      "zone_id": "3a1cda794c2adea70fb309fb31f20512-right-0",
+      "reference_length_m": 0.0,
+      "reason": "missing/equal route measures or empty geometry"
+    },
+    {
+      "zone_index": 20433,
+      "zone_id": "54cae48214aafd614acbfa005ee6f459-left-6",
+      "reference_length_m": 0.0,
+      "reason": "missing/equal route measures or empty geometry"
+    },
+    {
+      "zone_index": 21802,
+      "zone_id": "553dcbfabad3477c410b9328cb328ced-right-1",
+      "reference_length_m": 0.0,
+      "reason": "missing/equal route measures or empty geometry"
+    },
+    {
+      "zone_index": 21970,
+      "zone_id": "551f2a0bded66394c812e56a307939e0-right-3",
+      "reference_length_m": 0.0,
+      "reason": "missing/equal route measures or empty geometry"
+    },
+    {
+      "zone_index": 24086,
+      "zone_id": "54cae48214aafd614acbfa005ee6f459-left-9",
+      "reference_length_m": 0.0,
+      "reason": "missing/equal route measures or empty geometry"
+    },
+    {
+      "zone_index": 24100,
+      "zone_id": "52355a32d484fc0bfa72b6bbdad40591-right-1",
+      "reference_length_m": 0.0,
+      "reason": "missing/equal route measures or empty geometry"
+    },
+    {
+      "zone_index": 25436,
+      "zone_id": "5ab3400e5fd1511e449896fbd954ebdc-left-2",
+      "reference_length_m": 0.0,
+      "reason": "missing/equal route measures or empty geometry"
+    },
+    {
+      "zone_index": 31007,
+      "zone_id": "7106d0c058de7640ee7bb82aba7a9ead-left-1",
+      "reference_length_m": 0.0,
+      "reason": "missing/equal route measures or empty geometry"
+    },
+    {
+      "zone_index": 32399,
+      "zone_id": "6ffd468ff0b4a82fc9dc145063aa8d59-right-1",
+      "reference_length_m": 0.0,
+      "reason": "missing/equal route measures or empty geometry"
+    },
+    {
+      "zone_index": 33374,
+      "zone_id": "76068d6038ffe23b1b806b74c4db0dbb-right-2",
+      "reference_length_m": 0.0,
+      "reason": "missing/equal route measures or empty geometry"
+    },
+    {
+      "zone_index": 34949,
+      "zone_id": "76068d6038ffe23b1b806b74c4db0dbb-right-5",
+      "reference_length_m": 0.0,
+      "reason": "missing/equal route measures or empty geometry"
+    },
+    {
+      "zone_index": 35966,
+      "zone_id": "875c17c38cf62c796af2157fbe7fe811-left-0",
+      "reference_length_m": 0.0,
+      "reason": "missing/equal route measures or empty geometry"
+    },
+    {
+      "zone_index": 37813,
+      "zone_id": "878674d40754ae179ced57e5642c89ff-left-1",
+      "reference_length_m": 0.0,
+      "reason": "missing/equal route measures or empty geometry"
+    },
+    {
+      "zone_index": 40606,
+      "zone_id": "9319f8e2701754a44cea39afe699a515-right-2",
+      "reference_length_m": 0.0,
+      "reason": "missing/equal route measures or empty geometry"
+    },
+    {
+      "zone_index": 42488,
+      "zone_id": "907882cff85f3b6ad14175cdf4b95788-right-5",
+      "reference_length_m": 0.0,
+      "reason": "missing/equal route measures or empty geometry"
+    },
+    {
+      "zone_index": 42782,
+      "zone_id": "8df38fd6f4be9de38dabae0ed990fa69-left-1",
+      "reference_length_m": 0.0,
+      "reason": "missing/equal route measures or empty geometry"
+    },
+    {
+      "zone_index": 48607,
+      "zone_id": "9c73cfabee551308d0b502d0d660deb9-right-0",
+      "reference_length_m": 0.0,
+      "reason": "missing/equal route measures or empty geometry"
+    },
+    {
+      "zone_index": 48970,
+      "zone_id": "a52533b7f310967c8ce53970d275d7b9-left-0",
+      "reference_length_m": 0.0,
+      "reason": "missing/equal route measures or empty geometry"
+    },
+    {
+      "zone_index": 52455,
+      "zone_id": "ba16457ae8fed42c9496c1a7767e6cdb-left-1",
+      "reference_length_m": 0.0,
+      "reason": "missing/equal route measures or empty geometry"
+    },
+    {
+      "zone_index": 53107,
+      "zone_id": "af826ba67b409ea50f404f9b75f891d6-left-0",
+      "reference_length_m": 0.0,
+      "reason": "missing/equal route measures or empty geometry"
+    },
+    {
+      "zone_index": 53201,
+      "zone_id": "b06927c289851b09ec207e2d8ce52371-right-0",
+      "reference_length_m": 0.0,
+      "reason": "missing/equal route measures or empty geometry"
+    },
+    {
+      "zone_index": 56536,
+      "zone_id": "c113b94e29209c985a8da131152d0c7e-right-3",
+      "reference_length_m": 0.0,
+      "reason": "missing/equal route measures or empty geometry"
+    },
+    {
+      "zone_index": 61867,
+      "zone_id": "d0513b8bd2e013ddbff280a2a7dd1a75-right-1",
+      "reference_length_m": 0.0,
+      "reason": "missing/equal route measures or empty geometry"
+    },
+    {
+      "zone_index": 67689,
+      "zone_id": "e196ab7821c9367ed5ad3c44d1e25374-left-0",
+      "reference_length_m": 0.0,
+      "reason": "missing/equal route measures or empty geometry"
+    },
+    {
+      "zone_index": 68418,
+      "zone_id": "ea256a8eb67375ef7c055474dc5d8fa6-right-0",
+      "reference_length_m": 0.0,
+      "reason": "missing/equal route measures or empty geometry"
+    },
+    {
+      "zone_index": 70436,
+      "zone_id": "f6f3f5579fd4332919ca48dd96fb2c0d-left-0",
+      "reference_length_m": 0.0,
+      "reason": "missing/equal route measures or empty geometry"
+    },
+    {
+      "zone_index": 72280,
+      "zone_id": "f6f3f5579fd4332919ca48dd96fb2c0d-left-3",
+      "reference_length_m": 0.0,
+      "reason": "missing/equal route measures or empty geometry"
+    }
+  ],
+  "source_sha256": "4493b47ddaf105cfbef98a012a39fe1ec239cd464e3826bbb002959ca550ac7f",
+  "pinned_geography_payload_sha256": "6dbdd12233a2f0a98ab1947c404f82241735ec581642706bf686f10eb840fff9",
+  "baseline_snapshot": "20261214-bridge-exclusions",
+  "section_method": "Split native route measures within each block-face/route/side, choose the shortest covering source zone for proportional geometry placement, apply reviewed exclusions, then split at 25 metres. Category masks retain all covering rules. Route measures place sections; EPSG:26985 geometry supplies metre lengths.",
+  "limitations": [
+    "Native offset/reference geometry is modeled curb evidence, not surveyed usable capacity.",
+    "Proportional placement along a source zone assumes route measures progress uniformly along its geometry; curvature and calibration can affect placement.",
+    "Missing/equal route measures or zero geometry are listed and excluded from the section model.",
+    "Unknown and timed rules do not establish current parking permission.",
+    "Ward/ANC residents remain block-allocated; SMD residents use the published Office of Planning table."
+  ]
+}
