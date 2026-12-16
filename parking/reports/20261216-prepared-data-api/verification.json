@@ -1,0 +1,13 @@
+{
+  "verified_file_hashes": 11,
+  "sign_records": 121256,
+  "side_status_counts": {
+    "resolved": 114657,
+    "unknown": 6599
+  },
+  "verified_sign_zone_links": 118540,
+  "original_csv_fields_preserved": true,
+  "prepared_faces": 24830,
+  "modeled_sections": 128086,
+  "null_geometries_retained": 3
+}

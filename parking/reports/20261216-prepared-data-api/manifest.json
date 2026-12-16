@@ -1,0 +1,123 @@
+{
+  "schema_version": 1,
+  "release": "prepared-20261216-57cd3bddaa7a",
+  "files": {
+    "prepared_signs": {
+      "path": "datasets/prepared-20261216-57cd3bddaa7a/prepared-signs.geojson.gz",
+      "records": 121256,
+      "format": "GeoJSON+gzip",
+      "bytes": 21528033,
+      "sha256": "67ea6087178c98eef6368aded4a0e82cccac607fc288df364aa3fb82f5e70dfe",
+      "description": "Prepared sign points, decoded schedules/arrows, native street-side resolution, source IDs and linked curb zones."
+    },
+    "prepared_signs_csv": {
+      "path": "datasets/prepared-20261216-57cd3bddaa7a/prepared-signs.csv.gz",
+      "records": 121256,
+      "format": "CSV+gzip",
+      "bytes": 25835700,
+      "sha256": "17e6ddb55993b44d609b9a89073deba2bfa2fc754216a98ecda696be713c7adc",
+      "description": "Every original and previously classified CSV field, plus explicitly named prepared side/link columns."
+    },
+    "sign_zone_links": {
+      "path": "datasets/prepared-20261216-57cd3bddaa7a/sign-zone-links.csv.gz",
+      "records": 118540,
+      "format": "CSV+gzip",
+      "bytes": 6023756,
+      "sha256": "37ece1e7d04da57f39e1fde8de4b310d993994c23a84040735779520a2c0af46",
+      "description": "Exact native sign-to-zone joins, constrained by block-face and route IDs; no nearest-point assignments."
+    },
+    "prepared_curb_zones": {
+      "path": "datasets/prepared-20261216-57cd3bddaa7a/prepared-curb-zones.geojson.gz",
+      "records": 75329,
+      "format": "GeoJSON+gzip",
+      "bytes": 14477158,
+      "sha256": "4493b47ddaf105cfbef98a012a39fe1ec239cd464e3826bbb002959ca550ac7f",
+      "description": "Native curb-zone geometry, side/route measures, matched/unmatched sign references, rules, schedules, categories and review flags."
+    },
+    "prepared_block_faces": {
+      "path": "datasets/prepared-20261216-57cd3bddaa7a/prepared-block-faces.json.gz",
+      "records": 24830,
+      "format": "JSON+gzip",
+      "bytes": 3723463,
+      "sha256": "40785d2b1b89748c3d48ae0b42ca7ecc02d3972efa46088efe12c02e82803c42",
+      "description": "Current street-face keys grouped from prepared curb zones, with route side, zone IDs and sign IDs. Geometry remains on individual curb-zone records; no geometric/length union is implied."
+    },
+    "native_blockfaces": {
+      "path": "datasets/prepared-20261216-57cd3bddaa7a/native-blockfaces.json.gz",
+      "records": 58585,
+      "format": "JSON+gzip",
+      "bytes": 2976150,
+      "sha256": "7e03c6627dcb7b89eb316f9baff264b5d8edc1854f58b2062359ca082097d27c",
+      "description": "Native block-face attributes: keys, route ID, Left/Right, and measures. This cached table has no geometry and may be from a different key generation. Check native_blockface_attribute_matches on prepared faces; do not force a join."
+    },
+    "modeled_sections": {
+      "path": "datasets/prepared-20261216-57cd3bddaa7a/modeled-curb-sections.geojson.gz",
+      "records": 128086,
+      "format": "GeoJSON+gzip",
+      "bytes": 8120869,
+      "sha256": "f8a228a8b0ba2674346c137f15c9e415e030aaba8cb13d7d260c94956d417368",
+      "description": "Baseline shared model sections used by the map, with category memberships and apportioned geographic lengths. Reviewed exclusions have already been applied; user scenarios are not included."
+    },
+    "unresolved_segmented": {
+      "path": "datasets/prepared-20261216-57cd3bddaa7a/unresolved-segmented-sections.geojson.gz",
+      "records": 14541,
+      "format": "GeoJSON+gzip",
+      "bytes": 2282735,
+      "sha256": "5ac0096ba3c413c960c9baba7371e69ef7f3c89100e597857b521385a975bfd5",
+      "description": "Unresolved native source sections, exported separately; not inferred as parking permission or included in model lengths."
+    },
+    "nozone_sections": {
+      "path": "datasets/prepared-20261216-57cd3bddaa7a/nozone-sections.geojson.gz",
+      "records": 18197,
+      "format": "GeoJSON+gzip",
+      "bytes": 2297590,
+      "sha256": "d43aeae5801bc30488fba356def22da05e65c7adb2bd2abc217d90d05cc33f89",
+      "description": "Unresolved native source sections, exported separately; not inferred as parking permission or included in model lengths."
+    },
+    "original_sign_export": {
+      "path": "datasets/prepared-20261216-57cd3bddaa7a/original-sign-export.zip",
+      "records": 121256,
+      "format": "ZIP",
+      "bytes": 22456517,
+      "sha256": "58651642189ce803935efad5be655530bf0f208f9f00b0045239d22e67c86423",
+      "description": "Original uploaded citywide/ANC6D CSV exports and their README, unchanged."
+    },
+    "sign_code_crosswalk": {
+      "path": "datasets/prepared-20261216-57cd3bddaa7a/sign-code-crosswalk.csv",
+      "records": 226,
+      "format": "CSV",
+      "bytes": 34251,
+      "sha256": "69f89e9596a07cbeff30f1c9a0ccb30ad5861b877520b8fd749b20e256938d8a",
+      "description": "Auditable sign-template to normalized-category translation."
+    }
+  },
+  "summary": {
+    "signs": 121256,
+    "zones": 75329,
+    "modeled_sections": 128086,
+    "blockface_records": 58585,
+    "side_status_counts": {
+      "resolved": 114657,
+      "unknown": 6599
+    },
+    "side_basis_counts": {
+      "matched_native_zone": 114657,
+      "unresolved": 6599
+    },
+    "sign_zone_link_rows": 118540,
+    "scope_conflicting_links_omitted": 0,
+    "null_sign_geometries": 3,
+    "prepared_face_groups": 24830,
+    "prepared_faces_with_native_attribute_match": 0
+  },
+  "schema": "schema.json",
+  "provenance": {
+    "original_sign_zip_sha256": "58651642189ce803935efad5be655530bf0f208f9f00b0045239d22e67c86423",
+    "classified_manifest_sha256": "7aba4865a8dd01bfca9f493ed5d632b187599be856c1ce3d99a3656a7ef8dcbe",
+    "native_manifest_sha256": "06a3592ea40d53fb5180b3ba9dda9459c15d324711538041cad36067a16175b2",
+    "curb_category_manifest_sha256": "035112464c21e13cc5b886f11a04ec42924a63ade8e077de973326f11300c742",
+    "model_payload_sha256": "78df30f2825fc2e448007e822394c00cb72332314db036c885ba9e2183abec8c",
+    "exporter_sha256": "324fffab1433f7915dcc4c143c5f403e8b8c4cb69537c0e5b35b6860595f2185"
+  },
+  "usage": "Static read-only data API. Fetch this manifest, resolve each relative path, download, and decompress gzip if the body still starts with gzip magic bytes."
+}

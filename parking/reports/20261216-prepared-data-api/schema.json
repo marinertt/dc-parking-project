@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "coordinate_reference_system": "EPSG:4326 (longitude, latitude)",
+  "length_crs": "EPSG:26985 (metres)",
+  "street_side": {
+    "type": "left | right | null",
+    "meaning": "Relative to the native road route direction, not cardinal north/south/east/west. Original SIDE codes and sign-face arrows remain separate.",
+    "resolution": "Match native BLOCKFACEKEY and ROUTEID. Read Side on native block-face records; corroborate against exact matched parking zones. If valid native sources disagree, leave side null and mark conflict. Never infer from undocumented numeric codes, arrow direction or nearest-point geometry."
+  },
+  "fields": {
+    "object_id": "Original uploaded sign OBJECTID; primary sign-record key.",
+    "sign_id": "Normalized native sign GUID, retained for source joins.",
+    "side_raw": "Original numeric source SIDE value, preserved without invented decoding.",
+    "street_side_status": "resolved / unknown / conflict",
+    "street_side_basis": "agreeing_blockface_and_zone / native_blockface / matched_native_zone / unresolved / conflicting_native_records",
+    "street_side_review_flags": "Side-specific issues, separate from overall source schedule/classification flags.",
+    "curb_zone_ids": "Exact matched native zone IDs within the same block-face/route scope.",
+    "schedule": "Decoded native days/hours, raw codes and uncertainty flags.",
+    "modeled_length_m": "Projected model length; not geodesic measurement of displayed rounded coordinates or confirmed usable parking.",
+    "geographic_allocations": "Length apportioned to each reporting area; views are alternatives, not additive."
+  },
+  "csv_notes": "Original field names/values are unchanged. Added columns start with prepared_. Array values use JSON inside CSV cells.",
+  "limits": [
+    "These are prepared source/model records, not aggregate neighborhood totals.",
+    "Full sign/zone/native exports include restricted sites and zones outside the modeled map. Only modeled sections have the map exclusion masks applied.",
+    "Unresolved segmented/NoZone exports remain separate. Missing source records are not unrestricted parking.",
+    "Decoded schedules/categories and resolved native side do not certify current parking permission.",
+    "No compass-side assignment is claimed; left/right is tied to the road route direction.",
+    "The cached native block-face attribute table uses a different key generation in this snapshot; current sign sides are resolved from exactly matched native parking zones. Prepared street-face records provide the usable current links."
+  ]
+}

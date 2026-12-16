@@ -1,3 +1,4 @@
+- [Prepared sign/curb downloads and static data API](docs/PREPARED_DATA_API.md).
 - **Current rule explorer:** [methods and panel](docs/RULE_EXPLORER.md) · [executed notebooks](notebooks/current/README.md).
 
 - **Current release: `20261214-bridge-exclusions`.** [Bridge and South Capitol correction](docs/BRIDGES.md) · [Verification notebook](notebooks/10_bridge_exclusions.ipynb).

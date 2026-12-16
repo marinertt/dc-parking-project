@@ -1,0 +1,19 @@
+{
+  "signs": 121256,
+  "zones": 75329,
+  "modeled_sections": 128086,
+  "blockface_records": 58585,
+  "side_status_counts": {
+    "resolved": 114657,
+    "unknown": 6599
+  },
+  "side_basis_counts": {
+    "matched_native_zone": 114657,
+    "unresolved": 6599
+  },
+  "sign_zone_link_rows": 118540,
+  "scope_conflicting_links_omitted": 0,
+  "null_sign_geometries": 3,
+  "prepared_face_groups": 24830,
+  "prepared_faces_with_native_attribute_match": 0
+}

@@ -61,6 +61,9 @@ def export(snapshot,site_root):
     digest=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
     directory='snapshots/'+sid+'/'
     index=dict(snapshot_id=sid,directory=directory,payload=directory+'parking.json.gz',payload_sha256=digest(target/'parking.json.gz'),archive_sha256=digest(target/'source-data.zip'))
+    if (project/'parking/web/api/v1/manifest.json').exists():
+        from export_short_data_path import export as export_data_shortcut
+        export_data_shortcut(project,site_root)
     # Publish the version index only after all artifact copies and validations.
     (destination/'current.json').write_text(json.dumps(index,indent=2));print(json.dumps(index,indent=2));return index
 if __name__=='__main__':
