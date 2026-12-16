@@ -1,3 +1,28 @@
+# Repository cleanup · December 16, 2026
+
+- Replaced conflicting current-release claims with one current model guide.
+- Added repository layout, development commands, and shared verification targets.
+- Moved three superseded map builds out of the publishable web directory; preserved exact bytes and hashes.
+- Moved original extracted sign uploads under ignored source data; recorded original paths, new paths, sizes, and hashes.
+- Preserved current explorer, API release bytes, source caches, dated reports, historical notebooks, and legacy geography dependencies.
+- Root notebook requirements now include the parking requirements, including the official SMD workbook reader.
+- Reformatted Python source and tests consistently; added pinned formatter and repeatable style commands.
+- Removed stale current-model language from the historical notebook index.
+- Export and publication remain separate actions.
+
+## Verification
+
+- 26 transit and 72 parking Python tests passed.
+- JavaScript scenario, all 64 category combinations, full 128,086-section payload checks passed.
+- Prepared API: 11 file hashes, 121,256 signs, 118,540 sign–zone links, original CSV fields verified.
+- Fresh site export passed map interactions, scenario editing, all geography views, overlap inspection, and mobile checks.
+- Download-page browser checks verified every data URL and byte size.
+- Entry-point documentation links and moved-file hashes verified.
+- All 58 Python source/test files pass the pinned formatter check.
+- No data recollection, model changes, remote push, or publication performed.
+
+## Earlier cleanup history
+
 # What changed and why
 
 ## Sources and numbers

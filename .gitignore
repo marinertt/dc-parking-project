@@ -21,3 +21,9 @@ field_counts.csv
 
 # Parking inputs; publish only a reviewed immutable snapshot archive
 /parking/data/
+
+# Local tools and analysis caches
+node_modules/
+.coverage
+htmlcov/
+.ruff_cache/

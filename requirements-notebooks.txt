@@ -8,3 +8,6 @@ nbclient>=0.10,<1
 ipykernel>=6.29,<8
 jupyterlab>=4.2,<5
 pyproj>=3.6,<4
+
+# Parking collectors, official population workbook, and notebook tools
+-r parking/requirements.txt

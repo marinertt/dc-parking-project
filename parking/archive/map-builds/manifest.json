@@ -1,0 +1,17 @@
+[
+  {
+    "file": "curb-rule-map-data-7221f4054a53c9af.json.gz",
+    "sha256": "7221f4054a53c9af617a8e0ac01451ad4b54dc7fccf35952b718432e393a0a75",
+    "bytes": 3618681
+  },
+  {
+    "file": "curb-rule-map-data-5b59067bcf3e62fd.json.gz",
+    "sha256": "5b59067bcf3e62fdf6d6ce579174b33be0b90ff15d1fd1e418088a81fb554f74",
+    "bytes": 4657631
+  },
+  {
+    "file": "curb-rule-map-data-c238a9dd37010de8.json.gz",
+    "sha256": "c238a9dd37010de85c00dc0216283dfe2f64403e82ed7f0520123e97979f761f",
+    "bytes": 4985366
+  }
+]

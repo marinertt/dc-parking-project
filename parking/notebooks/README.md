@@ -6,7 +6,7 @@
 
 ## Historical notebook stages
 
-- **Current map: [03 · Curb length](03_curb_length.ipynb).**
+- **Historical length inventory: [03 · Curb length](03_curb_length.ipynb).**
 - 00–02: preserved source/count audit; not the current map measure.
 
 - [00 · Sources and verification](00_sources_and_verification.ipynb): exact snapshot, IDs, hashes, metadata, extraction limits.
@@ -25,13 +25,13 @@
 
 - Parking what-if: select curb sections, compare both ratios, undo/reset. [06 · What-if math](06_parking_what_if.ipynb).
 
-- [07 · Highway correction](07_highway_exclusions.ipynb): current highway-free supply, revised ratios, preserved Fourth Street sides, rebuilt scenario checks.
+- [07 · Highway correction](07_highway_exclusions.ipynb): then-current highway-free supply, revised ratios, preserved Fourth Street sides, rebuilt scenario checks.
 
-- [08 · Wharf curb eligibility](08_wharf_curb_eligibility.ipynb): current Wharf/Maine exclusions, opposite-side preservation, and revised scenarios.
+- [08 · Wharf curb eligibility](08_wharf_curb_eligibility.ipynb): then-current Wharf/Maine exclusions, opposite-side preservation, and revised scenarios.
 
 - [09 · Current Southwest frontages](09_southwest_frontages.ipynb): all Maine Avenue sides, Arena Stage frontage, temporary curb, and revised scenarios.
 
-- [10 · Bridge and South Capitol exclusions](10_bridge_exclusions.ipynb): current totals, partial road clips, grade uncertainty, and what-if geometry verification.
+- [10 · Bridge and South Capitol exclusions](10_bridge_exclusions.ipynb): stage totals, partial road clips, grade uncertainty, and what-if geometry verification.
 
 - [11 — Sign classifications and curb joins](11_sign_classification.ipynb): CDS-aligned categories, frozen counts, unresolved native references.
 
